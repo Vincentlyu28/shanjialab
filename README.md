@@ -1,10 +1,10 @@
-# 山甲实验室 · Pangolin Lab
+# 山甲实验室 · Shanjia Lab
 
-山甲实验室（Pangolin Lab）是独立医疗 AI 测评与研究平台，发布患者端和医生端产品测评、排行榜、企业志及论文研读。
+山甲实验室（Shanjia Lab）是独立医疗AI测评与研究平台，实时发布前沿模型和垂直产品在医患诊疗、医药营销的测评结果。我们帮助药企做好AI搜索营销，也期待提升医疗AGI诊疗能力。
 
 **正式官网：https://www.shanjialab.com/**
 
-Independent healthcare AI evaluation and research. Published via GitHub Pages static export; custom-domain settings are managed in GitHub Pages, not by a repository CNAME file.
+Shanjia Lab is an independent healthcare AI evaluation and research platform, publishing timely evaluation results of frontier models and specialized products in clinical care for patients and physicians, and pharmaceutical marketing. We help pharmaceutical companies improve AI search marketing and aspire to advance the clinical capabilities of healthcare AGI. Published via GitHub Pages static export; custom-domain settings are managed in GitHub Pages, not by a repository CNAME file.
 
 ## 构建
 
