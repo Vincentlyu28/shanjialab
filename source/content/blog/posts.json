@@ -1,5 +1,22 @@
 [
   {
+    "slug": "future-doctor-ai-company-profile",
+    "title": "未来医生：AI医疗的全生态玩家",
+    "series": "企业志",
+    "author": "山甲实验室",
+    "category": "企业志",
+    "publishedAt": "2026-12-18",
+    "updatedAt": "2026-12-18",
+    "featured": true,
+    "excerpt": "从医生社区和慢病管理到医疗AGI，结合医患双端独立实测，复盘未来医生的战略布局、产品表现与商业模式。",
+    "cover": "/blog/assets/future-doctor-ai-company-profile/cover.webp",
+    "coverAlt": "未来医生企业志原封面照片",
+    "coverWidth": 880,
+    "coverHeight": 495,
+    "source": "future-doctor-ai-company-profile.json",
+    "format": "structured"
+  },
+  {
     "slug": "zhizhen-ai-company-profile",
     "title": "智诊科技：AI医疗江湖中的气宗代表",
     "series": "企业志",
