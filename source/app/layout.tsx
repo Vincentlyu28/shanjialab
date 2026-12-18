@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: {default: '山甲实验室', template:'%s · 山甲实验室'},
   description: SITE_DESCRIPTION,
+  verification: { other: { 'baidu-site-verification': 'codeva-MfLisdW1YA' } },
   icons: { icon: { url: '/assets/pangolin-tab-icon.png', type: 'image/png', sizes: '64x64' }, shortcut: '/assets/pangolin-tab-icon.png' },
 };
 export default function RootLayout({children}: Readonly<{children:React.ReactNode}>) {
