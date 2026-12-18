@@ -28,6 +28,16 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: '1'
       - run: python3 scripts/check-pages.py
+      - name: Generate IndexNow manifest and run unit checks
+        run: |
+          python3 scripts/indexnow.py self-test
+          python3 scripts/indexnow.py manifest source/out indexnow-manifest.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-manifest
+          path: indexnow-manifest.json
+          if-no-files-found: error
+          retention-days: 3
       - uses: actions/upload-pages-artifact@v4
         with:
           path: source/out
@@ -43,3 +53,32 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: publish
+  indexnow:
+    name: Notify IndexNow after deployment
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: indexnow-manifest
+          path: .indexnow-current
+      - name: Restore last accepted URL fingerprints
+        id: previous
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow-state
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            indexnow-v1-
+      - name: Submit new, changed and removed public URLs
+        run: python3 scripts/indexnow.py submit .indexnow-current/indexnow-manifest.json .indexnow-state/accepted.json
+      - name: Save successful submission state
+        if: steps.previous.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow-state
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}

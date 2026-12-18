@@ -27,3 +27,7 @@ python3 -m http.server --bind 127.0.0.1 -d source/out 8080
 ## 搜索与 AI 可发现性
 
 静态构建生成 `/sitemap.xml`，包含核心栏目与全部公开博客正文；`/robots.txt` 允许搜索爬虫访问。每个公开页面使用正式域名的独立 canonical；首页提供 Organization / WebSite JSON-LD。构建校验检查这些文件及链接一致性。新增独立路由时，请同步更新 sitemap 和对应页面 metadata。题库、私有数据与未授权资源仍按迁移规则排除。
+
+### IndexNow 自动通知
+
+官网部署成功后，独立的 IndexNow 任务会向 https://api.indexnow.org/indexnow 通知新增、实质更新及删除的公开 Sitemap URL。首次接入提交现有公开页面，后续使用已接受的内容指纹去重（GitHub Actions 缓存被清理时会重新建立基线）。交互式测评与论文页面还会跟踪对应的公开数据文件。不会提交私有题库、下载文件或其他非 Sitemap 页面。根目录的 IndexNow 文本密钥按协议公开，用于所有权验证，不是微软账户凭据。收到 HTTP 200/202 仅代表通知被接受，不保证索引；失败不影响已经完成的 Pages 部署，后续运行可重试。可在 GitHub Actions 和 Bing Webmaster Tools 的 IndexNow 页面查看结果。
