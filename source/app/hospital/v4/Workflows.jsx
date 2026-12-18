@@ -1,3 +1,4 @@
+import {useSiteLanguage} from '@/components/site-language';
 import React, { useState } from "react";
 import {
   CalendarDays,
@@ -29,6 +30,8 @@ function exportRows(name, rows) {
 }
 const initial = { blocked: [0, 6, 13, 23], limit: 2, plan: null };
 function Shifts({ value = initial, change }) {
+  const {locale,tr}=useSiteLanguage();
+
   const { blocked, limit, plan } = value;
   const [error, setError] = useState("");
   const problems = plan ? warnings(plan, blocked, limit) : [];
@@ -46,25 +49,24 @@ function Shifts({ value = initial, change }) {
   return (
     <div className="workflow">
       <div className="workTitle">
-        <b>① 设置夜班约束</b>
+        <b>{tr("① 设置夜班约束")}</b>
         <label>
-          每人上限
+          {tr("每人上限")}
           <select
-            aria-label="每人每周上限"
+            aria-label={tr("每人每周上限")}
             value={limit}
             onChange={(e) => edit({ limit: +e.target.value })}
           >
             {[1, 2, 3, 4].map((n) => (
               <option key={n} value={n}>
-                {n} 班
+                {n} {tr("班")}
               </option>
             ))}
           </select>
         </label>
       </div>
       <small>
-        点击格子切换可用状态。每天 1
-        人，不连排，优先均衡班次。仅模拟单周，不含跨周规则。
+        {tr("点击格子切换可用状态。每天 1\n        人，不连排，优先均衡班次。仅模拟单周，不含跨周规则。")}
       </small>
       <div className="roster">
         <span />
@@ -91,7 +93,7 @@ function Shifts({ value = initial, change }) {
                     })
                   }
                 >
-                  {off ? "休" : plan?.[j] === i ? "班" : "·"}
+                  {(off ? tr("休") : (plan?.[j] === i ? tr("班") : "·"))}
                 </button>
               );
             })}
@@ -101,7 +103,7 @@ function Shifts({ value = initial, change }) {
       <div className="workTitle">
         <button className="primary" onClick={solve}>
           <CalendarDays />
-          {plan ? "重新排班" : "生成排班表"}
+          {(plan ? tr("重新排班") : tr("生成排班表"))}
         </button>
         <button
           onClick={() => {
@@ -109,7 +111,7 @@ function Shifts({ value = initial, change }) {
             change(initial, "reset");
           }}
         >
-          重置示例
+          {tr("重置示例")}
         </button>
       </div>
       {error && (
@@ -120,7 +122,7 @@ function Shifts({ value = initial, change }) {
       {plan && (
         <>
           <div className="workTitle">
-            <b>② 调班与冲突校验</b>
+            <b>{tr("② 调班与冲突校验")}</b>
             <button
               className="blue"
               disabled={!!problems.length}
@@ -132,7 +134,7 @@ function Shifts({ value = initial, change }) {
               }
             >
               <Download />
-              导出 CSV
+              {tr("导出 CSV")}
             </button>
           </div>
           <div className="swaps">
@@ -174,6 +176,8 @@ function Shifts({ value = initial, change }) {
   );
 }
 function Follow({ value = { day: 0, rows: cases }, change }) {
+  const {locale,tr}=useSiteLanguage();
+
   const [filter, set] = useState("全部");
   const { day, rows } = value;
   const visible = rows.filter(
@@ -195,7 +199,7 @@ function Follow({ value = { day: 0, rows: cases }, change }) {
     <div className="workflow">
       <div className="workTitle">
         <b>
-          模拟第 {day + 1} 天 · {pending.length} 项需处理
+          {tr("模拟第")} {day + 1} {tr("天 ·")} {pending.length} {tr("项需处理")}
         </b>
         <button
           className="blue"
@@ -205,11 +209,11 @@ function Follow({ value = { day: 0, rows: cases }, change }) {
           }}
         >
           <RefreshCw />
-          模拟下一天
+          {tr("模拟下一天")}
         </button>
       </div>
       <small>
-        仅使用虚构编号。标记未接通后次日重试，预约后天则延后两天。不会向任何人发送通知。
+        {tr("仅使用虚构编号。标记未接通后次日重试，预约后天则延后两天。不会向任何人发送通知。")}
       </small>
       <div className="workTabs">
         {["全部", "已逾期", "今日", "待跟进", "已完成"].map((x) => (
@@ -234,7 +238,7 @@ function Follow({ value = { day: 0, rows: cases }, change }) {
                 {bucket(r, day)}
               </span>
               <small>
-                {r.status} · 已联系 {r.attempts} 次
+                {r.status} {tr("· 已联系")} {r.attempts} {tr("次")}
                 {r.status !== "已完成" && r.due > day
                   ? " · 第 " + (r.due + 1) + " 天到期"
                   : ""}
@@ -242,21 +246,21 @@ function Follow({ value = { day: 0, rows: cases }, change }) {
             </div>
             <div>
               {r.status === "已完成" ? (
-                <button onClick={() => update(r, "撤销完成")}>撤销完成</button>
+                <button onClick={() => update(r, "撤销完成")}>{tr("撤销完成")}</button>
               ) : (
                 <>
-                  <button onClick={() => update(r, "未接通")}>未接通</button>
-                  <button onClick={() => update(r, "已预约")}>预约后天</button>
+                  <button onClick={() => update(r, "未接通")}>{tr("未接通")}</button>
+                  <button onClick={() => update(r, "已预约")}>{tr("预约后天")}</button>
                   <button className="blue" onClick={() => update(r, "已完成")}>
                     <CheckCircle2 />
-                    完成
+                    {tr("完成")}
                   </button>
                 </>
               )}
             </div>
           </div>
         ))}
-        {!visible.length && <p>此分组暂无任务</p>}
+        {!visible.length && <p>{tr("此分组暂无任务")}</p>}
       </div>
       <div className="workTitle">
         <button
@@ -275,7 +279,7 @@ function Follow({ value = { day: 0, rows: cases }, change }) {
           }
         >
           <Download />
-          导出当前清单
+          {tr("导出当前清单")}
         </button>
         <button
           onClick={() => {
@@ -283,20 +287,22 @@ function Follow({ value = { day: 0, rows: cases }, change }) {
             change(undefined, "reset");
           }}
         >
-          重置示例
+          {tr("重置示例")}
         </button>
       </div>
     </div>
   );
 }
 export default function Workflows({ id, value, change }) {
+  const {locale,tr}=useSiteLanguage();
+
   const Component = id === "roster" ? Shifts : Follow;
   return (
     <>
       <Component value={value} change={change} />
       <small className="workHint">
         <ClipboardCheck size={15} />{" "}
-        仅展示虚构数据。刷新页面会清空本次演示，不用于实际工作安排。
+        {tr("仅展示虚构数据。刷新页面会清空本次演示，不用于实际工作安排。")}
       </small>
     </>
   );

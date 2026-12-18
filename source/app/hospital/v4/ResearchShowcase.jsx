@@ -1,4 +1,5 @@
 
+import {useSiteLanguage} from '@/components/site-language';
 import {sitePath} from '@/lib/site-path';
 import React, { useState } from "react";
 import {
@@ -38,14 +39,16 @@ export const features = [
   ],
 ];
 export default function ResearchShowcase({ tool, visit }) {
+  const {locale,tr}=useSiteLanguage();
+
   const [choice, select] = useState(0);
   return (
     <section className="reference">
       <div className="researchHero">
         <div>
           <small>RESEARCH COMPANION</small>
-          <h3>你的下一个科研搭子</h3>
-          <p>数据分析 · 文献检索 · 科研多图排版</p>
+          <h3>{tr("你的下一个科研搭子")}</h3>
+          <p>{tr("数据分析 · 文献检索 · 科研多图排版")}</p>
         </div>
         <div className="miniFigures" aria-hidden="true">
           <div>
@@ -78,8 +81,8 @@ export default function ResearchShowcase({ tool, visit }) {
       <div className="byline">
         <span className="initial">R</span>
         <div>
-          <b>项目原型收录示例</b>
-          <small>妇产科 · 科研教学</small>
+          <b>{tr("项目原型收录示例")}</b>
+          <small>{tr("妇产科 · 科研教学")}</small>
         </div>
       </div>
       <div className="refButtons">
@@ -90,7 +93,7 @@ export default function ResearchShowcase({ tool, visit }) {
           rel="noopener noreferrer"
           onClick={visit}
         >
-          前往应有晋有
+          {tr("前往应有晋有")}
           <ExternalLink size={16} />
         </a>
         <a
@@ -101,11 +104,11 @@ export default function ResearchShowcase({ tool, visit }) {
           onClick={visit}
         >
           <History size={16} />
-          更新日志
+          {tr("更新日志")}
         </a>
       </div>
       <small>
-        此处仅展示作品简介，不运行第三方服务。功能与开放状态以原站为准。
+        {tr("此处仅展示作品简介，不运行第三方服务。功能与开放状态以原站为准。")}
       </small>
     </section>
   );

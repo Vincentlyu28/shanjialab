@@ -1,4 +1,5 @@
 'use client';
+import {useSiteLanguage} from '@/components/site-language';
 import {sitePath} from '@/lib/site-path';
 
 import {useEffect,useState} from 'react';
@@ -20,9 +21,11 @@ function Pangolin(){
  </g>;
 }
 export default function ShanjiaEvaluationFlow({className='',autoPlay=true}:FlowProps){
+  const {locale,tr}=useSiteLanguage();
+
  const [playing,setPlaying]=useState(false),[reducedMotion,setReducedMotion]=useState(false);
  useEffect(()=>{const media=window.matchMedia('(prefers-reduced-motion: reduce)');const update=()=>{setReducedMotion(media.matches);setPlaying(autoPlay&&!media.matches);};update();media.addEventListener('change',update);return()=>media.removeEventListener('change',update);},[autoPlay]);
- return <section id="evaluation-flow" className={styles.root+' '+className} data-flow-playing={playing&&!reducedMotion} aria-label="山甲与回答互动的创意动效">
+ return <section id="evaluation-flow" className={styles.root+' '+className} data-flow-playing={playing&&!reducedMotion} aria-label={tr("山甲与回答互动的创意动效")}>
   <svg className={styles.scene} viewBox="0 0 360 255" aria-hidden="true" focusable="false">
    <ellipse className={styles.shadow} cx="81" cy="199" rx="58" ry="3"/>
    <g className={styles.question}><text x="93" y="66">?</text><circle cx="122" cy="44" r="2"/></g>
@@ -39,7 +42,7 @@ export default function ShanjiaEvaluationFlow({className='',autoPlay=true}:FlowP
    <circle className={styles.traveller} r="3.2"/>
    <g className={styles.smallDots}><circle cx="182" cy="170" r="1.4"/><circle cx="188" cy="174" r="1"/></g>
   </svg>
-  <p className={styles.caption}>让每一次回答，经得起细看。</p>
-  <div className={styles.signature}><span>SHANJIA · A CLOSER LOOK</span><div className={styles.tools}><button type="button" className={styles.playButton} disabled={reducedMotion} onClick={()=>setPlaying(v=>!v)} aria-label={reducedMotion?'已按系统偏好使用静态模式':playing?'暂停动画':'播放动画'}>{playing&&!reducedMotion?<Pause size={11}/>:<Play size={11}/>}</button><a className={styles.download} href={sitePath("/assets/shanjia-evaluation-flow.gif")} download="山甲测评动效.gif" aria-label="下载山甲动图"><ArrowDownToLine size={11}/></a></div></div>
+  <p className={styles.caption}>{tr("让每一次回答，经得起细看。")}</p>
+  <div className={styles.signature}><span>SHANJIA · A CLOSER LOOK</span><div className={styles.tools}><button type="button" className={styles.playButton} disabled={reducedMotion} onClick={()=>setPlaying(v=>!v)} aria-label={(reducedMotion ? tr("已按系统偏好使用静态模式") : (playing ? tr("暂停动画") : tr("播放动画")))}>{playing&&!reducedMotion?<Pause size={11}/>:<Play size={11}/>}</button><a className={styles.download} href={sitePath("/assets/shanjia-evaluation-flow.gif")} download="山甲测评动效.gif" aria-label={tr("下载山甲动图")}><ArrowDownToLine size={11}/></a></div></div>
  </section>;
 }

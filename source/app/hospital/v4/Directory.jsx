@@ -1,3 +1,4 @@
+import {useSiteLanguage} from "@/components/site-language";
 import React, { useState, useRef, useLayoutEffect } from "react";
 import {
   ChevronDown,
@@ -21,6 +22,7 @@ const symbols = {
   科研教学: GraduationCap,
 };
 function Facet({ title, Icon, all, options, value, onChange, items, field }) {
+  const {tr}=useSiteLanguage();
   const [expanded, toggle] = useState(false);
   const strip = useRef(null);
   const choices = [
@@ -42,12 +44,12 @@ function Facet({ title, Icon, all, options, value, onChange, items, field }) {
   return (
     <div
       role="group"
-      aria-label={title}
+      aria-label={tr(title)}
       className={"facet" + (expanded ? " expanded" : "")}
     >
       <strong>
         <Icon size={18} />
-        {title}
+        {tr(title)}
       </strong>
       <div className="choicesStrip" ref={strip}>
         {choices
@@ -65,7 +67,7 @@ function Facet({ title, Icon, all, options, value, onChange, items, field }) {
                 }}
               >
                 {SymbolIcon && <SymbolIcon size={16} />}
-                {x === all ? "全部" : x}
+                {tr(x === all ? "全部" : x)}
                 {expanded && (
                   <small>{x === all ? items.length : counts.get(x) || 0}</small>
                 )}
@@ -76,18 +78,19 @@ function Facet({ title, Icon, all, options, value, onChange, items, field }) {
       <button
         className="expand"
         aria-expanded={expanded}
-        aria-label={(expanded ? "收起" : "展开") + title}
+        aria-label={tr(expanded ? "收起" : "展开") + " " + tr(title)}
         onClick={() => toggle(!expanded)}
       >
-        {expanded ? "收起" : "更多"}
+        {tr(expanded ? "收起" : "更多")}
         <ChevronDown size={15} />
       </button>
     </div>
   );
 }
 export default function Directory({ items, dept, kind, setDept, setKind }) {
+  const {tr}=useSiteLanguage();
   return (
-    <section className="directory panel" aria-label="工具分类">
+    <section className="directory panel" aria-label={tr("工具分类")}>
       <Facet
         title="临床专科"
         Icon={Stethoscope}

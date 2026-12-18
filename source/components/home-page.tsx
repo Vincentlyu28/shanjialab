@@ -1,4 +1,5 @@
 'use client';
+import {useSiteLanguage} from '@/components/site-language';
 import {sitePath} from '@/lib/site-path';
 
 
@@ -7,6 +8,7 @@ import {useEffect,useRef,useState} from 'react';
 import {papers,paperHref,type Paper} from '@/lib/papers';
 import './home-page.css';
 import {HospitalBanner} from './hospital-banner';
+import {PatientChartEnglishKey} from './patient-chart-english-key';
 import './home-editorial.css';
 
 const chartSrc='/assets/home-patient-eval-original.png';
@@ -154,42 +156,45 @@ function PaperShelf(){
 }
 
 export function ResearchHome(){
+  const {locale,tr}=useSiteLanguage();
+
   return <div className="research-home pl-editorial-home">
     <div className="white-home-stage">
       <section className="white-home-intro" aria-labelledby="home-title">
-        <p className="white-home-kicker">独立医疗 AI 评测与研究</p>
-        <h1 id="home-title">看清医疗 AI，<wbr/>从测题与证据开始。</h1>
+        <p className="white-home-kicker">{tr("独立医疗 AI 评测与研究")}</p>
+        <h1 id="home-title">{tr("看清医疗 AI，")}<wbr/>{tr("从测题与证据开始。")}</h1>
         <p className="white-home-description">看实测回答，核对原文，也看清结论的边界。</p>
         <a className="white-home-action" href={sitePath("/evaluations/")}>查看山甲测评</a>
       </section>
       <figure className="white-home-photo pl-hero-photo">
-        <img src={sitePath("/assets/fuji-kumiko-shimizu.jpg")} alt="樱花掩映下的富士山雪峰" width="2048" height="1365" fetchPriority="high" decoding="async"/>
-        <figcaption><span>富士山</span><a href="https://unsplash.com/@shimikumi32" target="_blank" rel="noopener noreferrer">@Kumiko SHIMIZU</a></figcaption>
+        <img src={sitePath("/assets/fuji-kumiko-shimizu.jpg")} alt={tr("樱花掩映下的富士山雪峰")} width="2048" height="1365" fetchPriority="high" decoding="async"/>
+        <figcaption><span>{tr("富士山")}</span><a href="https://unsplash.com/@shimikumi32" target="_blank" rel="noopener noreferrer">@Kumiko SHIMIZU</a></figcaption>
       </figure>
     </div>
 
     <section className="pl-home-section pl-home-eval pl-patient-eval" aria-labelledby="home-shanjia-title">
-      <div className="pl-home-heading"><div><h2 id="home-shanjia-title">医疗 AI 实测</h2><p>患者端测评得分 · 通用与垂直产品对照</p></div><a className="pl-home-link" href={sitePath("/evaluations/")}>浏览山甲测评档案</a></div>
+      <div className="pl-home-heading"><div><h2 id="home-shanjia-title">{tr("医疗 AI 实测")}</h2><p>{tr("患者端测评得分 · 通用与垂直产品对照")}</p></div><a className="pl-home-link" href={sitePath("/evaluations/")}>{tr("浏览山甲测评档案")}</a></div>
       <figure className="pl-patient-chart">
-        <a href={sitePath(chartSrc)} target="_blank" rel="noopener noreferrer" aria-label="打开患者端测评得分原图（新标签页）">
-          <img src={sitePath(chartSrc)} width="2048" height="704" loading="lazy" decoding="async" alt="山甲实验室患者端测评得分。对照通用与垂直产品及不同使用入口；图内标明每项得分。"/>
+        <a href={sitePath(chartSrc)} target="_blank" rel="noopener noreferrer" aria-label={tr("打开患者端测评得分原图（新标签页）")}>
+          <img src={sitePath(chartSrc)} width="2048" height="704" loading="lazy" decoding="async" alt={tr("山甲实验室患者端测评得分。对照通用与垂直产品及不同使用入口；图内标明每项得分。")}/>
         </a>
-        <figcaption><span>山甲实验室 · 患者端测评</span><a className="pl-home-link" href={sitePath(chartSrc)} target="_blank" rel="noopener noreferrer">查看原图</a></figcaption>
+        <figcaption><span>{tr("山甲实验室 · 患者端测评")}</span><a className="pl-home-link" href={sitePath(chartSrc)} target="_blank" rel="noopener noreferrer">{tr("查看原图")}</a></figcaption>
       </figure>
+      {locale==='en'&&<PatientChartEnglishKey/>}
     </section>
 
     <section className="pl-home-section pl-home-hospital" aria-labelledby="home-hospital-title">
-      <div className="pl-home-heading"><h2 id="home-hospital-title">山甲医院</h2></div>
-      <HospitalBanner variant="home"><a className="pl-home-hospital-action" href={sitePath("/hospital/")}>进入工具广场</a></HospitalBanner>
+      <div className="pl-home-heading"><h2 id="home-hospital-title">{tr("山甲医院")}</h2></div>
+      <HospitalBanner variant="home"><a className="pl-home-hospital-action" href={sitePath("/hospital/")}>{tr("进入工具广场")}</a></HospitalBanner>
     </section>
 
     {featuredBlogPosts.length>0&&<section className="pl-home-section pl-home-posts" aria-labelledby="home-blog-title">
-      <div className="pl-home-heading"><h2 id="home-blog-title">博客精选</h2><a className="pl-home-link" href={sitePath("/blog/")}>全部博客</a></div>
+      <div className="pl-home-heading"><h2 id="home-blog-title">{tr("博客精选")}</h2><a className="pl-home-link" href={sitePath("/blog/")}>{tr("全部博客")}</a></div>
       <div className="pl-post-grid">
         {featuredBlogPosts.slice(0,2).map(post=><article className="pl-home-post" key={post.slug}>
           <a href={sitePath(blogHref(post.slug))}>
             <div className="pl-post-cover"><img src={sitePath(post.cover)} alt="" width={post.coverWidth} height={post.coverHeight} loading="lazy" decoding="async"/></div>
-            <div className="pl-post-copy"><div className="pl-post-meta"><span>{post.series}</span><time dateTime={post.publishedAt}>{blogDate(post.publishedAt)}</time></div><h3>{post.title}</h3><p>{post.excerpt}</p></div>
+            <div className="pl-post-copy"><div className="pl-post-meta"><span>{tr(post.series)}</span><time dateTime={post.publishedAt}>{locale==='en'?new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'UTC'}).format(new Date(post.publishedAt)):blogDate(post.publishedAt)}</time></div><h3>{tr(post.title)}</h3><p>{tr(post.excerpt)}</p></div>
           </a>
         </article>)}
       </div>

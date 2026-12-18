@@ -1,5 +1,6 @@
 'use client';
 
+import {useSiteLanguage} from '@/components/site-language';
 import {useEffect,useRef,useState} from 'react';
 import {ArrowUp,ArrowUpToLine,Check,Link as LinkIcon} from 'lucide-react';
 import {usePathname} from 'next/navigation';
@@ -15,6 +16,8 @@ const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Tracks the displayed reading module, including asynchronously loaded cases and tabs. */
 export function ReadingTools(){
+  const {locale,tr}=useSiteLanguage();
+
   const pathname=usePathname();
   const [state,setState]=useState<ReadingState>(empty);
   const [notice,setNotice]=useState('');
@@ -122,12 +125,12 @@ export function ReadingTools(){
     noticeTimer.current=setTimeout(()=>setNotice(''),3000);
   }
   return <>
-    {state.visible&&<div className="reading-progress" role="progressbar" aria-label="当前正文阅读位置" aria-valuemin={0} aria-valuemax={100} aria-valuenow={state.progress} aria-valuetext={`${state.label} · ${state.progress}%`}><span style={{transform:`scaleX(${state.progress/100})`}}/></div>}
-    {state.visible&&state.dock&&<aside className="reading-dock" aria-label="阅读工具"><div className="reading-position"><span title={state.label}>{state.label}</span><strong>{state.progress}<small>%</small></strong></div><div className="reading-actions">
-      <button type="button" onClick={copyLink} aria-label="复制当前阅读链接" title="复制当前阅读链接">{notice==='链接已复制'?<Check size={19}/>:<LinkIcon size={19}/>}</button>
-      {state.moduleTop&&<button type="button" onClick={()=>goTo(true)} aria-label="回到当前模块开头" title="回到当前模块开头"><ArrowUpToLine size={19}/></button>}
-      <button type="button" onClick={()=>goTo(false)} aria-label="回到正文开头" title="回到正文开头"><ArrowUp size={19}/></button>
-    </div>{manualLink&&<input className="reading-manual-link" aria-label="当前阅读链接" value={manualLink} readOnly onFocus={event=>event.currentTarget.select()}/>}</aside>}
+    {state.visible&&<div className="reading-progress" role="progressbar" aria-label={tr("当前正文阅读位置")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={state.progress} aria-valuetext={`${state.label} · ${state.progress}%`}><span style={{transform:`scaleX(${state.progress/100})`}}/></div>}
+    {state.visible&&state.dock&&<aside className="reading-dock" aria-label={tr("阅读工具")}><div className="reading-position"><span title={state.label}>{state.label}</span><strong>{state.progress}<small>%</small></strong></div><div className="reading-actions">
+      <button type="button" onClick={copyLink} aria-label={tr("复制当前阅读链接")} title={tr("复制当前阅读链接")}>{notice==='链接已复制'?<Check size={19}/>:<LinkIcon size={19}/>}</button>
+      {state.moduleTop&&<button type="button" onClick={()=>goTo(true)} aria-label={tr("回到当前模块开头")} title={tr("回到当前模块开头")}><ArrowUpToLine size={19}/></button>}
+      <button type="button" onClick={()=>goTo(false)} aria-label={tr("回到正文开头")} title={tr("回到正文开头")}><ArrowUp size={19}/></button>
+    </div>{manualLink&&<input className="reading-manual-link" aria-label={tr("当前阅读链接")} value={manualLink} readOnly onFocus={event=>event.currentTarget.select()}/>}</aside>}
     <div className="reading-notice" role="status" aria-live="polite">{notice}</div>
   </>;
 }

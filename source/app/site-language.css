@@ -1,0 +1,18 @@
+.site-language-switch{display:inline-flex;align-items:center;gap:.12rem;flex:none;padding:.14rem;border:1px solid #144a992b;border-radius:999px;background:#ffffffd9;white-space:nowrap;font-size:.84rem;line-height:1}
+.site-language-switch button{display:grid;place-items:center;min-width:2.1rem;min-height:2.1rem;padding:0 .3rem;border-radius:999px;color:#194271;font:inherit;font-weight:700;text-decoration:none}
+.site-language-switch button[aria-pressed=true]{background:#144a99;color:white}
+.site-language-switch button:hover:not([aria-pressed=true]){background:#eaf2fc}
+.site-language-switch button:focus-visible{outline:2px solid #144a99;outline-offset:2px}
+body .site-header[data-brand=research] .header-account:has(.site-language-switch){gap:.45rem;align-items:center}
+html[lang=en] .white-home-intro h1{font-size:clamp(2.28rem,4.8vw,4.5rem);line-height:1.02;text-wrap:balance}
+html[lang=en] .pl-figure-title h3{overflow-wrap:anywhere}
+.patient-chart-english-key{margin:.75rem 0 0;color:#193551;border:1px solid #144a992b;border-radius:.65rem;padding:.7rem 1rem;background:#ffffffed}
+.patient-chart-english-key summary{cursor:pointer;color:#144a99;font-weight:650}
+.patient-chart-english-key p{margin:.7rem 0;font-size:.95rem}
+.patient-chart-table-scroll{overflow-x:auto}
+.patient-chart-english-key table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.patient-chart-english-key th,.patient-chart-english-key td{padding:.45rem .55rem;text-align:left;border-bottom:1px solid #e3ecf7}
+.patient-chart-english-key caption{text-align:left;font-weight:650;padding:.45rem .55rem}
+.patient-chart-english-key td:last-child{text-align:right}
+
+.site-language-switch button{border:0;background:transparent;cursor:pointer}
