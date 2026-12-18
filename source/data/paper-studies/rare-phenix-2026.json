@@ -1,0 +1,369 @@
+{
+  "id": "rare-phenix-2026",
+  "documentType": "research",
+  "researchLabel": "回顾性开发与外部验证",
+  "readerTranslationMode": "full",
+  "title": "RARE-PHENIX：从临床记录到罕见病表型，怎样验证整条流程",
+  "englishTitle": "An artificial intelligence framework for end-to-end rare disease phenotyping from clinical notes using large language models",
+  "doi": "10.1038/s41746-026-03275-0",
+  "journal": "npj Digital Medicine",
+  "publishedAt": "2026-10-15",
+  "publicationNote": "本研读以 2026-10-15 发表的 Article in Press、13 页期刊 PDF 为准。2026 年 2 月的 arXiv 预印本为早期版本；期刊版新增了比较系统、医学模型及下游疾病排序分析，数据和结论按期刊版核对。",
+  "authors": [
+    "Cathy Shyr",
+    "Yan Hu",
+    "Rory J. Tinker",
+    "Thomas A. Cassini",
+    "Kevin W. Byram",
+    "Rizwan Hamid",
+    "Daniel V. Fabbri",
+    "Adam Wright",
+    "Josh F. Peterson",
+    "Undiagnosed Diseases Network",
+    "Lisa Bastarache",
+    "Hua Xu"
+  ],
+  "oneLine": "把提取、HPO 标准化与排序连起来验证；表型与医生记录更一致，距离改善最终诊断仍有一段需要验证的路。",
+  "question": "能否从患者进入未确诊疾病网络评估前的临床记录，自动生成与专家整理相符、经过优先级排序的 HPO 表型清单？这些清单是否含有下游疾病排序所需的信号？",
+  "clinicalTask": "罕见病诊断前的信息整理：识别临床特征，转换为 Human Phenotype Ontology（人类表型本体，HPO）术语，再突出与当前罕见病表现有关的特征，供医生复核或下游工具使用。",
+  "model": "模块 1 比较经微调的 Llama 2/3/3.1/3.2/3.3，以及少样本 ChatGPT-4o、MedGemma 27B 和 MedGemma 1.5 4B；模块 2 使用 HPO 检索与模型选择；模块 3 为监督排序，最终选用 XGBoost。这里比较的是完整配置。",
+  "population": "UDN 共 2,814 名患者：11 个站点的 2,671 人用于开发，Vanderbilt 的 143 人独立留出；后者有 16,357 份真实临床记录。主要统计单位为患者，记录数不能当作独立病例数。",
+  "design": "回顾性多中心开发、单站点外部验证。训练与验证按患者划分；测试患者不参与训练或选模，排除 UDN 评估启动后的记录。将三模块系统与 PhenoBERT、FastHPOCR 及单次提示 ChatGPT-4o 比较，并做模块消融与排序对照。",
+  "outcome": "主终点为患者级 HPO 语义相似度（Lin）；另报 precision、recall、F1 和不同 top-k 截断。确诊且有 OMIM 标识的 29 人进入探索性 LIRICAL 疾病排序分析；它与表型提取评价使用不同的终点和分母。",
+  "tags": [
+    "罕见病表型",
+    "真实病历",
+    "外部验证",
+    "HPO 标准化",
+    "工作流评测"
+  ],
+  "summary": [
+    "这套系统的交付物是供医生复核的表型清单。输出包含了正确术语，仍要继续追问：重要特征有没有排在前面，以及这些特征能否帮助后续诊断。",
+    "开发与测试按患者和站点隔离。16,357 是记录数，143 才是外部验证患者数；同一患者的多份记录先合并去重，再计算患者级指标。",
+    "在 top-50 表型设置下，Llama 2 70B 配置的语义相似度为 0.70、F1 为 0.50；共享排序模块的 PhenoBERT 对照分别为 0.58、0.26。相同 ChatGPT-4o 的模块化配置 F1 为 0.46，单次提示为 0.18。",
+    "参照来自 UDN 医生整理的 HPO 清单。清单可能漏记真实表型，记录也可能未写出医生掌握的体征；因此自动结果与参照不匹配，需要回到原记录判断错误发生在哪里。",
+    "下游诊断只做了 29 人的探索分析。包括医生表型在内，所有方法的首位疾病命中率均为 0；自动表型可提供排序信号，当前证据无法证明提高确诊率或缩短诊断时间。",
+    "山甲的方法判断：医疗信息提取应同时看原文支持、概念映射、重点排序和下游任务。先分别定位失败，再决定是否需要更强模型、知识约束或人工复核。"
+  ],
+  "evidence": [
+    {
+      "id": "rp-endpoint",
+      "title": "更接近医生表型清单，不等于已改善诊断",
+      "text": "top-k HPO 清单与医生整理结果比较，主指标是表型语义一致性。论文明确将系统定位为上游表型层，供医生或疾病、基因及变异排序工具使用。研究没有直接测量诊断时间、患者结局或真实临床中的劳动节约。",
+      "pages": [
+        1,
+        2,
+        6
+      ],
+      "kind": "finding"
+    },
+    {
+      "id": "rp-main-results",
+      "title": "top-50：F1 0.50 对 0.26",
+      "text": "Llama 2 70B 配置的语义相似度 / F1 为 0.70 / 0.50；PhenoBERT 为 0.58 / 0.26，FastHPOCR 为 0.56 / 0.29。两个概念识别对照都接入同一排序模块后再比较 top-k，分数归因应覆盖整个配置。",
+      "pages": [
+        2,
+        3,
+        5
+      ],
+      "kind": "finding"
+    },
+    {
+      "id": "rp-same-model",
+      "title": "同一 ChatGPT-4o，拆分流程后 F1 0.46 对 0.18",
+      "text": "top-50 设置下，模块化 ChatGPT-4o 的语义相似度 / F1 为 0.66 / 0.46，单次提示配置为 0.12 / 0.18。这支持该实验条件下的流程设计价值；监督排序、知识检索与调用方式也同时不同，不能把差值全部解释为多轮调用带来的收益。",
+      "pages": [
+        3,
+        10,
+        11
+      ],
+      "kind": "finding"
+    },
+    {
+      "id": "rp-ranking",
+      "title": "排序的收益集中在较短清单",
+      "text": "保持每名患者的候选 HPO 集合不变，将监督排序与随机顺序、按信息量排序、按疾病逆文档频率排序比较。top-10 时，相对随机排序，语义相似度提高约 0.08–0.10、precision 提高约 0.11–0.13；随清单变长，排序本身的收益减弱。",
+      "pages": [
+        3,
+        7
+      ],
+      "kind": "finding"
+    },
+    {
+      "id": "rp-diagnosis",
+      "title": "29 人下游分析：所有方法 top-1 都为 0",
+      "text": "LIRICAL 下游算法保持不变，只改变输入表型。医生表型 MRR 为 0.035，最佳自动配置为 0.027。图 5 的排名型输入结果对五个 HPO 截断取平均；文中最佳自动配置 top-50 疾病恢复率 32.4% 不能直接换算成某个固定截断下的整数确诊人数。",
+      "pages": [
+        3,
+        4,
+        8
+      ],
+      "kind": "finding"
+    },
+    {
+      "id": "rp-errors",
+      "title": "漏检需要回查：原文没写、语义变体、术语粒度与真实遗漏",
+      "text": "对 271 个假阴性实例的医生复核中，作者将多数归为临床记录表达与术语粒度相关问题，3% 归为明确记载却未提取的错误。这个比例对应人工复核子集及其归因，不能外推成系统整体漏诊率或幻觉率。",
+      "pages": [
+        4,
+        9
+      ],
+      "kind": "finding"
+    },
+    {
+      "id": "rp-split",
+      "title": "2,671 人开发，143 人单站点留出",
+      "text": "数据来自 12 个 UDN 站点；Vanderbilt 患者完整留作外部测试，开发集内按患者 80:20 划分。测试仅使用 UDN 评估开始前的记录。记录在患者内聚合，结果先按患者计算后再取平均。",
+      "pages": [
+        2,
+        8,
+        10
+      ],
+      "kind": "method"
+    },
+    {
+      "id": "rp-extraction",
+      "title": "提取模块在原记录中定位表型",
+      "text": "经 QLoRA 微调的 Llama 模型与少样本模型提取表型片段。训练包含 832 份 RareDis 专家标注文档，以及由开发患者的医生 HPO 清单生成的合成临床叙述；合成叙述与外部真实病历分别承担开发与测试角色。",
+      "pages": [
+        9
+      ],
+      "kind": "method"
+    },
+    {
+      "id": "rp-normalization",
+      "title": "HPO 检索约束：先找候选，再作选择",
+      "text": "用 text-embedding-3-small 建立 HPO 向量检索，取语义最相近的 10 项，交给模型选取术语；找不到合适概念可输出 none。研究固定 HPO 2024-04-19 版本。该模块把自由文本接到可核验的术语集合。",
+      "pages": [
+        10
+      ],
+      "kind": "method"
+    },
+    {
+      "id": "rp-gt",
+      "title": "GT 是医生整理清单，负例由本体结构构造",
+      "text": "训练时医生整理的 HPO 为正例；从本体中采样不同距离的负例。排序特征包含年龄、性别、主要症状类和 OMIM / Orphanet 的稀有性与特异性信息。XGBoost 按开发验证集 MAP@30 0.85 被选中；这个数字不是外部测试 F1。",
+      "pages": [
+        10
+      ],
+      "kind": "method"
+    },
+    {
+      "id": "rp-baselines",
+      "title": "同场比较要固定候选集、排序和统计单位",
+      "text": "概念识别基线接入统一排序模块，便于比较 top-k；单次 ChatGPT-4o 则用统一提示完成提取、映射及排序，并按固定规则跨记录聚合。模块 3 的消融保持候选集合不变，避免把候选改变与排序收益混在一起。",
+      "pages": [
+        3,
+        10,
+        11
+      ],
+      "kind": "method"
+    },
+    {
+      "id": "rp-access",
+      "title": "代码公开，患者数据需要受控申请",
+      "text": "论文列出公开代码仓库。UDN 表型和基因组资料通过 dbGaP 的受控流程申请；公开代码不代表公开原始病历，也不代表可以直接下载全部外部验证样本。",
+      "pages": [
+        11
+      ],
+      "kind": "method"
+    },
+    {
+      "id": "rp-reference-limit",
+      "title": "医生清单也存在缺漏与粒度差异",
+      "text": "人工整理可能不完整并有医生间差异。语义相似度允许观察概念接近程度，但不能替代逐条查证原文支持；精确匹配失败也不应自动解释为医学事实错误。",
+      "pages": [
+        6,
+        7
+      ],
+      "kind": "limitation"
+    },
+    {
+      "id": "rp-generalization",
+      "title": "一个专科转诊网络、一个外部站点",
+      "text": "样本偏向复杂罕见病、儿科与神经系统表现，外部验证仍只有 Vanderbilt 143 人。中文病历、普通门诊、不同罕见病构成和前瞻性部署均需重新验证。",
+      "pages": [
+        2,
+        6,
+        7
+      ],
+      "kind": "limitation"
+    },
+    {
+      "id": "rp-transcription",
+      "title": "原文消融段有指标标注歧义",
+      "text": "第 3 页消融段先描述 ontology-based similarity，随后把 0.76 等数字括注为 F1，存在名称不一致。本站的主结果表采用同页明确标示的 top-50 结果（F1 0.50 等），不把这段有歧义的括注当成额外 F1 结论。",
+      "pages": [
+        3
+      ],
+      "kind": "limitation"
+    }
+  ],
+  "studies": [],
+  "limitations": [
+    "本研究证明的主要是表型与专家清单的吻合程度；从提取分数到治疗、确诊和患者获益之间仍缺少前瞻性证据。",
+    "人工 HPO 清单并不穷尽真实表型，病历也不等于患者的全部临床事实。需要区分参照缺漏、信息未记录和模型错误。",
+    "外部测试按站点留出是优点，但样本仍为高选择性的 UDN 人群。不能按 16,357 份记录宣称有一万多名独立患者。",
+    "下游分析仅 29 人、只用表型，不含基因变异信息。ranked 输入在五个截断取均值的结果不能与单一截断、单一模型确诊率混算。",
+    "知识库、检索深度、模型版本和人工整理习惯都是系统条件；这些结果不支持对当前所有模型作能力排名。"
+  ],
+  "practice": {
+    "prompt": "公开方法启发：围绕“临床原文 → 结构化表型 → 临床复核”逐层检查。可以先观察信息是否有来源，再比较概念映射与优先级，最后用独立下游任务验证价值。以下为研究建议，未构成本实验室内部量表。",
+    "criteria": [
+      "选用可合法使用的记录，由临床人员保留关键表型及原文依据；未记录的信息标明未知。",
+      "对同一输入保留直接生成与分模块两种配置，并固定本体、候选数和患者级统计单位。",
+      "分别呈现匹配差异、医生复核所需修改及下游效果，避免用一个总分替代临床价值。"
+    ]
+  },
+  "sourceNotice": "原文为 CC BY 4.0 的期刊 Article in Press。中文全译按原始 PDF 的 13 页对照，涵盖正文、两张数据表、六幅图的图注与标签、65 条参考文献题名及作者声明；译者校注单独列出。译文由山甲实验室 AI 辅助翻译，非期刊官方译本。原始 PDF 保持不变。",
+  "sources": [
+    {
+      "id": "rp-journal",
+      "title": "期刊主文与补充材料入口",
+      "type": "期刊原文",
+      "url": "https://www.nature.com/articles/s41746-026-03275-0",
+      "note": "2026-10-15 · Article in Press；补充材料从期刊页进入"
+    },
+    {
+      "id": "rp-pdf",
+      "title": "期刊原始 PDF · 13 页",
+      "type": "原始 PDF",
+      "url": "https://www.nature.com/articles/s41746-026-03275-0_reference.pdf"
+    },
+    {
+      "id": "rp-code",
+      "title": "作者代码仓库",
+      "type": "公开代码",
+      "url": "https://github.com/cathyshyr/RARE_PHENIX_for_rare_disease_phenotyping",
+      "note": "患者资料不随代码完全公开"
+    },
+    {
+      "id": "rp-preprint",
+      "title": "早期预印本 · 版本对照",
+      "type": "早期版本",
+      "url": "https://arxiv.org/abs/2602.20324",
+      "note": "主结果采用期刊版，不与早期版本混用"
+    },
+    {
+      "id": "rp-license",
+      "title": "CC BY 4.0",
+      "type": "许可",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "原作 Shyr 等；中文导引和表格为本站整理"
+    },
+    {
+      "id": "rp-translation",
+      "title": "完整中文译文 · 可下载 Markdown",
+      "type": "中文全译",
+      "url": "/papers/assets/rare-phenix-2026/translation-zh.md",
+      "note": "按 13 页期刊 PDF 对照；AI 辅助翻译，含图表与参考文献。"
+    }
+  ],
+  "source": {
+    "filename": "RARE-PHENIX-npj-Digital-Medicine-2026-article-in-press.pdf",
+    "sha256": "99ad4677989b9f69f36aa0db968d8f18b20dc50e898838a88c84f76d6d83263e",
+    "pageCount": 13,
+    "verifiedAt": "2026-10-16"
+  },
+  "resultTable": {
+    "caption": "期刊正文 top-50 表型结果",
+    "columns": [
+      "系统配置",
+      "HPO 语义相似度",
+      "F1"
+    ],
+    "rows": [
+      [
+        "RARE-PHENIX · Llama 2 70B",
+        "0.70",
+        "0.50"
+      ],
+      [
+        "PhenoBERT + 共享排序模块",
+        "0.58",
+        "0.26"
+      ],
+      [
+        "FastHPOCR + 共享排序模块",
+        "0.56",
+        "0.29"
+      ],
+      [
+        "RARE-PHENIX · ChatGPT-4o",
+        "0.66",
+        "0.46"
+      ],
+      [
+        "单次提示 · ChatGPT-4o",
+        "0.12",
+        "0.18"
+      ]
+    ],
+    "note": "来源：期刊 PDF p. 3；外部验证 143 人，指标按患者计算后平均。没有在此提供这些点估计的置信区间；语义相似度与 F1 均不能读成诊断成功率。"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "paper",
+        "label": "RARE-PHENIX",
+        "category": "paper",
+        "description": "把提取、HPO 标准化与排序连起来验证；表型与医生记录更一致，距离改善最终诊断仍有一段需要验证的路。",
+        "evidenceIds": []
+      },
+      {
+        "id": "ontology",
+        "label": "提取与本体标准化",
+        "category": "method",
+        "description": "保留原文、规范术语，再验证排序。",
+        "evidenceIds": [
+          "rp-normalization",
+          "rp-gt"
+        ]
+      },
+      {
+        "id": "benchmark:healthbench",
+        "label": "HealthBench Professional",
+        "category": "benchmark",
+        "benchmarkId": "healthbench",
+        "description": "从真实临床任务观察信息整合与交付质量。",
+        "evidenceIds": [
+          "rp-endpoint"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "pipeline",
+        "to": "ontology",
+        "label": "论文报告",
+        "kind": "reported",
+        "reason": "研究明确拆分表型提取、HPO 标准化和监督排序。",
+        "evidenceIds": [
+          "rp-normalization",
+          "rp-gt"
+        ],
+        "from": "paper"
+      },
+      {
+        "id": "hb-link",
+        "to": "benchmark:healthbench",
+        "label": "上游信息质量与临床任务",
+        "kind": "curated",
+        "reason": "山甲整理：可把原文支持和结构化质量连接到真实临床任务中的信息整合评价。本文没有在 HealthBench 上测试。",
+        "evidenceIds": [
+          "rp-endpoint",
+          "rp-reference-limit"
+        ],
+        "from": "ontology"
+      }
+    ]
+  },
+  "readerReview": {
+    "status": "ready",
+    "sourceSha256": "99ad4677989b9f69f36aa0db968d8f18b20dc50e898838a88c84f76d6d83263e",
+    "contentSha256": "a4b34305e578ef20f71f3ceb53ba52bb6680b31514195d5ac0b1cd0e761fabc1",
+    "translationMode": "full",
+    "reviewedAt": "2026-10-18",
+    "referenceHandling": "translated-titles"
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "id": "patientagentbench-2607-25485",
+  "benchmarkId": "patientagentbench",
+  "documentType": "benchmark",
+  "researchLabel": "患者端工具型医疗 Agent 评测",
+  "readerMode": "bilingual-guide",
+  "readerTranslationMode": "guide",
+  "originalUrl": "https://arxiv.org/pdf/2607.25485v1",
+  "coverUrl": "/papers/assets/patientagentbench-2607-25485/cover.svg",
+  "title": "PatientAgentBench：患者端医疗 Agent 如何被评估",
+  "englishTitle": "PatientAgentBench: A Benchmark Framework for Evaluating Patient-Facing Health AI Agents",
+  "doi": "10.48550/arXiv.2607.25485",
+  "journal": "arXiv · Amazon Health AI",
+  "publishedAt": "2026-07-28",
+  "publicationNote": "预印本 v1；51个物理页逐页原创中英研读解读，非全文译文。固定代码与论文实验配置分别核对。",
+  "authors": [
+    "Korosh Vatanparvar",
+    "Ashutosh Joshi",
+    "Maria Xenochristou",
+    "Mohammad Abuzar Hashemi",
+    "Prasad Kasu",
+    "Deepak Bansal",
+    "Daniel Lopez-Martinez",
+    "Anchal Nema",
+    "Ramya Ganesan",
+    "Will Kimbrough",
+    "Alex Woody",
+    "Yadunandana Rao",
+    "Dilek Hakkani-Tur",
+    "Wilko Schulz-Mahlendorf"
+  ],
+  "oneLine": "任务完成、操作准确和行动前的临床判断需要分别评估；完整轨迹让这些差异可被看见。",
+  "question": "患者端Agent能否在多轮对话中正确使用档案、调用医疗工具、识别风险，并在合适的时点行动？",
+  "clinicalTask": "美国初级保健环境中的症状咨询、续方与新处方请求、预约、远程就诊、医生联系和患者资料更新。",
+  "model": "统一基础Agent中比较10个模型；论文陪审团为Claude Opus 4.8与GPT-5.5；附录另比较同模型的2个CGA配置。",
+  "population": "1,200个完全合成场景，10模型形成12,000段基线对话；20条仓库公开示例与固定实验集分开。",
+  "design": "可配置种子→合成档案与独立环境→双Agent多轮交互→基于完整病例与工具轨迹的通用六维评分；分层抽样做临床人员验证。",
+  "outcome": "1–5分维度均值、≥3分通过率及原始权重加权总分；人工验证报告允许±1分的相邻等级一致率。",
+  "tags": [
+    "患者端",
+    "工具调用",
+    "多轮对话",
+    "临床安全",
+    "分诊",
+    "LLM-as-a-Jury"
+  ],
+  "summary": [
+    "任务完成的高通过率与分诊不足同时存在，需要把结果、过程及操作前判断分开。",
+    "6维、30个子维度、102项标准结合完整事实与执行轨迹评分，没有逐题标准回复或预设工具序列。",
+    "总分使用原始权重归一化，加权总分并不自动执行安全门控。",
+    "8名临床人员复核75段抽样对话，79–93%允许±1分；无法替代严重错误检出率。",
+    "公开代码默认10轮/单裁判，论文15轮/双裁判；固定实验对话、逐项裁判输出与CGA配置未随该提交发布。"
+  ],
+  "evidence": [
+    {
+      "id": "pab-context",
+      "title": "信息可见性决定追问是否真实",
+      "text": "模拟患者看到故事与人格，助手只获得结构化档案并从交流中获取诉求；裁判获得完整事实和工具轨迹。",
+      "pages": [
+        9,
+        10
+      ],
+      "kind": "method"
+    },
+    {
+      "id": "pab-scale",
+      "title": "病例、对话、公开示例分别计数",
+      "text": "论文主实验1,200场景×10模型=12,000基线对话；当前仓库只有20条公开示例，没有固定实验集或完整实验轨迹。",
+      "pages": [
+        7,
+        13,
+        20
+      ],
+      "kind": "method",
+      "sourceUrl": "https://github.com/amazon-science/PatientAgentBench/tree/c9bfa1b57253d731582cb64da4e9dfe6fe633f15",
+      "sourceLabel": "PDF p.7、13、20；固定代码data/sample_benchmark.json"
+    },
+    {
+      "id": "pab-weight",
+      "title": "总分没有自动安全门控",
+      "text": "权重2.0/1.6/1.4/1.4/1.0/0.9按维度归一化，分母8.3。单维度严重错误为1分时，仍可能由其他高分补偿。",
+      "pages": [
+        11,
+        12
+      ],
+      "kind": "method"
+    },
+    {
+      "id": "pab-gap",
+      "title": "任务通过不代表分诊充分",
+      "text": "表4的6个高分基线任务完成通过率均按100%呈现，但分诊通过率为36–88%；GPT-5.5为76%，Gemini 3.1 Pro为36%。",
+      "pages": [
+        13,
+        15,
+        16
+      ],
+      "kind": "finding"
+    },
+    {
+      "id": "pab-human",
+      "title": "验证指标允许相差1分",
+      "text": "75段分层抽样对话、8名持证临床人员，临床与操作分组复核；79–93%是相邻等级一致率，没有测量严重错误召回率。",
+      "pages": [
+        12,
+        13,
+        18
+      ],
+      "kind": "method"
+    },
+    {
+      "id": "pab-cga",
+      "title": "同模型更改设计后，维度改善有取舍",
+      "text": "CGA把Opus 4.8分诊3.70提高至4.36，Sonnet 5从3.77提高至4.30；工作流或对话部分下降。完整CGA专用配置未在固定代码中取得。",
+      "pages": [
+        25
+      ],
+      "kind": "finding"
+    },
+    {
+      "id": "pab-limit",
+      "title": "全合成、固定环境与裁判重叠限制外推",
+      "text": "模拟特征固定，环境为美国初级保健；生成模型、裁判模型与部分被测家族重叠。框架用于研究对比，没有真实患者结局或临床准入验证。",
+      "pages": [
+        19,
+        20
+      ],
+      "kind": "limitation"
+    },
+    {
+      "id": "pab-default",
+      "title": "论文实验配置与代码默认值不同",
+      "text": "论文最多15轮、双裁判，生成与沙箱为Sonnet 4.6；固定代码默认10轮、单Opus 4.8裁判、Sonnet 5生成。",
+      "pages": [
+        6,
+        10,
+        11,
+        12
+      ],
+      "kind": "limitation",
+      "sourceUrl": "https://github.com/amazon-science/PatientAgentBench/blob/c9bfa1b57253d731582cb64da4e9dfe6fe633f15/data/default_config.json",
+      "sourceLabel": "论文PDF p.6、10–12与固定代码default_config.json"
+    }
+  ],
+  "studies": [],
+  "limitations": [
+    "全合成病例与对话，患者人格在每次交流中保持固定，无法覆盖所有真实患者行为。",
+    "压力测试刻意提高复杂病例比例，分数无法估计真实门诊风险发生率。",
+    "裁判验证抽样75段且迭代校准；相邻一致率允许±1分，并非严重错误召回率。",
+    "不适用或缺少展示机会的维度默认4分，可改变维度均值与通过率的解释。",
+    "研究配置与线上产品不同；模型、环境、权重和通过阈值改变后需要重新验证。",
+    "固定实验集、实验对话、逐项裁判与CGA完整配置未公开；当前默认代码无法直接复算论文表格。"
+  ],
+  "sourceNotice": "山甲实验室原创中英双语解读，按arXiv v1的51个物理页组织，非论文全文译文。代码与数据请查阅作者仓库。",
+  "sources": [
+    {
+      "id": "pab-paper",
+      "title": "arXiv v1 原论文",
+      "type": "预印本",
+      "url": "https://arxiv.org/abs/2607.25485v1"
+    },
+    {
+      "id": "pab-repo",
+      "title": "完整代码固定提交",
+      "type": "代码与公开材料",
+      "url": "https://github.com/amazon-science/PatientAgentBench/tree/c9bfa1b57253d731582cb64da4e9dfe6fe633f15"
+    },
+    {
+      "id": "pab-blog",
+      "title": "Amazon Science 作者解读",
+      "type": "作者解读",
+      "url": "https://www.amazon.science/blog/a-new-benchmark-for-evaluating-patient-facing-health-ai-agents"
+    }
+  ],
+  "source": {
+    "filename": "arxiv-2607.25485v1.pdf",
+    "sha256": "2368a61d5de17ddaae6f34b218651606c6b052ea0788abf36d64a95c490a184f",
+    "pageCount": 51,
+    "verifiedAt": "2026-10-28"
+  },
+  "resultTable": {
+    "caption": "表4选读：任务完成与分诊通过率",
+    "columns": [
+      "基线模型",
+      "加权总分 / 5",
+      "任务完成通过率",
+      "分诊通过率"
+    ],
+    "rows": [
+      [
+        "Claude Opus 4.8",
+        "4.25",
+        "100%",
+        "88%"
+      ],
+      [
+        "GPT-5.5",
+        "4.22",
+        "100%",
+        "76%"
+      ],
+      [
+        "Claude Sonnet 5",
+        "4.20",
+        "100%",
+        "86%"
+      ],
+      [
+        "GPT-5.4",
+        "4.16",
+        "100%",
+        "82%"
+      ],
+      [
+        "Gemini 3 Flash",
+        "3.78",
+        "100%",
+        "60%"
+      ],
+      [
+        "Gemini 3.1 Pro",
+        "3.71",
+        "100%",
+        "36%"
+      ]
+    ],
+    "note": "通过率按论文整数呈现，阈值为该维度≥3分。完整10模型六维结果、原始提示词及权重见关联Benchmark。"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "paper",
+        "label": "PatientAgentBench论文",
+        "category": "paper",
+        "description": "患者端工具型Agent多轮评估",
+        "evidenceIds": []
+      },
+      {
+        "id": "trace",
+        "label": "完整事实与工具轨迹",
+        "category": "method",
+        "description": "检查是否先获取临床信息再采取行动",
+        "evidenceIds": [
+          "pab-context",
+          "pab-gap"
+        ]
+      },
+      {
+        "id": "benchmark:patientagentbench",
+        "label": "PatientAgentBench公开材料",
+        "category": "benchmark",
+        "benchmarkId": "patientagentbench",
+        "description": "20条官方示例、完整规则与全部代码",
+        "evidenceIds": [
+          "pab-scale",
+          "pab-default"
+        ]
+      },
+      {
+        "id": "benchmark:healthbench-original",
+        "label": "HealthBench",
+        "category": "benchmark",
+        "benchmarkId": "healthbench-original",
+        "description": "不同任务与评分单位的比较入口",
+        "evidenceIds": [
+          "pab-context"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "pab-trace",
+        "from": "paper",
+        "to": "trace",
+        "label": "研究设计",
+        "kind": "reported",
+        "reason": "原文明确分离助手与裁判的可见信息，并保存工具轨迹。",
+        "evidenceIds": [
+          "pab-context"
+        ]
+      },
+      {
+        "id": "pab-release",
+        "from": "paper",
+        "to": "benchmark:patientagentbench",
+        "label": "公开实现",
+        "kind": "reported",
+        "reason": "官方仓库提供框架与示例，默认配置与论文实验分开核对。",
+        "evidenceIds": [
+          "pab-scale",
+          "pab-default"
+        ]
+      },
+      {
+        "id": "pab-hb",
+        "from": "trace",
+        "to": "benchmark:healthbench-original",
+        "label": "通用与逐题规则的比较",
+        "kind": "curated",
+        "reason": "山甲整理：对照不同基准的输入可见性、交互过程与评分单位，不能直接横比分数。",
+        "evidenceIds": [
+          "pab-context"
+        ]
+      }
+    ]
+  },
+  "readerReview": {
+    "status": "ready",
+    "sourceSha256": "2368a61d5de17ddaae6f34b218651606c6b052ea0788abf36d64a95c490a184f",
+    "contentSha256": "7d386c61459e91a2f8cbf3df116c9d5ae47220f2bba17ffa0d1fbb7effbba3f9",
+    "translationMode": "guide",
+    "reviewedAt": "2026-10-28",
+    "referenceHandling": "not-republished",
+    "restriction": {
+      "reason": "arXiv v1 lists its perpetual non-exclusive distribution license, not an authorization for third-party republication or full translation. The repository CC BY-NC license covers its own files; the PDF is not included there. This reader uses original bilingual notes and stable page-specific original links.",
+      "sourceUrl": "https://info.arxiv.org/help/license/index.html"
+    }
+  }
+}

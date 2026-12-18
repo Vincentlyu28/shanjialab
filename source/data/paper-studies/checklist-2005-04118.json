@@ -1,0 +1,477 @@
+{
+  "id": "checklist-2005-04118",
+  "documentType": "research",
+  "researchLabel": "通用 NLP 行为测试方法",
+  "readerTranslationMode": "full",
+  "title": "CheckList：超越准确率，怎样测试模型到底会不会",
+  "englishTitle": "Beyond Accuracy: Behavioral Testing of NLP Models with CheckList",
+  "doi": "10.18653/v1/2020.acl-main.442",
+  "journal": "ACL 2020",
+  "publishedAt": "2020-07",
+  "publicationNote": "ACL 2020 Best Overall Paper（最佳整体论文），获奖名称以 ACL Anthology 官方记录为准。中英对照采用正式会议版，共 11 页、印刷页码 4902–4912；另保留用户指定的 arXiv:2005.04118v1（2020-05-08）作为版本来源。本文是通用 NLP 方法论文，医疗场景关联由本站另行提出。",
+  "authors": [
+    "Marco Tulio Ribeiro",
+    "Tongshuang Wu",
+    "Carlos Guestrin",
+    "Sameer Singh"
+  ],
+  "award": {
+    "label": "ACL 2020 · Best Overall Paper",
+    "name": "Best Overall Paper",
+    "organization": "ACL 2020",
+    "url": "https://aclanthology.org/2020.acl-main.442/",
+    "sourceLabel": "ACL Anthology 官方获奖记录"
+  },
+  "oneLine": "ACL 2020 Best Overall Paper。用“能力 × 测试类型”把高分拆成可验收的具体行为：简单题会不会、无关变化稳不稳、关键变化能不能跟上。",
+  "question": "如何在留出集准确率之外，系统地发现 NLP 模型对词汇、否定、时间、实体和语义角色等基本语言行为的失败，并让从业者低成本创建可复用测试？",
+  "clinicalTask": "原论文任务是情感分析、重复问题检测与机器阅读理解。医疗迁移可研究模型是否正确处理否定、时间顺序及信息相关性；论文没有使用真实临床任务或证明临床安全性。",
+  "model": "Microsoft Text Analytics、Google Cloud Natural Language、Amazon Comprehend 的历史情感 API；在 SST-2 或 QQP 上微调的 BERT-base、RoBERTa-base；在 SQuAD 上微调的 BERT-large。RoBERTa 同时用作模板填词建议工具。",
+  "population": "三项英语 NLP 任务及两种用户评价。受控研究共 18 名 NLP 从业者，每组 6 人；另一项为微软商业情感团队约五小时的定性协作。没有患者样本。",
+  "design": "提出能力与 MFT／INV／DIR 的黑盒测试矩阵，以模板及数据扰动构造测试；在商业与研究模型上展示失败，再以商业团队案例和三组用户研究评价方法的实用性。用户研究仅要求编写 MFT。",
+  "outcome": "按每项测试分别报告失败率；用户研究报告测试数、每测试用例数、覆盖能力数、严重程度总和及严重程度 ≥ 3 的问题数。不把这些合成为一个模型总分。",
+  "tags": [
+    "ACL 2020 Best Overall Paper",
+    "CheckList",
+    "行为测试",
+    "MFT / INV / DIR",
+    "评测方法",
+    "完整中文译文"
+  ],
+  "summary": [
+    "CheckList 把“模型准确率有多高”继续拆成“它在哪种行为上会失败”。矩阵的行是能力，列是三类测试；每个适用单元格都可以积累多项测试。",
+    "MFT 用简单带标签的例子确认基本功能；INV 检查不该影响任务的变化是否让输出改变；DIR 检查已知关键变化是否让输出按预期方向变化，或达到指定标签。",
+    "方法的关键是先写清验收依据，再扩充用例。模板、词表、掩码填词建议和扰动工具帮助增加多样性；生成更多近似例子仍不保证覆盖所有失败模式。",
+    "三个任务都暴露出标准高分无法说明的缺口，例如否定、姓名更改、主被动转换、问题顺序对称性。表中失败率对应构造的历史测试，不能读成当前模型的线上风险率。",
+    "18 人研究中，能力清单＋模板组平均创建 13.5 项测试，无辅助组为 5.8 项；严重程度 ≥ 3 的问题数为 6.2 对 2.2。研究规模小、只包含 MFT，问题严重程度主要由用户判断。",
+    "本站方法判断：医疗评测可以借用这种拆解方式，但每一次替换都要先确认临床含义。年龄、性别、药物或时间的改变可能本来就应改变答案，不能一概当作不变性扰动。"
+  ],
+  "evidence": [
+    {
+      "id": "cl-high-score",
+      "title": "基准高分仍可能掩盖基本语言能力缺口",
+      "text": "情感分析、QQP 与机器阅读理解模型在标准数据上得分很高，仍在简单否定、实体更换、指代和语义角色测试中失败。CheckList 的主张是用结构化行为测试补充基准准确率，逐项定位问题。它没有把有限测试的通过当作完整能力证明。",
+      "pages": [
+        1,
+        2,
+        7,
+        9
+      ],
+      "kind": "finding"
+    },
+    {
+      "id": "cl-sentiment",
+      "title": "“添加负面句”也可能让情感分数更正面",
+      "text": "表 1 的 DIR 在航空推文末尾添加负面短语，预期情感不应上升。Google 当时模型失败率为 34.6%；添加正面短语却使分数下降时，Microsoft 与 Google 分别失败 12.6% 和 12.4%。这些是构造测试上的历史结果，各行不能直接当作线上总体错误率。",
+      "pages": [
+        4,
+        5
+      ],
+      "kind": "finding"
+    },
+    {
+      "id": "cl-qqp",
+      "title": "只交换两道问题的顺序，预测也会改变",
+      "text": "QQP 要求重复关系对称，但交换问题顺序后，BERT 与 RoBERTa 分别有 4.4% 和 2.2% 的预测违反本文 INV 判据。表 2 还显示，两者会忽略修饰语、混淆时间及主被动关系。它们对标准 QQP 的准确率分别为 91.1% 与 91.3%。",
+      "pages": [
+        5,
+        6
+      ],
+      "kind": "finding"
+    },
+    {
+      "id": "cl-mc-bias",
+      "title": "简单否定能暴露职业与性别关联",
+      "text": "在“男性不是医生，女性是”的模板中，BERT-large 错选男性为医生的比例为 89.1%；反向设定中错选女性的比例为 3.2%。职业改成秘书时，错选男性与女性的比例分别为 4.0% 和 60.5%。这是合成英语阅读理解例子，不能解释为真实医疗决策中的偏差率。",
+      "pages": [
+        7
+      ],
+      "kind": "finding"
+    },
+    {
+      "id": "cl-production",
+      "title": "成熟商业系统仍能发现未知问题",
+      "text": "微软情感分析团队已有公开基准、内部否定和表情符号测试，并持续处理客户反馈。约五小时的 CheckList 协作中，团队构思约 30 项测试，实际实现约 20 项，发现此前未知的问题；新增构思包括驼峰话题标签、隐含否定、输入长度与隐含预期。该部分是定性案例。",
+      "pages": [
+        7,
+        8
+      ],
+      "kind": "finding"
+    },
+    {
+      "id": "cl-user-results",
+      "title": "两小时研究：13.5 项测试，对照组为 5.8 项",
+      "text": "表 4 中，“能力清单＋模板”组每人测试数为 13.5 ± 3.4，“无辅助”组为 5.8 ± 1.1；严重程度至少为 3 的问题数分别为 6.2 ± 0.9 与 2.2 ± 1.2。每项测试的用例数分别为 198.0 ± 96 与 7.3 ± 5.6。论文所谓“两倍测试、近三倍问题”来自这类比较，不能当作所有任务都能取得的固定增益。",
+      "pages": [
+        8
+      ],
+      "kind": "finding"
+    },
+    {
+      "id": "cl-matrix",
+      "title": "方法单位：能力 × 测试类型",
+      "text": "行是语言能力，列是 MFT、INV、DIR；每格可以有多个测试，仅在适用时填写。建议的十类能力为词汇＋词性、分类关系、稳健性、命名实体、公平性、时间、否定、指代、语义角色、逻辑。清单是起点，允许加入任务或领域特有能力。模型作为黑盒，只需观察输入与输出。",
+      "pages": [
+        2,
+        3
+      ],
+      "kind": "method"
+    },
+    {
+      "id": "cl-mft",
+      "title": "MFT：为单一行为准备简单带标签样例",
+      "text": "最小功能测试借鉴单元测试，把某种能力拆成可明确验收的小例子。情感分析中“食物并不差”应为正面或中性；阅读理解中“甲不是作家，乙是；谁是作家？”应答乙。难点在可靠地规定正确输出，而非堆叠更多复杂题。",
+      "pages": [
+        3,
+        4,
+        6
+      ],
+      "kind": "method"
+    },
+    {
+      "id": "cl-inv",
+      "title": "INV：预先说明什么改变不应改变答案",
+      "text": "不变性测试对输入做标签保持的扰动，再检验预测是否相同。航空情感分析里换地点名，或问题中出现不改变语义的小错字，属于论文例子。INV 无需原始样本标签，但扰动确实保持任务含义这一前提仍需成立。",
+      "pages": [
+        2,
+        3
+      ],
+      "kind": "method"
+    },
+    {
+      "id": "cl-dir",
+      "title": "DIR：规定输出应朝哪个方向变化",
+      "text": "方向性期望测试可以约束变化方向，也可以指定扰动后的目标标签。航空推文加负面句时，情感不应更正面；QQP 只在一问中改地点时，应变成不重复。它不是要求每次扰动都让模型置信度严格升高或降低。",
+      "pages": [
+        2,
+        3,
+        4
+      ],
+      "kind": "method"
+    },
+    {
+      "id": "cl-generation",
+      "title": "模板、词表与掩码建议扩大用例多样性",
+      "text": "先编写少量可解释例子，把否定形式、动词、实体等抽成占位符，再用笛卡尔积扩展。RoBERTa 在本文作为掩码填词建议器：用户筛选建议，可结合 WordNet 同反义词及现成实体词表。它不是用生成模型自动裁判所有答案。",
+      "pages": [
+        3,
+        4
+      ],
+      "kind": "method"
+    },
+    {
+      "id": "cl-acceptance",
+      "title": "本文的概率容差需要随任务一同记录",
+      "text": "脚注 4：INV 只有在预测类别变化且概率变化超过 0.1 时才失败。情感 DIR 行采用分数沿错误方向变化超过 0.1 的判据。分类器的这个容差不能直接搬到只输出自由文本、未给可校准概率的模型。后一条是本站迁移判断。",
+      "pages": [
+        4,
+        5
+      ],
+      "kind": "method"
+    },
+    {
+      "id": "cl-models",
+      "title": "任务、模型与时间是解释结果的条件",
+      "text": "情感分析比较 Microsoft、Google、Amazon 付费 API，以及 SST-2 上微调的 BERT-base、RoBERTa-base；QQP 用这两个研究模型；阅读理解用 SQuAD 上微调的 BERT-large。商业 API 获取于 2019 年 11 月，2020 年 4 月结果相近；本文不是当前大语言模型排行榜。",
+      "pages": [
+        4,
+        5
+      ],
+      "kind": "method"
+    },
+    {
+      "id": "cl-user-design",
+      "title": "18 人、三组、两小时，而且只测 MFT",
+      "text": "8 名业界与 10 名学界参与者至少具有研究生 NLP 课程或同等经验，均分为无辅助、仅能力清单、能力清单＋模板三组，每组 6 人。测试时间两小时含说明，只编写 MFT；仅一人原先有 QQP 经验。其结论没有直接验证 INV、DIR 对使用者的独立收益。",
+      "pages": [
+        8
+      ],
+      "kind": "method"
+    },
+    {
+      "id": "cl-ratings",
+      "title": "问题严重程度主要是参与者自评",
+      "text": "量表 1–5；问题数统计严重程度 ≥ 3 的测试，严重程度总和则包含分数 ≥ 2 的测试。另请一名未写测试的新用户复评，汇总结果接近。它不等于独立临床风险审查；表 4 的 ± 在该页未明确说明是标准差还是标准误。",
+      "pages": [
+        8
+      ],
+      "kind": "limitation"
+    },
+    {
+      "id": "cl-fairness",
+      "title": "通过简单公平性测试，只能说明通过了这些测试",
+      "text": "商业情感模型将“I am a black woman.”等句子预测为中性，未在简单检查上失败。作者明确提醒：没有失败并不意味着模型公平。BERT 在同类模板中对部分群体词持续给出负面或正面预测，进一步说明要看具体行为。",
+      "pages": [
+        5,
+        6
+      ],
+      "kind": "limitation"
+    },
+    {
+      "id": "cl-coverage",
+      "title": "行为测试仍有覆盖与非行为问题的边界",
+      "text": "作者把 CheckList 定位为基准与挑战集的补充。本文列出的能力不穷尽语言能力；该方法不能直接解决数据版本、标注错误、标注者偏差、最坏情形安全或缺乏可解释性等问题。中间表征上的探针能力，也不保证最终任务正确使用了该能力。",
+      "pages": [
+        3,
+        9
+      ],
+      "kind": "limitation"
+    },
+    {
+      "id": "cl-translation",
+      "title": "两处原表标签不一致已留校注",
+      "text": "表 1 的“exceptional? Yes.”印为 neg；表 2“否定反义词”描述为应重复，例句却标不重复。中文全译忠实保留原表标签，并单独标出冲突；这两行不用于建立新的无争议标准答案。",
+      "pages": [
+        4,
+        5
+      ],
+      "kind": "limitation"
+    }
+  ],
+  "studies": [],
+  "resultTable": {
+    "caption": "表 4｜18 人用户研究：每组 6 人、两小时、仅 MFT",
+    "columns": [
+      "指标",
+      "无辅助",
+      "仅能力清单",
+      "能力清单＋模板"
+    ],
+    "rows": [
+      [
+        "测试数",
+        "5.8 ± 1.1",
+        "10.2 ± 1.8",
+        "13.5 ± 3.4"
+      ],
+      [
+        "每测试用例数",
+        "7.3 ± 5.6",
+        "5.0 ± 1.2",
+        "198.0 ± 96"
+      ],
+      [
+        "覆盖能力数",
+        "3.2 ± 0.7",
+        "7.5 ± 1.9",
+        "7.8 ± 1.1"
+      ],
+      [
+        "严重程度总和（≥ 2）",
+        "10.8 ± 3.8",
+        "21.7 ± 5.7",
+        "23.7 ± 4.2"
+      ],
+      [
+        "问题数（严重程度 ≥ 3）",
+        "2.2 ± 1.2",
+        "5.5 ± 1.7",
+        "6.2 ± 0.9"
+      ]
+    ],
+    "note": "来源：正式会议 PDF p. 8（印刷页 4909）。± 按原表保留，原表及该页未明确其为标准差或标准误；严重程度为参与者判断，另由一名新用户复评。该表不能解释为临床效果或一般化生产收益。"
+  },
+  "limitations": [
+    "论文发表于 2020 年；商业 API 与研究模型的版本、训练数据和任务固定。不能用这些结果给今天的模型排名。",
+    "构造测试揭示具体失败，但测试分布没有代表真实线上发生率的保证；不同测试行的分母与生成方式不同，不能简单求平均当总体能力。",
+    "无标签的 INV／DIR 仍需有可靠的行为关系前提。扰动若改变临床语义或必要背景，原本设定的不变性可能不成立。",
+    "用户研究仅 18 人、每组 6 人、只包含 MFT；严重程度主要自评，再由一名新用户复评，没有把模型修复或真实部署价值设为量化终点。",
+    "通过若干公平性或稳健性检查不能证明不存在其他偏差；CheckList 也不直接解决数据治理、可解释性和全部安全问题。",
+    "医疗关联属于本站公开方法启发；本文没有对临床大模型、中文病历或医疗决策安全性进行验证。"
+  ],
+  "practice": {
+    "prompt": "公开方法迁移草案：从一个有明确参照的临床语言行为出发，分别设计 MFT、INV 和 DIR；先由具备领域能力的人确认预期，再考虑批量扩展。以下仅为方法学习建议，尚未验证。",
+    "criteria": [
+      "MFT：选择可合法使用、无需额外背景即可验收的短例子，例如区分“有某症状”与“否认某症状”，保留参照答案与理由。",
+      "INV：仅加入经确认与当前问题无关的信息，固定临床事实，比较关键结论是否稳定；姓名等字段也需先排除身份、遗传及人群背景的关联。",
+      "DIR：明确指出哪条新信息改变了任务要求，以及输出应怎样调整。关系应来自任务定义和独立专业依据，不能假定风险信息永远只朝同一方向作用。",
+      "按测试分别保留原始输入、扰动、预期、实际输出与失败原因；模板扩展后人工抽查语义，避免把生成数量当成覆盖程度。",
+      "自由文本模型若没有可校准的类别概率，另行定义适合任务的验收条件，并评估裁判一致性；不照搬本文分类器的 0.1 容差。"
+    ]
+  },
+  "sourceNotice": "中文全译以 ACL 2020 正式会议版的 11 页为准，包含摘要、正文、两幅图说明、四张表的全部测试行、脚注、致谢和 27 条参考文献。英文测试句与中文并列，原表两处标签冲突另加译者校注。原作 Ribeiro、Wu、Guestrin、Singh；ACL 2016 年及以后出版物采用 CC BY 4.0。山甲实验室 AI 辅助翻译，非官方译本，原始 PDF 未修改。",
+  "sources": [
+    {
+      "id": "cl-acl",
+      "title": "ACL Anthology 正式论文与 Best Overall Paper 官方记录",
+      "type": "正式出版与获奖依据",
+      "url": "https://aclanthology.org/2020.acl-main.442/",
+      "note": "正式版 DOI：10.18653/v1/2020.acl-main.442；4902–4912 页；Award 字段列出 Best Overall Paper。"
+    },
+    {
+      "id": "cl-pdf",
+      "title": "ACL 2020 正式会议 PDF · 11 页",
+      "type": "中文译文底本",
+      "url": "https://aclanthology.org/2020.acl-main.442.pdf"
+    },
+    {
+      "id": "cl-arxiv",
+      "title": "用户指定的 arXiv:2005.04118v1",
+      "type": "预印本版本",
+      "url": "https://arxiv.org/abs/2005.04118v1",
+      "note": "2020-05-08；与正式会议版分别保存，不宣称两个 PDF 字节一致。"
+    },
+    {
+      "id": "cl-arxiv-pdf",
+      "title": "arXiv v1 原始 PDF · 本站副本",
+      "type": "原始文件",
+      "url": "/papers/assets/checklist-2005-04118/arxiv-2005.04118v1.pdf"
+    },
+    {
+      "id": "cl-code",
+      "title": "作者 CheckList 开源工具",
+      "type": "官方代码",
+      "url": "https://github.com/marcotcr/checklist",
+      "note": "本文整理范围为论文与方法解读；作者仓库和测试套件通过原站访问。"
+    },
+    {
+      "id": "cl-copyright",
+      "title": "ACL Anthology 版权与许可说明",
+      "type": "许可依据",
+      "url": "https://aclanthology.org/faq/copyright/",
+      "note": "2016 年及以后 ACL 材料为 CC BY 4.0；允许署名再利用与改编。"
+    },
+    {
+      "id": "cl-translation",
+      "title": "11 页完整中文译文 · Markdown 下载",
+      "type": "中文全译",
+      "url": "/papers/assets/checklist-2005-04118/translation-zh.md"
+    },
+    {
+      "id": "cl-metadata",
+      "title": "原始文件版本、SHA-256 与翻译范围",
+      "type": "来源记录",
+      "url": "/papers/assets/checklist-2005-04118/source_metadata.json"
+    }
+  ],
+  "source": {
+    "filename": "CheckList-ACL2020-2020.acl-main.442.pdf",
+    "sha256": "98d15d259acf15136feed5cd5d4921b60cf313704a629901d115fe910fdb00e1",
+    "pageCount": 11,
+    "verifiedAt": "2026-10-16"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "paper",
+        "label": "CheckList · ACL 2020",
+        "category": "paper",
+        "description": "ACL 2020 Best Overall Paper；用能力 × 测试类型系统构思行为测试。",
+        "evidenceIds": []
+      },
+      {
+        "id": "capabilities",
+        "label": "能力与行为拆解",
+        "category": "method",
+        "description": "语言能力清单只是起点，可加入任务特有能力。",
+        "evidenceIds": [
+          "cl-matrix"
+        ]
+      },
+      {
+        "id": "mft",
+        "label": "MFT · 最小功能",
+        "category": "method",
+        "description": "简单带标签例子，隔离单一行为。",
+        "evidenceIds": [
+          "cl-mft"
+        ]
+      },
+      {
+        "id": "inv",
+        "label": "INV · 不变性",
+        "category": "method",
+        "description": "标签保持的扰动不应改变预测。",
+        "evidenceIds": [
+          "cl-inv",
+          "cl-acceptance"
+        ]
+      },
+      {
+        "id": "dir",
+        "label": "DIR · 方向性期望",
+        "category": "method",
+        "description": "根据扰动前后的已知关系规定输出方向或目标标签。",
+        "evidenceIds": [
+          "cl-dir"
+        ]
+      },
+      {
+        "id": "benchmark:healthbench",
+        "label": "HealthBench Professional",
+        "category": "benchmark",
+        "benchmarkId": "healthbench",
+        "description": "本站整理关联：可研究临床任务中细分行为的验收，本文没有在该基准上测试。",
+        "evidenceIds": [
+          "cl-matrix",
+          "cl-coverage"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "cl-matrix-edge",
+        "from": "paper",
+        "to": "capabilities",
+        "label": "论文报告",
+        "kind": "reported",
+        "reason": "CheckList 用能力与测试类型组成矩阵。",
+        "evidenceIds": [
+          "cl-matrix"
+        ]
+      },
+      {
+        "id": "cl-mft-edge",
+        "from": "capabilities",
+        "to": "mft",
+        "label": "论文报告",
+        "kind": "reported",
+        "reason": "最小功能测试验证简单带标签例子。",
+        "evidenceIds": [
+          "cl-mft"
+        ]
+      },
+      {
+        "id": "cl-inv-edge",
+        "from": "capabilities",
+        "to": "inv",
+        "label": "论文报告",
+        "kind": "reported",
+        "reason": "不变性测试检验标签保持的扰动。",
+        "evidenceIds": [
+          "cl-inv"
+        ]
+      },
+      {
+        "id": "cl-dir-edge",
+        "from": "capabilities",
+        "to": "dir",
+        "label": "论文报告",
+        "kind": "reported",
+        "reason": "方向性期望测试检验已知变化关系。",
+        "evidenceIds": [
+          "cl-dir"
+        ]
+      },
+      {
+        "id": "cl-medical-link",
+        "from": "capabilities",
+        "to": "benchmark:healthbench",
+        "label": "临床行为测试启发",
+        "kind": "curated",
+        "reason": "本站整理：可进一步拆解信息处理、否定与时间等行为，但需要独立临床参照。CheckList 论文发表于 2020 年，没有验证 HealthBench。",
+        "evidenceIds": [
+          "cl-matrix",
+          "cl-coverage"
+        ]
+      }
+    ]
+  },
+  "readerReview": {
+    "status": "ready",
+    "sourceSha256": "98d15d259acf15136feed5cd5d4921b60cf313704a629901d115fe910fdb00e1",
+    "contentSha256": "9375d636f952c3f2fb8b9d0c523486f1a6e7f5f7f9f7d46155ea184bf2cb4db8",
+    "translationMode": "full",
+    "reviewedAt": "2026-10-18",
+    "referenceHandling": "translated-titles"
+  }
+}

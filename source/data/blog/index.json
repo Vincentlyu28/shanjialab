@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "zhizhen-ai-company-profile",
+    "title": "智诊科技：AI医疗江湖中的气宗代表",
+    "series": "企业志",
+    "author": "吕坤",
+    "category": "企业志",
+    "publishedAt": "2026-12-17",
+    "updatedAt": "2026-12-17",
+    "featured": true,
+    "excerpt": "从宋宁的两次创业，到好伴 AI 的患者端实测，复盘智诊科技如何为自研医学模型寻找商业支点。",
+    "cover": "/blog/assets/zhizhen-ai-company-profile/cover.webp",
+    "coverAlt": "智诊科技企业志原文封面",
+    "coverWidth": 1080,
+    "coverHeight": 606,
+    "voiceCount": 0
+  },
+  {
+    "slug": "quanzhen-medical-ai-scribing",
+    "title": "全诊医学：AI写病历是不是门好生意？",
+    "series": "企业志",
+    "author": "吕坤",
+    "category": "企业志",
+    "publishedAt": "2026-12-16",
+    "updatedAt": "2026-12-16",
+    "featured": true,
+    "excerpt": "从病历书写到 Workspace，从医生付费到医院采购与医药产业合作，复盘全诊医学十年的产品选择与商业路径。",
+    "cover": "/blog/assets/quanzhen-medical-ai-scribing/image-18.png",
+    "coverAlt": "全诊医学企业志原文封面",
+    "coverWidth": 1080,
+    "coverHeight": 604,
+    "voiceCount": 0
+  },
+  {
+    "slug": "doctors-day-2026",
+    "title": "聊聊医生不想交给AI的事",
+    "series": "医师节特辑",
+    "author": "山甲实验室",
+    "category": "访谈",
+    "publishedAt": "2026-08-19",
+    "updatedAt": "2026-10-08",
+    "featured": true,
+    "excerpt": "如果 AI 能完成越来越多工作，什么事情，你依然不想交给它？15 位临床医生、医学生与医疗 AI 研究者，谈判断、陪伴、责任与学习。",
+    "cover": "/blog/assets/doctors-day-2026-cover.png",
+    "coverAlt": "海面上跃起的鲸鱼、穿山甲标志与山甲实验室公众号字样",
+    "coverWidth": 1080,
+    "coverHeight": 611,
+    "voiceCount": 15
+  }
+]

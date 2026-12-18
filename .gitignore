@@ -1,0 +1,11 @@
+/source/node_modules/
+/source/.next/
+/source/out/
+/source/public/data/
+/source/public/papers/
+/source/public/blog/
+/large-assets/
+*.tsbuildinfo
+.env*
+.DS_Store
+/.preview/

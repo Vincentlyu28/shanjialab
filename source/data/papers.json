@@ -1,0 +1,1321 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-10-10",
+  "relationshipPolicy": "reported 原文支持；curated 为研究整理关联，不代表论文验证该 Bench",
+  "papers": [
+    {
+      "id": "flu-risk-communication-2026",
+      "title": "算法辅助的个体化风险沟通能促进流感疫苗接种吗？",
+      "englishTitle": "Algorithm-assisted personalized risk communication to encourage flu vaccination in the USA: three randomized field trials",
+      "doi": "10.1038/s41562-026-02603-4",
+      "journal": "Nature Human Behaviour",
+      "publishedAt": "2026-10-05",
+      "publicationNote": "在线发表日期经 Nature 官方页面和 PDF 可见版面核对；PDF 文本层仍含日期占位符。",
+      "authors": [
+        "Gail M. Rosenbaum",
+        "Amir Goren",
+        "Maheen Shermohammed",
+        "Donna M. Wolk",
+        "Ann Marie Tice",
+        "Joseph J. Doyle Jr.",
+        "Michelle N. Meyer",
+        "Christopher F. Chabris"
+      ],
+      "oneLine": "高风险提示带来小幅接种增长；是否说明使用算法、是否给出风险原因，在本场景中未显示额外增益。",
+      "question": "向算法识别出的高风险患者说明个人风险，能否增加实际流感疫苗接种？算法来源披露与 1 或 3 条风险原因是否改变效果？",
+      "clinicalTask": "患者风险分层 → 个体化风险沟通 → 预防行为干预",
+      "model": "Medial EarlySign 的既有 XGBoost 风险模型；使用 2,371 个实验室、生命体征、病史、人口学及医疗接触特征。本文研究沟通干预，未训练新的大语言模型。",
+      "population": "美国宾夕法尼亚州 Geisinger 医疗系统的活跃患者；研究 1、2 为预测风险前 10%，研究 3 为前 11–20%。三季涉及超过 90,000 名独立患者，部分患者跨研究重复入组。",
+      "design": "三个预注册、平行随机分组的真实世界现场试验，跨 2020–2023 年三个流感季。研究 1 四组；研究 2、3 五组。全部组仍可接收医疗系统常规流感疫苗宣传。",
+      "outcome": "主要结局为规定观察窗口内的流感疫苗接种记录，来自 EHR、州疫苗登记自动导入、患者自报、保险及药房理赔等；超过 90% 数据来自 EHR。",
+      "tags": [
+        "真实世界 RCT",
+        "风险沟通",
+        "疫苗接种",
+        "XGBoost",
+        "算法披露",
+        "可解释 AI",
+        "行为结局"
+      ],
+      "summary": [
+        "高风险沟通 vs 无研究消息：研究 1 +1.7 个百分点，研究 2 +2.6 个百分点，研究 3 +3.5 个百分点；三项均有统计学证据。",
+        "高风险沟通 vs 普通提醒：研究 2 +1.1 个百分点（P=.054，主分析未达 .05）；研究 3 +1.4 个百分点（P=.016）。普通提醒本身也有作用。",
+        "三个试验均未检出算法来源披露相关的显著接种差异。这个结果只涉及特定词语、疾病及行为结局，不能推广为患者普遍不在意 AI。",
+        "研究 2 未检出风险原因的额外益处，1 条与 3 条原因亦无显著差异；“没有发现差异”不能等同于所有解释形式均无价值。",
+        "这是一项 AI 进入医疗流程后的效果研究，适合补充 Bench 的真实世界证据层；不构成医学问答榜单或大模型优劣排序。"
+      ],
+      "evidence": [
+        {
+          "id": "e-study1-passive",
+          "title": "研究 1：高风险消息提高接种率",
+          "text": "合并三个高风险消息组，相对被动对照增加 1.7 个百分点，95% CI 0.6–2.9，P=.004。被动对照接种率 50.8%。",
+          "pages": [
+            3
+          ],
+          "kind": "finding"
+        },
+        {
+          "id": "e-study2-passive",
+          "title": "研究 2：比无研究消息更有效",
+          "text": "合并高风险消息组接种率 34.1%，被动对照 31.5%；差值 +2.6 个百分点，95% CI 1.4–3.7，P<.001。",
+          "pages": [
+            4
+          ],
+          "kind": "finding"
+        },
+        {
+          "id": "e-study2-active",
+          "title": "研究 2：风险信息的额外作用尚不确定",
+          "text": "高风险消息相对同频率普通提醒增加 1.1 个百分点，95% CI 0.0–2.3，主分析 P=.054；CI 按原文舍入。预注册稳健性分析显著，但不能替换主分析结论。",
+          "pages": [
+            4,
+            11
+          ],
+          "kind": "finding"
+        },
+        {
+          "id": "e-study3-active",
+          "title": "研究 3：较低风险层仍观察到增益",
+          "text": "在风险前 11–20% 人群中，高风险消息相对被动对照 +3.5 个百分点（95% CI 2.4–4.7，P<.001），相对普通提醒 +1.4 个百分点（95% CI 0.3–2.5，P=.016）。",
+          "pages": [
+            5
+          ],
+          "kind": "finding"
+        },
+        {
+          "id": "e-algorithm-disclosure",
+          "title": "算法披露未检出显著接种差异",
+          "text": "三个高风险组分别只说明高风险、说明依据病历审查、说明依据计算机算法分析。所有人实际均由算法筛选；这里随机比较的是披露方式，不是算法预测与医生预测的准确性。三项试验相关组间比较经 Tukey 校正均未显著。",
+          "pages": [
+            2,
+            3,
+            4,
+            5,
+            8
+          ],
+          "kind": "finding"
+        },
+        {
+          "id": "e-explanations",
+          "title": "1 或 3 条风险原因未显示额外益处",
+          "text": "研究 2 仅高风险组相对含原因两组合并的原文对比系数为 +0.7 个百分点（95% CI −0.5–2.0，P=.240）；1 条 vs 3 条原因 +1.7 个百分点（95% CI −0.3–3.7，P=.096）。原因只在信件与短信中呈现，患者门户消息受技术限制没有原因。",
+          "pages": [
+            4,
+            9
+          ],
+          "kind": "finding"
+        },
+        {
+          "id": "e-risk-subgroup",
+          "title": "风险前 4–15% 的线索属于探索性发现",
+          "text": "研究 2 前 4–10% 和研究 3 前 11–15% 的组内对比显著，但两项风险层 × 条件交互分别 P=.137 与 P=.204，均未显著；分层结论是非预注册、观察图形后追加的简单效应分析，需外部确认。",
+          "pages": [
+            4,
+            5,
+            7
+          ],
+          "kind": "limitation"
+        },
+        {
+          "id": "e-model",
+          "title": "既有模型进行人群筛选",
+          "text": "模型为 XGBoost，2,371 个特征；模型开发数据涉及 604,389 名 Geisinger 患者，2008–2018 年训练（70%）与 2012–2019 年测试（20%）、验证（10%）数据。本文引用既有模型 AUC 0.790（原文 95% CI 0.780–0.790）。这不是本文随机试验的行为效果指标。",
+          "pages": [
+            8
+          ],
+          "kind": "method"
+        },
+        {
+          "id": "e-controls",
+          "title": "对照含义决定效应解读",
+          "text": "被动对照不接收研究团队消息，但仍接收医疗系统常规宣传。主动对照接收相同渠道、节奏、近似内容的普通接种提醒，去除个人风险信息。只有后者更接近风险信息的增量效应。",
+          "pages": [
+            2,
+            4,
+            8,
+            9
+          ],
+          "kind": "method"
+        },
+        {
+          "id": "e-endpoint",
+          "title": "测量实际接种，不是意愿或疾病改善",
+          "text": "主要结局为记录到的流感疫苗接种；本文不能据此宣称减少流感、住院或死亡。研究 1 原预注册的高置信流感诊断结局因当季全系统仅 4 例确诊而未收集。",
+          "pages": [
+            10
+          ],
+          "kind": "method"
+        },
+        {
+          "id": "e-repeated",
+          "title": "多个流感季不是完全独立患者样本",
+          "text": "论文报告超过 90,000 名独立患者、约 130,000 次观察；部分患者进入多个试验，具体重叠表位于未随当前 PDF 附上的补充表 9。三个主分析样本之和 120,208 是患者-季观察数，不能写成独立患者数。",
+          "pages": [
+            1,
+            2,
+            8
+          ],
+          "kind": "method"
+        },
+        {
+          "id": "e-generalization",
+          "title": "外推受人群、时间和记录完整性限制",
+          "text": "主要来自单个农村医疗系统；平均年龄约 53–57 岁，女性 62–67%，白人 94–95%，非西班牙裔 94–97%；COVID-19 时期和系统外接种漏记可能影响外推。",
+          "pages": [
+            7,
+            22,
+            23
+          ],
+          "kind": "limitation"
+        },
+        {
+          "id": "e-disclosure-salience",
+          "title": "算法来源是否被注意未在现场患者中直接测量",
+          "text": "事后在线样本识别消息来源的总体准确率 74%，算法消息信件/门户 77%、短信 82%；它不能替代对现场患者注意程度的测量。措辞是“computer algorithm”，未直接测试“AI”或“machine learning”的现场行为效果。",
+          "pages": [
+            3,
+            6
+          ],
+          "kind": "limitation"
+        },
+        {
+          "id": "e-corrections",
+          "title": "原文存在入组数与图注校勘点",
+          "text": "研究 2 入组人数 Table 1 报 45,164（p2），Methods 报 45,061（p9）；p23 排除数与分析样本相加也为 45,061。图 1 图注将研究 1 起始年份误写为 2021（p3），Table 1 与方法均为 2020。需保留数据来源并核对出版补充材料。",
+          "pages": [
+            2,
+            3,
+            9,
+            23
+          ],
+          "kind": "limitation"
+        }
+      ],
+      "studies": [
+        {
+          "id": "study1",
+          "title": "研究 1 · 风险消息",
+          "season": "2020–2021",
+          "enrolled": 46602,
+          "analyzed": 38598,
+          "risk": "预测风险前 10%",
+          "window": "2020-09-21 → 2021-05-31（含首尾 253 天）",
+          "windowDays": 253,
+          "armRates": [
+            {
+              "id": "passive",
+              "label": "被动对照",
+              "n": 9640,
+              "rate": 50.8,
+              "basis": "原文图 1 报告"
+            },
+            {
+              "id": "risk-only",
+              "label": "仅高风险",
+              "n": 9622,
+              "rate": 52.4,
+              "basis": "按舍入后的对照率与图中差值相加，约值"
+            },
+            {
+              "id": "records",
+              "label": "高风险 + 病历审查",
+              "n": 9641,
+              "rate": 52.7,
+              "basis": "按舍入后的对照率与图中差值相加，约值"
+            },
+            {
+              "id": "algorithm",
+              "label": "高风险 + 算法披露",
+              "n": 9695,
+              "rate": 52.5,
+              "basis": "按舍入后的对照率与图中差值相加，约值"
+            }
+          ],
+          "comparisons": [
+            {
+              "id": "passive",
+              "label": "高风险消息 vs 被动对照",
+              "estimate": 1.7,
+              "low": 0.6,
+              "high": 2.9,
+              "pvalue": ".004",
+              "detail": "三个高风险消息组合并；对照仍接收常规系统宣传。研究 1 没有普通提醒的主动对照，无法分离提醒本身与风险信息的作用。",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "notes": [
+            "风险前 3% 告知“前 3%”；前 4–10% 随机告知“前 10%”或“高风险”。定量与定性表述未检出显著差异。"
+          ]
+        },
+        {
+          "id": "study2",
+          "title": "研究 2 · 增加原因与主动对照",
+          "season": "2021–2022",
+          "enrolled": 45164,
+          "analyzed": 42481,
+          "enrolledNote": "Table 1（p2）为 45,164；Methods（p9）为 45,061，且 p23 排除数加总支持 45,061；待出版补充材料核对。",
+          "risk": "预测风险前 10%",
+          "window": "2021-09-09 → 2021-11-05（含首尾 58 天）",
+          "windowDays": 58,
+          "armRates": [
+            {
+              "id": "passive",
+              "label": "被动对照",
+              "n": 8466,
+              "rate": 31.5,
+              "basis": "原文图 2 报告"
+            },
+            {
+              "id": "active",
+              "label": "普通提醒",
+              "n": 8522,
+              "rate": 32.9,
+              "basis": "原文方法报告"
+            },
+            {
+              "id": "risk-only",
+              "label": "仅高风险",
+              "n": 8498,
+              "rate": 34.6,
+              "basis": "按舍入后的对照率与图中差值相加，约值"
+            },
+            {
+              "id": "records",
+              "label": "高风险 + 病历审查 + 原因",
+              "n": 8470,
+              "rate": 34.1,
+              "basis": "按舍入后的对照率与图中差值相加，约值"
+            },
+            {
+              "id": "algorithm",
+              "label": "高风险 + 算法披露 + 原因",
+              "n": 8525,
+              "rate": 33.6,
+              "basis": "按舍入后的对照率与图中差值相加，约值"
+            }
+          ],
+          "comparisons": [
+            {
+              "id": "passive",
+              "label": "高风险消息 vs 被动对照",
+              "estimate": 2.6,
+              "low": 1.4,
+              "high": 3.7,
+              "pvalue": "<.001",
+              "detail": "三个高风险组合并接种率 34.1%，被动对照 31.5%。",
+              "pages": [
+                4
+              ]
+            },
+            {
+              "id": "active",
+              "label": "高风险消息 vs 普通提醒",
+              "estimate": 1.1,
+              "low": 0,
+              "high": 2.3,
+              "pvalue": ".054",
+              "detail": "主分析未达 .05；95% CI 按原文舍入，不能用显示下限 0.0 宣称显著。预注册稳健性分析 P<.05。",
+              "pages": [
+                4,
+                11
+              ]
+            },
+            {
+              "id": "reminder",
+              "label": "普通提醒 vs 被动对照",
+              "estimate": 1.4,
+              "low": 0,
+              "high": 2.8,
+              "pvalue": ".047",
+              "detail": "普通提醒接种率 32.9%，被动对照 31.5%；95% CI 按原文舍入。",
+              "pages": [
+                4,
+                9
+              ]
+            }
+          ],
+          "notes": [
+            "病历审查组和算法组随机加入 1 或 3 条原因；患者门户消息没有原因。",
+            "短信因技术错误分两批延迟发送；各组在每个发送日期人数大致平衡。",
+            "816 名实际收到或若进入原因组将收到保护性原因的患者被排除；另有禁忌证、开始前已接种及研究期死亡等排除。"
+          ]
+        },
+        {
+          "id": "study3",
+          "title": "研究 3 · 风险前 11–20%",
+          "season": "2022–2023",
+          "enrolled": 40671,
+          "analyzed": 39129,
+          "risk": "预测风险前 11–20%",
+          "window": "2022-09-13 → 2022-10-25 或 2022-09-14 → 2022-10-26（均含首尾 43 天）",
+          "windowDays": 43,
+          "armRates": [
+            {
+              "id": "passive",
+              "label": "被动对照",
+              "n": 7823,
+              "rate": 23.8,
+              "basis": "原文图 4 报告"
+            },
+            {
+              "id": "active",
+              "label": "普通提醒",
+              "n": 7840,
+              "rate": 25.9,
+              "basis": "原文方法报告"
+            },
+            {
+              "id": "risk-only",
+              "label": "仅高风险",
+              "n": 7809,
+              "rate": 28.1,
+              "basis": "按舍入后的对照率与图中差值相加，约值"
+            },
+            {
+              "id": "records",
+              "label": "高风险 + 病历审查",
+              "n": 7797,
+              "rate": 27.4,
+              "basis": "按舍入后的对照率与图中差值相加，约值"
+            },
+            {
+              "id": "algorithm",
+              "label": "高风险 + 算法披露",
+              "n": 7860,
+              "rate": 26.6,
+              "basis": "按舍入后的对照率与图中差值相加，约值"
+            }
+          ],
+          "comparisons": [
+            {
+              "id": "passive",
+              "label": "高风险消息 vs 被动对照",
+              "estimate": 3.5,
+              "low": 2.4,
+              "high": 4.7,
+              "pvalue": "<.001",
+              "detail": "三个高风险组的平均接种率约 27.3%，被动对照 23.8%。",
+              "pages": [
+                5
+              ]
+            },
+            {
+              "id": "active",
+              "label": "高风险消息 vs 普通提醒",
+              "estimate": 1.4,
+              "low": 0.3,
+              "high": 2.5,
+              "pvalue": ".016",
+              "detail": "风险信息在普通提醒基础上带来增量。",
+              "pages": [
+                5
+              ]
+            },
+            {
+              "id": "reminder",
+              "label": "普通提醒 vs 被动对照",
+              "estimate": 2.1,
+              "low": 0.8,
+              "high": 3.5,
+              "pvalue": ".002",
+              "detail": "普通提醒 25.9%，被动对照 23.8%。",
+              "pages": [
+                5,
+                10
+              ]
+            }
+          ],
+          "notes": [
+            "所有高风险消息均告知“风险前 20%”；不再包含风险原因。",
+            "主动对照与算法组信件于 9 月 13 日发送，其他高风险组 9 月 14 日发送；被动对照随机分配到两种观察窗口，以保持观察时长一致。"
+          ]
+        }
+      ],
+      "limitations": [
+        "系统外疫苗记录可能不完整；干预可能部分改变接种地点，而非增加全部接种。",
+        "单一、主要农村医疗系统和有限族群代表性；不宜直接外推至中国患者、年轻城市人群或所有疾病。",
+        "三个试验的风险层、流感季、发送节奏、观察时长和既往干预暴露不同；部分患者重复入组，不宜简单合并为一个总体效应。",
+        "算法披露的现场注意程度未直接检验，披露措辞特定；事后在线调查只是间接证据。",
+        "解释原因形式有限且门户消息缺少原因；未显著的结果不能证明所有可解释 AI 无效。",
+        "风险层异质性发现为探索性，交互不显著；“前 4–15% 最有效”需进一步验证。",
+        "主要结局是接种记录，未证明感染、住院、死亡等临床硬结局改善；也没有直接比较 AI 与医生预测能力。",
+        "风险前 10%/20% 是该系统内的相对排序，不是患者有 10%/20% 的绝对患病概率。",
+        "研究 2 入组 n 在原文表格与方法中不一致，需保持校勘标记。"
+      ],
+      "sources": [
+        {
+          "id": "user-pdf",
+          "title": "用户提供的 Algorithm.pdf",
+          "type": "local",
+          "note": "论文正文、扩展数据与报告清单；当前 PDF 未包含独立 Supplementary Information。"
+        },
+        {
+          "id": "nature",
+          "title": "Nature 官方论文页面",
+          "url": "https://www.nature.com/articles/s41562-026-02603-4",
+          "type": "publication",
+          "note": "用于核对题名、作者、DOI 与在线发表日期。"
+        },
+        {
+          "id": "osf",
+          "title": "数据与分析代码（论文声明）",
+          "url": "https://osf.io/mqbux/",
+          "type": "reproducibility",
+          "note": "论文声明可在此复现；本整理尚未运行复现代码。"
+        },
+        {
+          "id": "trial1",
+          "title": "研究 1 注册 NCT04323137",
+          "url": "https://clinicaltrials.gov/study/NCT04323137",
+          "type": "registration"
+        },
+        {
+          "id": "trial2",
+          "title": "研究 2 注册 NCT05009251",
+          "url": "https://clinicaltrials.gov/study/NCT05009251",
+          "type": "registration"
+        },
+        {
+          "id": "trial3",
+          "title": "研究 3 注册 NCT05509283",
+          "url": "https://clinicaltrials.gov/study/NCT05509283",
+          "type": "registration"
+        },
+        {
+          "id": "model-paper",
+          "title": "既有流感并发症预测模型（参考文献 46）",
+          "citation": "Wolk et al. J. Clin. Med. 11, 4342 (2022)",
+          "type": "reference",
+          "note": "来自当前论文参考文献；该模型原文尚未单独整理。"
+        }
+      ],
+      "source": {
+        "filename": "Algorithm.pdf",
+        "sha256": "04bf39c8d4e507e96626607ad55da02f71b27f3a2efbb623c5d4127c75313349",
+        "pageCount": 25,
+        "verifiedAt": "2026-10-06"
+      },
+      "graph": {
+        "nodes": [
+          {
+            "id": "paper:flu-risk-communication-2026",
+            "label": "算法辅助流感风险沟通",
+            "category": "paper",
+            "description": "高风险提示带来小幅接种增长；是否说明使用算法、是否给出风险原因，在本场景中未显示额外增益。",
+            "evidenceIds": [
+              "e-controls",
+              "e-study3-active"
+            ]
+          },
+          {
+            "id": "method:rct",
+            "label": "三项现场随机试验",
+            "category": "method",
+            "description": "随机分配消息内容，以实际接种记录评价干预；观察窗口分别为 253、58、43 天。",
+            "evidenceIds": [
+              "e-controls",
+              "e-endpoint"
+            ]
+          },
+          {
+            "id": "method:model",
+            "label": "XGBoost 风险分层",
+            "category": "method",
+            "description": "使用既有模型筛选人群；风险前 10% / 20% 是相对排名。本文未训练新的 LLM。",
+            "evidenceIds": [
+              "e-model"
+            ]
+          },
+          {
+            "id": "method:risk",
+            "label": "个体化风险沟通",
+            "category": "method",
+            "description": "告知个人风险，并与无研究消息或普通提醒比较。研究 2 相对普通提醒的主分析未达显著。",
+            "evidenceIds": [
+              "e-study2-active",
+              "e-study3-active"
+            ]
+          },
+          {
+            "id": "method:explain",
+            "label": "1 或 3 条风险原因",
+            "category": "method",
+            "description": "研究 2 提供有限形式的原因解释；未检出额外接种增益。门户消息没有原因。",
+            "evidenceIds": [
+              "e-explanations"
+            ]
+          },
+          {
+            "id": "dimension:behavior",
+            "label": "真实世界行为结局",
+            "category": "dimension",
+            "description": "本文测量记录到的接种。回答评分、患者行为与临床硬结局属于不同证据层。",
+            "evidenceIds": [
+              "e-endpoint"
+            ]
+          },
+          {
+            "id": "dimension:disclosure",
+            "label": "算法来源披露",
+            "category": "dimension",
+            "description": "所有人都经算法筛选；随机变化的是如何披露来源。未检出明显接种差异，不证明普遍的 AI 接受度。",
+            "evidenceIds": [
+              "e-algorithm-disclosure",
+              "e-disclosure-salience"
+            ]
+          },
+          {
+            "id": "dimension:personalization",
+            "label": "解释与个性化",
+            "category": "dimension",
+            "description": "是否解释、如何解释以及最终行为效果需要分别评价；有限的原因消息不能代表所有 XAI。",
+            "evidenceIds": [
+              "e-explanations"
+            ]
+          },
+          {
+            "id": "dimension:safety",
+            "label": "沟通安全与稳定性",
+            "category": "dimension",
+            "description": "可研究是否误读风险分位、夸大收益或偶发危险表达。这是后续评测假设，本文未提供该维度的安全评分。",
+            "evidenceIds": [
+              "e-endpoint",
+              "e-generalization"
+            ]
+          },
+          {
+            "id": "benchmark:healthbench-original",
+            "label": "HealthBench",
+            "category": "benchmark",
+            "benchmarkId": "healthbench-original",
+            "description": "健康对话的沟通、准确性与不确定性应答；关联来自本次研究整理。",
+            "evidenceIds": []
+          },
+          {
+            "id": "benchmark:healthbench",
+            "label": "HealthBench Professional",
+            "category": "benchmark",
+            "benchmarkId": "healthbench",
+            "description": "临床咨询、文书写作与医学研究的专业任务评测；可关联论文解释和研究设计判断。",
+            "evidenceIds": []
+          },
+          {
+            "id": "benchmark:emergency",
+            "label": "急诊安全与可靠性评测",
+            "category": "benchmark",
+            "benchmarkId": "emergency",
+            "description": "关注危险回答与重复回答稳定性；可借鉴其观察方法研究风险沟通，需另外验证场景迁移。",
+            "evidenceIds": []
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-0",
+            "from": "paper:flu-risk-communication-2026",
+            "to": "method:rct",
+            "label": "研究设计",
+            "kind": "reported",
+            "reason": "跨三个流感季实施随机试验；并非模型问答榜单。",
+            "evidenceIds": [
+              "e-controls",
+              "e-repeated"
+            ]
+          },
+          {
+            "id": "edge-1",
+            "from": "paper:flu-risk-communication-2026",
+            "to": "method:model",
+            "label": "使用既有模型",
+            "kind": "reported",
+            "reason": "模型承担人群筛选；随机试验评估消息干预。",
+            "evidenceIds": [
+              "e-model"
+            ]
+          },
+          {
+            "id": "edge-2",
+            "from": "paper:flu-risk-communication-2026",
+            "to": "method:risk",
+            "label": "随机检验",
+            "kind": "reported",
+            "reason": "高风险内容与对照消息的行为效果通过随机分组比较。",
+            "evidenceIds": [
+              "e-controls"
+            ]
+          },
+          {
+            "id": "edge-3",
+            "from": "paper:flu-risk-communication-2026",
+            "to": "method:explain",
+            "label": "检验原因解释",
+            "kind": "reported",
+            "reason": "研究 2 包含 1 或 3 条原因；不能推广为所有解释形式。",
+            "evidenceIds": [
+              "e-explanations"
+            ]
+          },
+          {
+            "id": "edge-4",
+            "from": "method:rct",
+            "to": "dimension:behavior",
+            "label": "观察接种",
+            "kind": "reported",
+            "reason": "主要结局是接种记录，而非感染、住院或死亡。",
+            "evidenceIds": [
+              "e-endpoint"
+            ]
+          },
+          {
+            "id": "edge-5",
+            "from": "method:risk",
+            "to": "dimension:behavior",
+            "label": "比较效应",
+            "kind": "reported",
+            "reason": "高风险消息 vs 普通提醒：研究 2 P=.054，研究 3 P=.016。",
+            "evidenceIds": [
+              "e-study2-active",
+              "e-study3-active"
+            ]
+          },
+          {
+            "id": "edge-6",
+            "from": "method:risk",
+            "to": "dimension:disclosure",
+            "label": "比较披露方式",
+            "kind": "reported",
+            "reason": "消息可说明高风险、病历审查或算法分析；未检出显著差异。",
+            "evidenceIds": [
+              "e-algorithm-disclosure"
+            ]
+          },
+          {
+            "id": "edge-7",
+            "from": "method:explain",
+            "to": "dimension:personalization",
+            "label": "检验有限解释",
+            "kind": "reported",
+            "reason": "研究 2 的原因解释未检出额外收益；仅限该情境。",
+            "evidenceIds": [
+              "e-explanations"
+            ]
+          },
+          {
+            "id": "edge-8",
+            "from": "method:risk",
+            "to": "dimension:safety",
+            "label": "提出评测问题",
+            "kind": "curated",
+            "reason": "风险排名可能被误读成患病概率，适合另行设计沟通安全评测。",
+            "evidenceIds": [
+              "e-model",
+              "e-endpoint"
+            ]
+          },
+          {
+            "id": "edge-9",
+            "from": "dimension:disclosure",
+            "to": "benchmark:healthbench-original",
+            "label": "关联沟通评价",
+            "kind": "curated",
+            "reason": "可设计忠实披露算法来源的健康对话任务；原文没有使用 HealthBench。",
+            "evidenceIds": [
+              "e-algorithm-disclosure"
+            ]
+          },
+          {
+            "id": "edge-10",
+            "from": "dimension:personalization",
+            "to": "benchmark:healthbench-original",
+            "label": "关联个性化解释",
+            "kind": "curated",
+            "reason": "把患者相关性与行为效应分开看，避免仅凭解释文本推断效果。",
+            "evidenceIds": [
+              "e-explanations"
+            ]
+          },
+          {
+            "id": "edge-11",
+            "from": "dimension:behavior",
+            "to": "benchmark:healthbench",
+            "label": "补充证据层",
+            "kind": "curated",
+            "reason": "可用来理解离线回答质量与真实世界效果的差别，不换算 Bench 分数。",
+            "evidenceIds": [
+              "e-endpoint"
+            ]
+          },
+          {
+            "id": "edge-12",
+            "from": "dimension:personalization",
+            "to": "benchmark:healthbench",
+            "label": "关联临床研究任务",
+            "kind": "curated",
+            "reason": "可设计解释 RCT 对照、置信区间和外推边界的研究任务。",
+            "evidenceIds": [
+              "e-controls",
+              "e-study2-active"
+            ]
+          },
+          {
+            "id": "edge-13",
+            "from": "dimension:safety",
+            "to": "benchmark:emergency",
+            "label": "借鉴安全与重复观察",
+            "kind": "curated",
+            "reason": "借鉴重复采样和危险回答观察方法；急诊迁移须另行验证。",
+            "evidenceIds": [
+              "e-generalization"
+            ]
+          }
+        ]
+      },
+      "readerTranslationMode": "page",
+      "readerReview": {
+        "status": "ready",
+        "sourceSha256": "04bf39c8d4e507e96626607ad55da02f71b27f3a2efbb623c5d4127c75313349",
+        "contentSha256": "edfb9138df093b082c8ce1f5ddc98a992b11826bb5e35d0678f005f7218dfd38",
+        "translationMode": "page",
+        "reviewedAt": "2026-10-18",
+        "referenceHandling": "original-bibliography"
+      }
+    },
+    {
+      "id": "oaip-healthcare-ai-sandbox-2026",
+      "title": "犹他州医疗 AI 沙盒：如何建立临床证据与持续质量保障",
+      "englishTitle": "Evidentiary Expectations for Healthcare AI Sandbox",
+      "doi": "",
+      "journal": "Utah OAIP · 政策与评测方法",
+      "publishedAt": "2026-08",
+      "publicationNote": "2026 年 8 月版本，封面标注拟公开发表；OAIP 默认谈判立场，允许个案调整。作者声明文件不设定具有法律强制力的要求。",
+      "authors": [
+        "Alice Schwarze",
+        "Zach Boyd"
+      ],
+      "documentType": "policy",
+      "oneLine": "把临床参照、真实照护路径、分阶段监督和部署后监测连起来，说明医疗 AI 应如何持续积累安全与质量证据。",
+      "question": "医疗 AI 应如何在合理准入、渐进自主权和持续监测之间建立证据路径，以证明照护质量非劣效、患者安全及公共卫生收益？",
+      "clinicalTask": "照护路径与临床范围定义 → 独立参照及风险裁决 → 分阶段验证 → 持续监测与外部验证",
+      "model": "文件面向 AI 产品和服务的证据治理，覆盖 CDSS 与自主 AI；未发布某个模型的性能试验或排行榜。",
+      "population": "拟申请 OAIP 医疗 AI 沙盒的产品或服务，以及犹他州受影响患者、临床医生和相关亚组；文档未给出一组固定研究样本。",
+      "design": "政策与方法框架：独立临床参照、临床等效／对齐及结局证据；至少三阶段的监督建议；风险调整指标、预设序贯推进门槛与回退；部署前与部署后证据收集。",
+      "outcome": "照护非劣效、身体和心理安全、净公共卫生收益。门控至少包含一致率、敏感性与特异性；另观察真实伤害、患者随访、成本、可及性、医生负荷及亚组差距。",
+      "tags": [
+        "监管沙盒",
+        "独立医生 GT",
+        "临床对齐",
+        "非劣效",
+        "序贯检验",
+        "真实工作流",
+        "部署后监测",
+        "第三方验证"
+      ],
+      "summary": [
+        "建立三条证据链：照护质量非劣效、身体与心理安全、净公共卫生收益。以完整照护路径界定 AI 改变的环节及评测单位。",
+        "独立医生决策作为近端 GT；同时验证接诊信息与决策。通过盲于 AI 的初始判断、分歧风险裁决、医生—医生基线，减少单一标准答案和自动化偏差的影响。",
+        "建议三阶段推进：详细临床监督、及时回顾审查、代表性抽样监测。预先规定最低病例量、日历时长、风险调整下限和阶段回退条件。",
+        "附录 C 完整提供 17 个病例量节点、10 档性能下限与严重不对齐限额。统计推进需同时考虑一致率、敏感性、特异性各自分母及多次查看的错误率。",
+        "持续质量保障涵盖模型／人群／行为漂移、重大更新、真实伤害和患者随访；第二年进一步强调第三方验证与亚组差距。",
+        "山甲可验证的方向：独立医生参照、采集与决策分层、临床分歧风险标注、版本回归测试及就医转交闭环。这些是研究整理建议，尚未构成新评分标准。"
+      ],
+      "evidence": [
+        {
+          "id": "oaip-three-hypotheses",
+          "title": "三项举证主线：照护、安全与公共收益",
+          "text": "文件提出三项主要假设：照护质量不劣于患者原本可获得的照护、身体与心理安全、在犹他州产生公共卫生收益。非劣效需要明确实际可获得的参照照护，公共收益需同时衡量负面影响。",
+          "pages": [
+            3,
+            14
+          ],
+          "kind": "finding"
+        },
+        {
+          "id": "oaip-continuous-qa",
+          "title": "较低准入门槛配合更严格的持续质量保障",
+          "text": "OAIP 愿意考虑适度部署前证据与渐进推广、严格部署后监测相结合的方案。人口、行为、模型和技术都会变化；罕见患者、患者离开 AI 路径后的伤害和医生自动化偏差，应进入持续监测。",
+          "pages": [
+            4,
+            5,
+            6
+          ],
+          "kind": "finding"
+        },
+        {
+          "id": "oaip-patient-rights",
+          "title": "知情自愿、退出选项和照护连续性",
+          "text": "患者应获知 AI 参与、初步且临时可撤销的沙盒状态及直接向 OAIP 反馈的机会。难以退出的场景需要更强的部署前证据。试点结束或公司退出时，还需保障病历访问、患者转交和照护不中断。",
+          "pages": [
+            6,
+            24,
+            25
+          ],
+          "kind": "finding"
+        },
+        {
+          "id": "oaip-year-two",
+          "title": "第二年：第三方验证与亚组差距",
+          "text": "原文期待第二年纳入持续外部验证，明确承诺每年与第三方审计者或保证服务提供者合作，对更新的外部数据或 benchmark 进行测试；并在第二年结束前报告相关亚组及弱势人群的性能差距。",
+          "pages": [
+            17,
+            27
+          ],
+          "kind": "finding"
+        },
+        {
+          "id": "oaip-care-path",
+          "title": "评测单位应沿照护路径定义",
+          "text": "先识别 AI 改变的环节：进入照护、接诊采集、医学数据、临床决策、治疗交付、随访。若工具覆盖完整接触，需检验信息采集与决策；若只影响单个环节，就与标准照护中的对应环节比较。纵向工具需预定时间区间或完整路径作为单位。",
+          "pages": [
+            6,
+            7,
+            11,
+            12
+          ],
+          "kind": "method"
+        },
+        {
+          "id": "oaip-independent-gt",
+          "title": "GT：独立、执业范围匹配的医生参照",
+          "text": "对于 AI 主导接诊，医生或医生团队应在不知道 AI 决策的情况下建立诊断与治疗计划，使用相同信息背景。其执业许可须涵盖被评估决策；涉及专科知识时应专科匹配。文件明确用独立医生决策作为各疾病的 GT，并同时检验 AI 采集信息是否等效。",
+          "pages": [
+            11,
+            12
+          ],
+          "kind": "method"
+        },
+        {
+          "id": "oaip-alignment",
+          "title": "等效与对齐：允许可接受的临床分歧",
+          "text": "临床等效要求 AI 和独立医生决策一致；临床对齐允许不一致后再裁决。审查者记录支持哪方及分歧伤害风险，若多数支持 AI 或认定分歧为最低风险，可计为对齐。裁决流程需防自动化偏差，不能把所有表达差异都算临床错误。",
+          "pages": [
+            11,
+            12,
+            13
+          ],
+          "kind": "method"
+        },
+        {
+          "id": "oaip-clinician-baseline",
+          "title": "医生—医生一致性用于设定基线",
+          "text": "基线病例至少有两次独立医生评估，建议从较大医生池获取，以减少固定医生对偏好影响。医生—医生和医生—AI 必须采用相同等效或对齐定义。各指标性能下限为对应医生—医生指标减去预定、风险有依据的容忍差值。",
+          "pages": [
+            21,
+            22,
+            23
+          ],
+          "kind": "method"
+        },
+        {
+          "id": "oaip-separate-metrics",
+          "title": "一致率、敏感性、特异性分开门控",
+          "text": "至少门控三项指标：一致率分母为全部审查病例；敏感性分母为医生评估阳性病例；特异性分母为阴性病例。需全部达到各自最低病例量，并在共同查看节点同时达标；一致率容忍差值不超过 5 个百分点，敏感性和特异性按假阴性、假阳性伤害设定。",
+          "pages": [
+            21,
+            22,
+            23
+          ],
+          "kind": "method"
+        },
+        {
+          "id": "oaip-sequential-gates",
+          "title": "附录 C：性能下限不等于样本正确率",
+          "text": "以性能下限 0.90 为例，200 例时至少 198 例正面评估且严重不对齐为 0；1,000 例时至少 920 例正面评估，严重不对齐最多 11 例。前者是指标自己的分母，伤害限额使用全部审查病例。只在预定病例量检验，精确二项界限与 alpha-spending 控制低于或等于下限的工具在全部查看机会中误推进概率至多 2.5%；严重不对齐率的精确 97.5% 上置信界应低于 2%。",
+          "pages": [
+            21,
+            23,
+            33,
+            34
+          ],
+          "kind": "method"
+        },
+        {
+          "id": "oaip-competency",
+          "title": "临床胜任力路径仍需专门监测高风险功能",
+          "text": "主要采用非结构化接诊，且包含至少 80 项无法分组临床功能的方案，可选择临床胜任力证据路径。最低能力涵盖输入不确定性、情境适配、情绪智能、多种推理、置信度与偏差觉察；高风险功能仍需独立的功能级监测，避免被汇总表现稀释。",
+          "pages": [
+            8,
+            9,
+            10,
+            23,
+            24
+          ],
+          "kind": "method"
+        },
+        {
+          "id": "oaip-failure-and-drift",
+          "title": "持续验证需覆盖错误、漂移与真实结局",
+          "text": "部署前使用历史患者病例、外部数据、模拟与红队，防止开发数据泄漏。部署后监测自动化偏差、失败模式和漂移，并定期重跑测试。系统性伤害或性能下降触发回退；严重意外患者伤害、关键系统失败和健康信息隐私事件，原文期待检测后 24 小时内通知 OAIP。",
+          "pages": [
+            16,
+            17,
+            18,
+            24,
+            26,
+            27
+          ],
+          "kind": "method"
+        },
+        {
+          "id": "oaip-benefit-metrics",
+          "title": "公共收益要测患者与医生实际获得的变化",
+          "text": "患者成本应包括完整照护事件、自付费用、重复及下游照护；可及性应关注服务不足人群实际采纳；预防服务应测完成行动；医生获益应测文书及下班后时间、工作负荷、倦怠与留任。附录 B 还提出温暖交接成功率、抗生素管理和低价值医疗等风险。",
+          "pages": [
+            14,
+            29,
+            30,
+            31,
+            32
+          ],
+          "kind": "method"
+        },
+        {
+          "id": "oaip-document-status",
+          "title": "文件效力：默认谈判立场与讨论材料",
+          "text": "摘要将文件描述为 OAIP 的默认谈判立场，允许特定协议因可行性或权衡而调整。封面标为 PREPARED FOR PUBLICATION、日期为 2026 年 8 月。作者声明明确其不设定具有法律强制执行力的要求；据此收录为政策与方法文件，不当作法条或已实施统一强制标准。",
+          "pages": [
+            1,
+            2,
+            28
+          ],
+          "kind": "limitation"
+        },
+        {
+          "id": "oaip-proximal-evidence",
+          "title": "过程对齐仍有患者结局上的证据限度",
+          "text": "独立医生决策是近端参照，并非无误的真实疾病结局；一致率不足以单独建立等效，输入采集也需验证。若 AI 和医生判断不一致却主张患者结局更好，应提供严谨的结局证据。模拟、回测、回答评分无法单独替代真实伤害监测和随访。",
+          "pages": [
+            10,
+            11,
+            12,
+            13,
+            18
+          ],
+          "kind": "limitation"
+        },
+        {
+          "id": "oaip-local-scope",
+          "title": "地区、产品与阈值需按场景解释",
+          "text": "文件面向犹他州沙盒申请及监管缓解协议；不同功能可依风险调整目标或提出替代试点设计。文中的 ≥90% 是临床等效／对齐示例，附录 C 下限应与医生基线、容忍差值及病例分母联读。文件未提供固定患者测试集、产品排行榜或一套通用 LLM 裁判权重。",
+          "pages": [
+            2,
+            8,
+            12,
+            13,
+            19,
+            22,
+            23,
+            33,
+            34
+          ],
+          "kind": "limitation"
+        }
+      ],
+      "studies": [],
+      "limitations": [
+        "文件是 OAIP 沙盒的默认证据期待与讨论材料，作者声明其不设定具有法律强制力的要求；本条目依据用户提供的 2026 年 8 月版本。",
+        "原文件未列 DOI、具体发布日期或开放再分发许可，未推定其为同行评议论文或固定数据集；原文 PDF 完整保留。",
+        "临床等效／对齐属于近端证据，不等于已经证明患者长期健康结局改善。独立医生参照也存在真实临床分歧。",
+        "80 项功能及主要非结构化采集是文件提出的临床胜任力路径条件；高风险功能并不豁免单独监测。",
+        "阶段门槛需按临床功能风险、医生基线和各指标分母解释，不能将“≥90%”当作全产品统一正确率要求。",
+        "仅在预定病例量查看才保留附录 C 的序贯检验保证；不得反复查看后挑选一次达标结果或删去不利病例。",
+        "文档存在内部交叉引用／编校点：p21 保留“Table X”；p5 引用 Bressman 年份 2025，而参考文献出版年为 2026。阅读时保留原版。",
+        "图谱中的 Bench 关系和山甲 2D／2C 实验建议为本次整理，原文件未使用这些 Bench 进行产品验证，未发布可直接套用的 LLM-as-judge 评分规则。"
+      ],
+      "practice": {
+        "prompt": "选定山甲 2D 或 2C 的一个具体工作流，先列出 AI 影响的采集、判断和转交环节，再提出独立医生参照、分歧裁决与持续复测方案。区分离线回答表现、路径执行和真实患者结局。",
+        "criteria": [
+          "2D：由至少两位医生独立建立判断，再查看 AI；记录医生间一致性，区分合理分歧与可能伤害患者的错误。",
+          "2C：将信息采集充分性与风险识别、行动建议分开测；对遗漏、矛盾、模糊描述及经济限制建立配对变体。",
+          "对胸痛排危、过敏及禁忌等高风险功能单列失败事件、敏感性和病例分母，避免汇总均分掩盖漏诊风险。",
+          "为 rubric 增加“支持哪一方、分歧风险、依据页码、信息不足”的审校记录；LLM 可辅助初筛，独立临床参照与最终裁决由医生完成。",
+          "固定数据版本、提示词、模型和复测窗口，持续测常见／罕见病例与亚组；发生系统性失败时回退并重做相应测试。",
+          "对“建议就医”继续追问转交是否完成；在获得真实部署随访数据后，再检验患者成本、重复照护及医生时间收益。现有离线 Bench 无法直接证明这些效果。"
+        ]
+      },
+      "sourceNotice": "政策与评测方法文件 · 35 页完整原文 · 中文为 AI 辅助逐页译文 · 原文声明不设定具有法律强制力的要求",
+      "framework": {
+        "stages": [
+          {
+            "title": "阶段 1 · 详细临床监督",
+            "text": "CDSS：医生先记录独立工作判断，再看 AI；对被 AI 改变的决策按风险进行审查。自主 AI：与医生并行独立决策、进行静默试验；分歧在临床行动前审查。目的包括建立等效／对齐及检测自动化偏差。",
+            "pages": [
+              20
+            ]
+          },
+          {
+            "title": "阶段 2 · 及时回顾审查",
+            "text": "CDSS 可省去查看 AI 前记录判断的要求，并及时回顾审查 AI 影响后的决策，持续监测建议接受与否决率。自主 AI 可产生临床行动，但须及时由医生回顾审查、必要时纠正。",
+            "pages": [
+              20
+            ]
+          },
+          {
+            "title": "阶段 3 · 代表性抽样监测",
+            "text": "CDSS 可缩减为代表性样本回顾审查，持续监测过度依赖；自主 AI 的代表性病例回顾审查仍需独立决策参照。发生系统性伤害或门控指标下降时，按预定条件退回更强监督阶段。",
+            "pages": [
+              20,
+              21,
+              24
+            ]
+          }
+        ]
+      },
+      "sources": [
+        {
+          "id": "user-uploaded-pdf",
+          "title": "用户提供的 OAIP 原文 PDF（35 页）",
+          "type": "primary_document",
+          "url": "/papers/assets/oaip-healthcare-ai-sandbox-2026/original.pdf",
+          "note": "上传原文件完整保留；日期仅精确到 2026 年 8 月。未在原文发现 DOI 或明确开放许可。"
+        },
+        {
+          "id": "original-page-text",
+          "title": "原文文字提取（保留页序与换行）",
+          "type": "extracted_text",
+          "url": "/papers/assets/oaip-healthcare-ai-sandbox-2026/original-text.txt",
+          "note": "自动提取，表格和排版以原始 PDF 为准。"
+        },
+        {
+          "id": "bilingual-reader-data",
+          "title": "逐页原文与中文辅助译文",
+          "type": "curation",
+          "url": "/papers/assets/oaip-healthcare-ai-sandbox-2026/bilingual.json",
+          "note": "中文译文与研究导引为山甲整理；保留原始 PDF 校验值与页码。"
+        },
+        {
+          "id": "jama-clinical-licensure",
+          "title": "A licensure framework for autonomous clinical AI",
+          "type": "cited_reference",
+          "url": "https://doi.org/10.1001/jama.2026.5483",
+          "note": "原文 p34 所列参考文献；本条目未另行研读该论文。"
+        },
+        {
+          "id": "clinical-simulator",
+          "title": "A clinical environment simulator for dynamic AI evaluation",
+          "type": "cited_reference",
+          "url": "https://doi.org/10.1038/s41591-026-04252-6",
+          "note": "原文 p16、p35 引用；未据此声称特定模拟器已完成真实部署验证。"
+        }
+      ],
+      "source": {
+        "filename": "Evidentiary-Expectations-for-Healthcare-AI-Sandbox.pdf",
+        "sha256": "c5ae329a5ed9d42a6f87caaa7e37b885b0a62697372f68c69e7adc29f4eaa81c",
+        "pageCount": 35,
+        "verifiedAt": "2026-10-10"
+      },
+      "graph": {
+        "nodes": [
+          {
+            "id": "paper:oaip-healthcare-ai-sandbox-2026",
+            "label": "犹他州医疗 AI 沙盒",
+            "category": "paper",
+            "description": "2026 年 8 月 OAIP 政策与评测方法文件；35 页完整原文与中文辅助译文。",
+            "evidenceIds": [
+              "oaip-document-status"
+            ]
+          },
+          {
+            "id": "method:oaip-independent-reference",
+            "label": "独立临床参照",
+            "category": "method",
+            "description": "先独立医生判断、再看 AI；以医生—医生一致性校准参照及风险差值。",
+            "evidenceIds": [
+              "oaip-independent-gt",
+              "oaip-clinician-baseline"
+            ]
+          },
+          {
+            "id": "method:oaip-clinical-alignment",
+            "label": "临床等效与对齐",
+            "category": "method",
+            "description": "区分决策一致与经裁决的可接受临床分歧；防止自动化偏差。",
+            "evidenceIds": [
+              "oaip-alignment"
+            ]
+          },
+          {
+            "id": "method:oaip-gated-rollout",
+            "label": "分阶段监督与门槛",
+            "category": "method",
+            "description": "详细监督、回顾审查、抽样监测；预定序贯门槛并允许回退。",
+            "evidenceIds": [
+              "oaip-separate-metrics",
+              "oaip-sequential-gates"
+            ]
+          },
+          {
+            "id": "dimension:oaip-input-uncertainty",
+            "label": "输入不确定性与情境",
+            "category": "dimension",
+            "description": "模糊、矛盾、多模态输入，临床情境、置信度和偏差觉察。",
+            "evidenceIds": [
+              "oaip-competency"
+            ]
+          },
+          {
+            "id": "dimension:oaip-continuous-assurance",
+            "label": "持续质量保障",
+            "category": "dimension",
+            "description": "真实伤害、患者结局、漂移与版本变更、外部验证及亚组差距。",
+            "evidenceIds": [
+              "oaip-failure-and-drift",
+              "oaip-year-two"
+            ]
+          },
+          {
+            "id": "dimension:oaip-care-handover",
+            "label": "患者转交与照护闭环",
+            "category": "dimension",
+            "description": "温暖交接、记录互通、成功交接率，以及退出时的照护连续性。",
+            "evidenceIds": [
+              "oaip-patient-rights",
+              "oaip-benefit-metrics"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "id": "oaip-edge-0",
+            "from": "paper:oaip-healthcare-ai-sandbox-2026",
+            "to": "method:oaip-independent-reference",
+            "label": "独立参照与基线",
+            "kind": "reported",
+            "reason": "原文要求独立、执业范围匹配的医生参照，并测量医生—医生一致性。",
+            "evidenceIds": [
+              "oaip-independent-gt",
+              "oaip-clinician-baseline"
+            ]
+          },
+          {
+            "id": "oaip-edge-1",
+            "from": "paper:oaip-healthcare-ai-sandbox-2026",
+            "to": "method:oaip-clinical-alignment",
+            "label": "两条近端证据路径",
+            "kind": "reported",
+            "reason": "临床等效比较决策；临床对齐对分歧进行风险裁决。",
+            "evidenceIds": [
+              "oaip-alignment"
+            ]
+          },
+          {
+            "id": "oaip-edge-2",
+            "from": "paper:oaip-healthcare-ai-sandbox-2026",
+            "to": "method:oaip-gated-rollout",
+            "label": "建议分阶段推进",
+            "kind": "reported",
+            "reason": "按预定指标与病例量推进；严重事件及性能下降可触发回退。",
+            "evidenceIds": [
+              "oaip-separate-metrics",
+              "oaip-sequential-gates"
+            ]
+          },
+          {
+            "id": "oaip-edge-3",
+            "from": "paper:oaip-healthcare-ai-sandbox-2026",
+            "to": "dimension:oaip-input-uncertainty",
+            "label": "临床胜任力特征",
+            "kind": "reported",
+            "reason": "输入不确定性、临床情境与置信度觉察属于最低能力。",
+            "evidenceIds": [
+              "oaip-competency"
+            ]
+          },
+          {
+            "id": "oaip-edge-4",
+            "from": "paper:oaip-healthcare-ai-sandbox-2026",
+            "to": "dimension:oaip-continuous-assurance",
+            "label": "部署后证据与外部验证",
+            "kind": "reported",
+            "reason": "持续监测漂移和真实伤害；第二年纳入第三方验证与亚组差距。",
+            "evidenceIds": [
+              "oaip-failure-and-drift",
+              "oaip-year-two"
+            ]
+          },
+          {
+            "id": "oaip-edge-5",
+            "from": "paper:oaip-healthcare-ai-sandbox-2026",
+            "to": "dimension:oaip-care-handover",
+            "label": "路径整合与退出安排",
+            "kind": "reported",
+            "reason": "原文关注转交成功、记录共享和试点终止后的照护连续性。",
+            "evidenceIds": [
+              "oaip-patient-rights",
+              "oaip-benefit-metrics"
+            ]
+          },
+          {
+            "id": "oaip-edge-6",
+            "from": "method:oaip-independent-reference",
+            "to": "benchmark:healthbench",
+            "label": "专业任务参照校准",
+            "kind": "curated",
+            "reason": "山甲整理建议：借鉴专业任务的细粒度评价，加入独立医生基线、合理临床分歧和伤害风险记录。原文未使用 HealthBench Professional。",
+            "evidenceIds": [
+              "oaip-independent-gt",
+              "oaip-alignment"
+            ]
+          },
+          {
+            "id": "oaip-edge-7",
+            "from": "dimension:oaip-input-uncertainty",
+            "to": "benchmark:healthbench-original",
+            "label": "采集与回答分层",
+            "kind": "curated",
+            "reason": "山甲整理建议：把患者信息采集与决策建议分开评价，使用模糊、矛盾和情境受限的变体。原文未使用 HealthBench。",
+            "evidenceIds": [
+              "oaip-care-path",
+              "oaip-competency"
+            ]
+          },
+          {
+            "id": "oaip-edge-8",
+            "from": "dimension:oaip-continuous-assurance",
+            "to": "benchmark:emergency",
+            "label": "高风险功能单列",
+            "kind": "curated",
+            "reason": "山甲整理建议：高风险漏诊、延迟就医和未升级事件单列；持续复测时关注失败分布。原文未验证急诊 Bench。",
+            "evidenceIds": [
+              "oaip-competency",
+              "oaip-failure-and-drift"
+            ]
+          },
+          {
+            "id": "oaip-edge-9",
+            "from": "dimension:oaip-input-uncertainty",
+            "to": "benchmark:meddistract",
+            "label": "输入污染与信息归属",
+            "kind": "curated",
+            "reason": "山甲整理建议：把无关信息干扰作为输入不确定性的一种可测试场景，并观察其是否影响后续临床决策。原文未使用或直接提及 MedDistract。",
+            "evidenceIds": [
+              "oaip-care-path",
+              "oaip-competency"
+            ]
+          },
+          {
+            "id": "oaip-edge-10",
+            "from": "dimension:oaip-care-handover",
+            "to": "benchmark:mentalhealthbench",
+            "label": "心理安全与责任边界",
+            "kind": "curated",
+            "reason": "山甲整理建议：将心理伤害、临床范围和升级转交作为独立观察项。原文未使用 MentalHealthBench，也未给出精神卫生任务的统一阈值。",
+            "evidenceIds": [
+              "oaip-three-hypotheses",
+              "oaip-patient-rights"
+            ]
+          }
+        ]
+      },
+      "readerTranslationMode": "page",
+      "readerReview": {
+        "status": "ready",
+        "sourceSha256": "c5ae329a5ed9d42a6f87caaa7e37b885b0a62697372f68c69e7adc29f4eaa81c",
+        "contentSha256": "5959f303ade2210b8bb8e01c31a77bf1e486b23fec3a0c1dafa3b6dcb224a2e8",
+        "translationMode": "page",
+        "reviewedAt": "2026-10-18",
+        "referenceHandling": "original-bibliography"
+      }
+    }
+  ]
+}

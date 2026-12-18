@@ -1,0 +1,365 @@
+{
+  "id": "openevidence-clinician-use-2026",
+  "documentType": "research",
+  "researchLabel": "平台日志横断面研究",
+  "readerMode": "bilingual-guide",
+  "readerTranslationMode": "guide",
+  "originalUrl": "https://jamanetwork.com/journals/jama/fullarticle/2855491?guestAccessKey=3c32db93-5960-43cb-b10b-8d707de27b89&linkId=1021821267",
+  "coverUrl": "/papers/assets/openevidence-clinician-use-2026/cover.svg",
+  "title": "OpenEvidence 使用研究：医生把哪些问题交给医疗 AI",
+  "englishTitle": "Clinician Use of an Artificial Intelligence–Enabled Clinical Information Platform",
+  "doi": "10.1001/jama.2026.21868",
+  "journal": "JAMA",
+  "publishedAt": "2026-10-15",
+  "publicationNote": "研读覆盖 JAMA 主文与 28 页 Supplement 1。阅读页首页为山甲原创双语正文，附录按原始页码定位。",
+  "authors": [
+    "Vishal R. Patel",
+    "Samuel G. Finlayson",
+    "Michael Liu-Hass",
+    "Mondira Ray",
+    "Jesse Burk-Rafel",
+    "Travis I. Zack",
+    "Anupam B. Jena"
+  ],
+  "oneLine": "真实查询帮助我们选择该测的任务；查询规模和分类一致性都不能替代回答质量与临床获益证据。",
+  "question": "哪些美国临床人员使用 OpenEvidence，使用强度如何，他们查询的目的和医学主题是什么？这些实际需求与常用模型测评任务是否一致？",
+  "clinicalTask": "对医生端 AI 的使用需求做观察性画像，覆盖治疗管理、医学知识、证据检索、行政与教育；不直接评估平台生成回答是否准确、安全或改变临床行为。",
+  "model": "研究对象是 OpenEvidence 的使用日志。GPT-5.6 Terra 用于给查询分类，另以多模型及 6 名临床人员验证分类一致性；分类模型不等于被测平台的回答模型。",
+  "population": "2024-01-01 至 2026-06-30，952,008 名 NPI 验证的美国临床用户、270,966,167 次查询，其中医生 556,200 人。一次追问算一次查询；查询次数、用户数和就诊人数分别统计。",
+  "design": "横断面平台日志分析。按月份、职业和注册专科分层抽样，用固定标签体系分类查询目的与主题，并与美国职业人群构成比较。它能描述平台内使用，无法随机比较使用与未使用 AI 的临床结果。",
+  "outcome": "使用量、活跃用户月强度、相对职业人群的查询占比、查询目的与主题；内容分类经抽样人工验证。本文没有患者级诊断准确率、治疗改善幅度或患者安全终点。",
+  "tags": [
+    "OpenEvidence",
+    "真实使用",
+    "治疗与用药",
+    "分类一致性",
+    "任务分布"
+  ],
+  "summary": [
+    "952,008 名临床人员在两年半内产生约 2.71 亿次查询；556,200 名医生属于其中一部分。这个规模反映使用，查询与患者或临床决策之间没有一一对应关系。",
+    "医生查询中，治疗与管理占 33.1%，诊断占 13.9%。选择评测任务时，需要给治疗调整、用药信息及后续管理足够位置，单靠诊断题很难覆盖这类平台的实际需求。",
+    "28 页附录公开了抽样、标签规则、模型选择、盲法人工验证，以及合成例题的使用范围，适合用来核对主文统计口径。",
+    "研究先给问题贴“目的”和“主题”标签，再看不同用户群的分布。这个过程中，标签的归属难度会影响跨专科比例；它未测量模型回答对不对。",
+    "山甲的方法判断：使用日志可帮助确定测试场景的覆盖，临床风险仍需单独评估。高频问题应被覆盖，低频但后果严重的问题也应保留。"
+  ],
+  "evidence": [
+    {
+      "id": "oe-scope",
+      "title": "先分清平台、用户、查询和患者",
+      "text": "附录只纳入主提问入口的查询，不含其他功能自动产生的问题及机构专属部署。研究分母为平台用户和查询；追问被独立计数，无法据此得到实际服务了多少患者。",
+      "pages": [
+        2,
+        8,
+        21
+      ],
+      "kind": "method",
+      "sourceUrl": "https://jamanetwork.com/journals/jama/fullarticle/2855491?guestAccessKey=3c32db93-5960-43cb-b10b-8d707de27b89&linkId=1021821267#note-JOI260127-1",
+      "sourceLabel": "Supplement 1 · PDF p. 2、8、21"
+    },
+    {
+      "id": "oe-treatment",
+      "title": "治疗管理 33.1%，诊断 13.9%",
+      "text": "主文报告的医生查询主目的以治疗和管理为最大子类。这个描述可提醒任务设计者补足治疗、用药与管理场景；未提供这些回答的临床正确率。",
+      "pages": [],
+      "kind": "finding",
+      "sourceUrl": "https://jamanetwork.com/journals/jama/fullarticle/2855491?guestAccessKey=3c32db93-5960-43cb-b10b-8d707de27b89&linkId=1021821267",
+      "sourceLabel": "主文 · Results / Query Purpose"
+    },
+    {
+      "id": "oe-scale",
+      "title": "约 2.71 亿次查询来自 95.2 万名临床用户",
+      "text": "eTable 1 给出 952,008 名临床人员、270,966,167 次查询，其中医生 556,200 人、172,056,399 次查询。一个人可多次查询，注册验证也不代表每次问题都发生在真实接诊中。",
+      "pages": [
+        8
+      ],
+      "kind": "finding",
+      "sourceUrl": "https://jamanetwork.com/journals/jama/fullarticle/2855491?guestAccessKey=3c32db93-5960-43cb-b10b-8d707de27b89&linkId=1021821267#note-JOI260127-1",
+      "sourceLabel": "Supplement 1 · PDF p. 8"
+    },
+    {
+      "id": "oe-sampling",
+      "title": "抽样后还有文本缺失与去重分类",
+      "text": "按月、职业和专科分层，以确定性哈希抽取；小于 5,000 次查询的层全部纳入。约 12% 的抽中记录无可取回文本，最后 38,941,488 次查询可分类，相当于总查询的 14.4%。重复问题只分类一次，再回填到相应查询。",
+      "pages": [
+        2
+      ],
+      "kind": "method",
+      "sourceUrl": "https://jamanetwork.com/journals/jama/fullarticle/2855491?guestAccessKey=3c32db93-5960-43cb-b10b-8d707de27b89&linkId=1021821267#note-JOI260127-1",
+      "sourceLabel": "Supplement 1 · PDF p. 2"
+    },
+    {
+      "id": "oe-labels",
+      "title": "目的与主题是两条轴",
+      "text": "先用 24 个目的标签及 51 个主题标签分类，可有主标签和附加标签；报告时合并为 17 个目的子类、5 个大类及 33 个主题领域。未归入内容分析的标签与汇总层级须一起保留，否则比例不能直接复算。",
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        10,
+        11,
+        12
+      ],
+      "kind": "method",
+      "sourceUrl": "https://jamanetwork.com/journals/jama/fullarticle/2855491?guestAccessKey=3c32db93-5960-43cb-b10b-8d707de27b89&linkId=1021821267#note-JOI260127-1",
+      "sourceLabel": "Supplement 1 · PDF p. 2、3、4、5、10、11、12"
+    },
+    {
+      "id": "oe-selection",
+      "title": "95.1% 先看比较对象",
+      "text": "选模时，在两个较大参考模型彼此同意的查询上，GPT-5.6 Terra 对主目的标签的匹配率为 95.1%。这是受条件限制的模型间比较，不能当作对人类金标准的总体准确率。",
+      "pages": [
+        3
+      ],
+      "kind": "method",
+      "sourceUrl": "https://jamanetwork.com/journals/jama/fullarticle/2855491?guestAccessKey=3c32db93-5960-43cb-b10b-8d707de27b89&linkId=1021821267#note-JOI260127-1",
+      "sourceLabel": "Supplement 1 · PDF p. 3"
+    },
+    {
+      "id": "oe-human",
+      "title": "人工验证：200 题，6 位临床人员",
+      "text": "临床人员使用相同标签定义，独立盲标且不看模型输出。200 个问题产生 300 次模型—医生比较，其中 100 个问题有两名医生独立标注，可用于同题比较人—人和模型—人一致性。 抽样按模型标签分布配额，并为每个目的及主题标签设最少例数；这一验证集并非对全部查询的简单随机抽样。",
+      "pages": [
+        6
+      ],
+      "kind": "method",
+      "sourceUrl": "https://jamanetwork.com/journals/jama/fullarticle/2855491?guestAccessKey=3c32db93-5960-43cb-b10b-8d707de27b89&linkId=1021821267#note-JOI260127-1",
+      "sourceLabel": "Supplement 1 · PDF p. 6"
+    },
+    {
+      "id": "oe-agreement",
+      "title": "主目的 73.6% 对 66.3%，差值区间跨零",
+      "text": "同题比较中，模型—医生主目的一致性为 73.6%，医生—医生为 66.3%；差值 7.3 个百分点，95% CI −0.6 至 14.6，P=.08。结果不能据此宣称显著优于医生。主主题的模型—医生一致性为 54.5%，医生—医生为 52.8%；跨专科解释需考虑标签边界的不确定性。",
+      "pages": [
+        6,
+        7
+      ],
+      "kind": "finding",
+      "sourceUrl": "https://jamanetwork.com/journals/jama/fullarticle/2855491?guestAccessKey=3c32db93-5960-43cb-b10b-8d707de27b89&linkId=1021821267#note-JOI260127-1",
+      "sourceLabel": "Supplement 1 · PDF p. 6、7"
+    },
+    {
+      "id": "oe-synthetic",
+      "title": "附录病例式例子为合成示例",
+      "text": "eTables 4–5 按专科内、专科外主题给出合成问题例子，用于解释标签分布。它们不等于公开的真实查询原始数据，不应直接称为经过临床验证的标准测题。",
+      "pages": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "kind": "method",
+      "sourceUrl": "https://jamanetwork.com/journals/jama/fullarticle/2855491?guestAccessKey=3c32db93-5960-43cb-b10b-8d707de27b89&linkId=1021821267#note-JOI260127-1",
+      "sourceLabel": "Supplement 1 · PDF p. 14、15、16、17、18、19、20"
+    },
+    {
+      "id": "oe-topic-limit",
+      "title": "跨专科查询要结合标签边界理解",
+      "text": "附录的主题归属是研究用分类，主文也提醒通科问题可合理跨多个专科。把某题划在注册专科之外，不足以判断医生能力，也不能证明替代了一次转诊。",
+      "pages": [
+        25,
+        28
+      ],
+      "kind": "limitation",
+      "sourceUrl": "https://jamanetwork.com/journals/jama/fullarticle/2855491?guestAccessKey=3c32db93-5960-43cb-b10b-8d707de27b89&linkId=1021821267#note-JOI260127-1",
+      "sourceLabel": "Supplement 1 · PDF p. 25、28"
+    },
+    {
+      "id": "oe-causal-limit",
+      "title": "使用、采纳、临床获益需要分别验证",
+      "text": "研究无法分辨查询发生在接诊、备课还是其他情境，也未观察答案是否被采纳及患者结局。单平台观察结果不适合外推到所有医疗 AI 工具。",
+      "pages": [],
+      "kind": "limitation",
+      "sourceUrl": "https://jamanetwork.com/journals/jama/fullarticle/2855491?guestAccessKey=3c32db93-5960-43cb-b10b-8d707de27b89&linkId=1021821267",
+      "sourceLabel": "主文 · Limitations"
+    },
+    {
+      "id": "oe-coi",
+      "title": "平台参与研究，需要保留利益关系信息",
+      "text": "主文披露 OpenEvidence 提供数据并参与分析，多位作者是平台员工或管理人员。日志规模有价值，独立复核、分类误差及外部重复仍会影响结果解释。",
+      "pages": [],
+      "kind": "limitation",
+      "sourceUrl": "https://jamanetwork.com/journals/jama/fullarticle/2855491?guestAccessKey=3c32db93-5960-43cb-b10b-8d707de27b89&linkId=1021821267",
+      "sourceLabel": "主文 · Article Information / Disclosures"
+    }
+  ],
+  "studies": [],
+  "limitations": [
+    "平台使用研究有明确选择偏差：使用 OpenEvidence 的临床人员与全部临床工作不相同，平台的内容合作与入口也会影响查询类型。",
+    "大量日志不能消除分类偏差。未取回的查询文本、标签合并规则、主标签选取以及人工复核样本量都影响分布解释。",
+    "分类一致性衡量标签是否一致，与模型输出的真实性、处方安全、患者结局使用不同的评价对象。",
+    "专科外主题比例受到专科边界和主标签规则影响，不能直接推导会诊替代、医生能力下降或诊疗风险。",
+    "主文与附录是一项研究的两部分。附录提供方法细节和合成例子，没有公开全部真实查询，也没有形成可直接复现的回答质量 benchmark。"
+  ],
+  "practice": {
+    "prompt": "公开研究启发：先用真实需求确定应覆盖的临床任务，再另行建立回答质量和风险验证。研究中的标签可供理解任务类型，标签本身不代表回答通过验收。以下是方法建议，未采用本实验室内部评分规则。",
+    "criteria": [
+      "同时考虑任务频率与临床后果，保留治疗管理、用药、证据更新及需要转交专科的场景。",
+      "分类标签先用小样本盲审校准，分别报告主标签与大类一致性，保留分歧和不确定问题。",
+      "区分问题分类、回答质量、医生实际采纳和患者结局；分别使用与该层目标匹配的证据。"
+    ]
+  },
+  "sourceNotice": "JAMA 提供英文全文、主文 PDF 和附录 1 PDF。站内中英两栏为山甲原创解读，附录研读按原始页码定位。",
+  "sources": [
+    {
+      "id": "oe-main",
+      "title": "JAMA 主文",
+      "type": "期刊原文",
+      "url": "https://jamanetwork.com/journals/jama/fullarticle/2855491?guestAccessKey=3c32db93-5960-43cb-b10b-8d707de27b89&linkId=1021821267",
+      "note": "2026-10-15 · DOI 10.1001/jama.2026.21868"
+    },
+    {
+      "id": "oe-main-pdf",
+      "title": "JAMA 主文 PDF",
+      "type": "期刊 PDF",
+      "url": "https://jamanetwork.com/journals/jama/articlepdf/2855491/jama_patel_2026_oi_260127_1791842940.75115.pdf",
+      "note": "期刊的下载入口，需在 JAMA 登录。"
+    },
+    {
+      "id": "oe-supp",
+      "title": "Supplement 1 · 28 页方法与附表",
+      "type": "补充材料",
+      "url": "https://jamanetwork.com/journals/jama/fullarticle/2855491?guestAccessKey=3c32db93-5960-43cb-b10b-8d707de27b89&linkId=1021821267#note-JOI260127-1",
+      "note": "阅读页顶部提供期刊托管的 28 页 PDF。若附件链接到期，请从 JAMA 的 Supplemental Content 打开 Supplement 1。"
+    },
+    {
+      "id": "oe-doi",
+      "title": "DOI 永久入口",
+      "type": "永久链接",
+      "url": "https://doi.org/10.1001/jama.2026.21868"
+    }
+  ],
+  "source": {
+    "filename": "JAMA-2026-21868-Supplement-1.pdf",
+    "sha256": "d083c967753653339c31bd5f35a6b82084cf3e79e9fde9aec8dd95fe3b7efddf",
+    "pageCount": 28,
+    "verifiedAt": "2026-11-08"
+  },
+  "resultTable": {
+    "caption": "医生查询的主要目的 · 主文 Results",
+    "columns": [
+      "目的大类",
+      "占比"
+    ],
+    "rows": [
+      [
+        "临床决策",
+        "51.9%"
+      ],
+      [
+        "临床知识",
+        "37.2%"
+      ],
+      [
+        "证据",
+        "7.0%"
+      ],
+      [
+        "行政任务",
+        "3.0%"
+      ],
+      [
+        "医学教育",
+        "0.9%"
+      ]
+    ],
+    "note": "治疗管理 33.1% 和诊断 13.9% 属于临床决策的子类，不能再与五个大类相加。这里呈现查询分布，不表示回答正确率。"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "paper",
+        "label": "OpenEvidence 使用研究",
+        "category": "paper",
+        "description": "真实查询帮助我们选择该测的任务；查询规模和分类一致性都不能替代回答质量与临床获益证据。",
+        "evidenceIds": []
+      },
+      {
+        "id": "use",
+        "label": "任务分布与分类验证",
+        "category": "method",
+        "description": "从使用日志确定应覆盖的问题，并检验分类误差。",
+        "evidenceIds": [
+          "oe-labels",
+          "oe-human"
+        ]
+      },
+      {
+        "id": "benchmark:healthbench",
+        "label": "HealthBench Professional",
+        "category": "benchmark",
+        "benchmarkId": "healthbench",
+        "description": "真实临床任务及回复评价。",
+        "evidenceIds": [
+          "oe-treatment",
+          "oe-causal-limit"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "study-use",
+        "from": "paper",
+        "to": "use",
+        "label": "研究使用的分类方法",
+        "kind": "reported",
+        "reason": "主文与附录用查询目的、主题及盲标验证描述平台使用。",
+        "evidenceIds": [
+          "oe-labels",
+          "oe-human"
+        ]
+      },
+      {
+        "id": "hb-link",
+        "from": "use",
+        "to": "benchmark:healthbench",
+        "label": "需求分布与测题覆盖",
+        "kind": "curated",
+        "reason": "山甲整理：真实使用可提示医疗测题应覆盖的任务类型，回答评价则需独立临床依据。本文未以该研究验证 HealthBench 的分数或任务权重。",
+        "evidenceIds": [
+          "oe-treatment",
+          "oe-causal-limit"
+        ]
+      }
+    ]
+  },
+  "readerReview": {
+    "status": "ready",
+    "sourceSha256": "d083c967753653339c31bd5f35a6b82084cf3e79e9fde9aec8dd95fe3b7efddf",
+    "contentSha256": "cb10fc73a8ccff25ecd77bb6136b77b8a2d481e785b092736255b9b69d88aa64",
+    "translationMode": "guide",
+    "reviewedAt": "2026-11-08",
+    "referenceHandling": "not-republished",
+    "restriction": {
+      "reason": "American Medical Association retains copyright in the article and Supplement 1. PangolinLab provides original English and Chinese analysis and links to the publisher-hosted documents.",
+      "sourceUrl": "https://jamanetwork.com/journals/jama/fullarticle/2855491?guestAccessKey=3c32db93-5960-43cb-b10b-8d707de27b89&linkId=1021821267"
+    },
+    "previousGuideContentHash": "474b21e265a7e02860be0df21fbea0baa463c1dced6293e85db3e9d0f4f9c4c9"
+  },
+  "readerFirstPageLabel": "正文",
+  "readerSourceLinks": [
+    {
+      "label": "JAMA 英文全文",
+      "url": "https://jamanetwork.com/journals/jama/fullarticle/2855491?guestAccessKey=3c32db93-5960-43cb-b10b-8d707de27b89&linkId=1021821267",
+      "kind": "article"
+    },
+    {
+      "label": "主文 PDF（JAMA 登录）",
+      "url": "https://jamanetwork.com/journals/jama/articlepdf/2855491/jama_patel_2026_oi_260127_1791842940.75115.pdf",
+      "kind": "pdf"
+    },
+    {
+      "label": "附录 1 PDF · 28 页",
+      "url": "https://cdn.jamanetwork.com/ama/content_public/journal/jama/0/joi260127supp1_prod_1791842940.77115.pdf?Expires=1796999173&Key-Pair-Id=APKAIE5G5CRDK6RD3PGA&Signature=CVY2BcHQLKHm6MakH5uCKlfvvuR4MpeTTDQ2woKB0dRTtVNIgkwYDfhv2f9Sod4FETp8kvTGOu87IX-GfFRdgoEpJAMtEVKDpfVsJBxYjU6kjSqjteURVQ6eP28HToDUPDjFliaQq8xqaq5TJ9CcdeapEChtuxmfWgYZ4GKlbXFatfisZlgOCXQjOL~vsa6xk5o3-Flm3srHCNj9XqtaGMZgIyaowXXFKpwThEkoMMRY0p9xYZgbahyNuPpnGx6egwdaIDSiA3RlHqZaJlhPxpNI7dKsCe6RXMt7Wf-Rm4JRjR~vhz44ZitEOCM6aU-6jCu08hM0cJXqYk4UMb~kcw__",
+      "kind": "pdf",
+      "expiry": {
+        "at": 1796999173000,
+        "label": "附录 1 · JAMA 期刊入口",
+        "url": "https://jamanetwork.com/journals/jama/fullarticle/2855491?guestAccessKey=3c32db93-5960-43cb-b10b-8d707de27b89&linkId=1021821267#note-JOI260127-1"
+      }
+    }
+  ]
+}

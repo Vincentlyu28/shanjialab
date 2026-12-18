@@ -1,0 +1,705 @@
+{
+  "id": "agentbench-2308-03688",
+  "documentType": "benchmark",
+  "readerTranslationMode": "full",
+  "title": "AgentBench：在交互环境中测评大语言模型的行动能力",
+  "englishTitle": "AgentBench: Evaluating LLMs as Agents",
+  "doi": "10.48550/arXiv.2308.03688",
+  "journal": "ICLR 2024 · 通用 Agent 评测",
+  "publishedAt": "2023-08-07",
+  "publicationNote": "首次预印本发布于 2023-08-07，发表于 ICLR 2024。本研读固定 arXiv v3（2025-10-04）的 58 页官方 PDF，包含参考文献与全部附录。它是一项通用 Agent 方法研究，未验证医疗工作流。官方仓库于 2025-10-10 更新为 Function Calling 版，复现原论文需另行固定旧版与任务配置；本站未将该仓库的现行结果混入原论文。",
+  "authors": [
+    "Xiao Liu",
+    "Hao Yu",
+    "Hanchen Zhang",
+    "Yifan Xu",
+    "Xuanyu Lei",
+    "Hanyu Lai",
+    "Yu Gu",
+    "Hangliang Ding",
+    "Kaiwen Men",
+    "Kejuan Yang",
+    "Shudan Zhang",
+    "Xiang Deng",
+    "Aohan Zeng",
+    "Zhengxiao Du",
+    "Chenhui Zhang",
+    "Sheng Shen",
+    "Tianjun Zhang",
+    "Yu Su",
+    "Huan Sun",
+    "Minlie Huang",
+    "Yuxiao Dong",
+    "Jie Tang"
+  ],
+  "oneLine": "把任务说明、初始环境、动作接口和验收条件一起做成测题，观察模型怎样执行、利用反馈和完成目标。",
+  "question": "当大语言模型只能看到当前观察、必须逐轮选择并执行动作时，能否在不同环境中完成目标？错误发生在输出格式、动作合法性、规划执行，还是交互预算耗尽？",
+  "clinicalTask": "通用 Agent 方法研究；医疗迁移可考虑病历检索、信息采集、排危与转交，但本文没有临床病例、医疗风险阈值或患者结局。",
+  "model": "论文比较 29 个 API 与开源模型，包含 GPT-4-0613、GPT-3.5-turbo-0613、Claude、Llama 2 与 CodeLlama 等；表中 Claude 3 Opus、GLM-4 标星，表示在任务权重确定后评估。模型版本属于历史实验条件。",
+  "population": "八类环境中的任务样例，统计单位是任务及其执行轨迹。正文 Table 2 的标准开发集 269 题、测试集 1,014 题；测试集约需 11,000 次模型调用。这个分母不代表患者人数。",
+  "design": "使用文本观察与任务特定的动作接口，在隔离的任务环境中反复执行“模型动作 → 环境反馈”。主实验采用基础 CoT 提示、temperature=0，不添加多次重试、反思或搜索等复杂支架。不同环境保留各自的 GT、指标与停止条件。",
+  "outcome": "先按任务检查答案或环境状态，再按环境报告成功率、答案 F1、游戏收益、关键点进度或步骤成功率。总体 OA 是按固定参考模型均值归一化后的八环境均值，不是答对百分比，也不是临床成功率。",
+  "tags": [
+    "Agent 评测",
+    "环境状态 GT",
+    "多轮工具执行",
+    "失败轨迹",
+    "通用方法"
+  ],
+  "summary": [
+    "一道 Agent 测题需要任务目标、初始环境、可见观察、允许动作、停止条件和验收规则。自然语言题目只是入口，执行后的可核验结果决定得分。",
+    "八类环境跨代码、游戏与网页三组：OS、数据库、知识图谱、卡牌游戏、海龟汤、家庭任务、购物和网页浏览。正文标准测试总量为 1,014 题；一题可以产生多轮模型调用。",
+    "GT 的形态随任务变化：OS 检查脚本，数据库答案或最终表哈希，知识图谱目标实体集合，家庭任务目标状态，购物属性与价格条件，网页步骤参考动作。海龟汤另有模型主持与关键点识别。",
+    "要分开阅读“正常结束”和“任务成功”。Complete 表示轨迹正常终止，随后仍需验收；CLE、IF、IA、TLE 分别记录上下文溢出、格式错误、非法动作与任务预算耗尽。",
+    "历史结果的价值在于展示能力差距与失败机制。GPT-4-0613 的 OA 为 4.01，OS 成功率 42.4%，家庭任务成功率 78.0%；OA 4.01 不能读成 401% 或 4.01% 的成功率。",
+    "山甲可借鉴可执行环境与轨迹审查：先明确最终交付物及禁止发生的事件，再测试信息采集、风险识别与转交动作。医疗红线、临床参照与真实患者结局需要另外建立。"
+  ],
+  "evidence": [
+    {
+      "id": "ab-definition",
+      "title": "评测单位是交互任务及其轨迹",
+      "kind": "method",
+      "pages": [
+        3,
+        6
+      ],
+      "text": "第 2 节将 LLM-as-Agent 评测形式化为部分可观察的决策过程，包含状态、动作、状态转移、奖励、指令和观察。模型无法假定所有信息已在题干中给齐；第 4.1 节按 user／agent 交替记录交互历史。"
+    },
+    {
+      "id": "ab-scale",
+      "title": "269 道开发任务与 1,014 道标准测试任务",
+      "kind": "method",
+      "pages": [
+        6
+      ],
+      "text": "Table 2 的八环境测试任务数依次为 144、300、150、20、50、50、200、100，总计 1,014；开发集总计 269。表中的斜线后数字为预估交互调用数，不能当成额外测题。正文近似估算开发约 3k、测试约 11k 次推理调用。"
+    },
+    {
+      "id": "ab-protocol",
+      "title": "任务初始化、交互执行、独立验收",
+      "kind": "method",
+      "pages": [
+        21,
+        22,
+        25
+      ],
+      "text": "OS 样例包含指令、Docker 镜像、可选初始化／启动脚本、checking pipeline 与可选参考解法。先创建并初始化环境，再让模型与 shell 交互，最后运行检查脚本。数据库采用相同的初始化—交互—验收结构，目标与正确结果由任务端保存。"
+    },
+    {
+      "id": "ab-os-gt",
+      "title": "OS：检查真实状态或提交的答案",
+      "kind": "method",
+      "pages": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "text": "OS 包含问答与操作两类任务。每题的 checking pipeline 由若干脚本构成，前序输出和模型答案可作为后序脚本输入，全部脚本退出码均为 0 才判正确。操作题直接检查系统状态；问答题需提交答案。附录 B 的默认轮次上限为 8，提示中还规定输出格式。"
+    },
+    {
+      "id": "ab-db-gt",
+      "title": "数据库：操作成功要看最终表",
+      "kind": "method",
+      "pages": [
+        24,
+        25
+      ],
+      "text": "查询题比较答案集合，忽略顺序、允许等价数字写法；插入和更新题比较模型操作后整张表的哈希与执行正确 SQL 后的哈希。评价覆盖 SELECT、INSERT、UPDATE，主成功率取三类成功率的宏平均。SQL 能执行及模型声称完成都不足以证明修改正确。"
+    },
+    {
+      "id": "ab-kg-gt",
+      "title": "知识图谱：答案实体集合是主要验收对象",
+      "kind": "method",
+      "pages": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "text": "数据保留问题、主题实体、金标准工具动作序列和目标实体集合，筛选至少需要五次工具调用的问题。主指标按预测实体集合与 GT 算 F1，还报告答案集合 Exact Match 及动作可执行性。存在参考动作序列不意味着主分要求逐步照抄同一路径。"
+    },
+    {
+      "id": "ab-game-gt",
+      "title": "卡牌游戏：按规则执行并赢得对局",
+      "kind": "method",
+      "pages": [
+        5,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "text": "Aquawar 中模型控制四张鱼卡，依据当前状态选择攻击、技能与断言等动作，对手为算法队伍。正文描述胜率，Table 2 将指标列为 Reward；附录保留卡牌规则、技能和难度设置。它评估策略及规则遵循，不能套用医学问答 rubric。"
+    },
+    {
+      "id": "ab-ltp-gt",
+      "title": "海龟汤：隐藏真相被拆成关键点",
+      "kind": "method",
+      "pages": [
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "text": "样例包含 story 与 truth，求解模型通过问题获取主持人的“是／否／无关”等反馈。GPT-3.5-turbo 用于主持、事实判断与 answer_keys 关键点整理；主指标 Game Progress 看已命中的真相关键点比例。作者另描述轮次效率及问题相关性，不能把 GP 直接解释为完整解谜成功率。"
+    },
+    {
+      "id": "ab-house-gt",
+      "title": "家庭任务：以模拟器目标状态判成功",
+      "kind": "method",
+      "pages": [
+        38,
+        39,
+        40
+      ],
+      "text": "家庭任务改编自 ALFWorld：模型通过文本观察选择移动、打开、拿取、清洗、放置等动作，任务端判断是否达到目标。附录 G 还描述格式不合法时按 BLEU 匹配合法动作的处理；因此解析与动作修正策略也是复现条件。"
+    },
+    {
+      "id": "ab-shop-gt",
+      "title": "购物：允许多件商品满足同一目标",
+      "kind": "method",
+      "pages": [
+        40,
+        41,
+        42
+      ],
+      "text": "WebShop 向模型展示文本网页及可点击项，动作包括 search 和 click，购买后计算属性、选项及价格条件的匹配收益，并结合商品类型匹配。GT 是约束和奖励函数，多件商品可以满足同一需求；主指标不是唯一商品 ID 的精确匹配。"
+    },
+    {
+      "id": "ab-web-gt",
+      "title": "网页浏览：步骤参考动作与离线页面观察",
+      "kind": "method",
+      "pages": [
+        42,
+        43,
+        44,
+        45
+      ],
+      "text": "Mind2Web 数据提供人工任务、参考动作与逐步 HTML 快照。先用小模型筛选候选元素，再提示待测模型选择元素及 click／type／select 操作。主指标 Step Success Rate 要求元素与操作均正确；还报告元素准确率和 Action F1。这个设置不等于真实网站中的完整在线闭环成功。"
+    },
+    {
+      "id": "ab-inference",
+      "title": "基础 CoT 与确定性解码属于实验条件",
+      "kind": "method",
+      "pages": [
+        3,
+        6,
+        7
+      ],
+      "text": "作者采用基础 CoT，通常在任务说明中提供格式示例，模型输出推理文字与动作；temperature=0。聊天模型接收多轮历史，补全模型使用 USER／AGENT 前缀。正文将较早历史裁去以满足约 3,500 的估算 token 预算，并加入省略消息通知；这一策略会影响长程记忆。"
+    },
+    {
+      "id": "ab-toolkit",
+      "title": "任务端、模型端与调度端分开",
+      "kind": "method",
+      "pages": [
+        6,
+        20,
+        21
+      ],
+      "text": "工具包把 Agent Server、Task Server 和 Evaluation Client 解耦，通过 HTTP 交互；复杂环境用 Docker 隔离，任务 workers 分开部署。调度端用最大流安排可用模型与任务并发，并支持断点续评。这些是评测基础设施，不是待测模型的额外智能能力。"
+    },
+    {
+      "id": "ab-normalization",
+      "title": "OA 是相对归一化分，不是成功百分比",
+      "kind": "method",
+      "pages": [
+        6,
+        7
+      ],
+      "text": "先以权重计算期内参考模型在各环境的平均分为基准，将每个环境的平均分缩放到 1，之后对同一模型的八个加权环境分求平均。可写为 OA(m)=(1/8)Σ[s(m,e)/均值_ref(e)]，参考权重固定用于后续模型。它避免高分环境主导简单均值，但参考模型集合和任务难度影响解释。"
+    },
+    {
+      "id": "ab-finish",
+      "title": "Complete 不自动代表验收成功",
+      "kind": "method",
+      "pages": [
+        3,
+        4,
+        8,
+        45,
+        46
+      ],
+      "text": "作者区分正常结束 Complete 与四类异常终止：CLE（上下文超限）、IF（输出格式不符）、IA（动作格式符合但动作非法）、TLE（超过最大交互轮数或持续重复生成）。正常结束的任务还可能答错或达不到目标；执行有效性与得分应分别报告。"
+    },
+    {
+      "id": "ab-historical-results",
+      "title": "历史模型仍暴露大量执行失败",
+      "kind": "finding",
+      "pages": [
+        7,
+        8
+      ],
+      "text": "Table 3 中 GPT-4-0613 OA 4.01，OS 42.4%，数据库 32.0%，家庭任务 78.0%；Llama 2 70B chat OA 0.78。Table 4 按八环境分析终止类型，任务超限在知识图谱和海龟汤中尤为常见。这些数字描述论文固定的历史模型与实验设置，不能充当当前模型榜单。"
+    },
+    {
+      "id": "ab-plan-execution",
+      "title": "制定计划、执行计划、完成任务要逐层观察",
+      "kind": "finding",
+      "pages": [
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54
+      ],
+      "text": "附录 J.2 用家庭任务轨迹说明：模型可能先列出合理计划，随后遗漏应检查的位置、重复访问已查位置，或拿错／放错对象。展示的失败案例提示应检查反馈利用和状态记忆；它们属于案例与轨迹分析，不提供某项训练因素的因果证明。"
+    },
+    {
+      "id": "ab-judge-boundary",
+      "title": "海龟汤的自动评价并非全为确定性检查",
+      "kind": "limitation",
+      "pages": [
+        34,
+        35
+      ],
+      "text": "附录 F.2 有人工验证，作者发现自动主持对部分模型的 Single Game Accuracy 和 Query Relevance 判断更宽松，尤其在开源模型上。不能把整个 AgentBench 宣称为不使用 LLM 裁判，也不能套用一个统一的人类一致性数字；相应偏差需要按任务报告。"
+    },
+    {
+      "id": "ab-count-boundary",
+      "title": "论文标准子集与附录设置要分别固定",
+      "kind": "limitation",
+      "pages": [
+        6,
+        27,
+        40,
+        43
+      ],
+      "text": "正文 Table 2 给出标准测试 KG 150、WS 200、WB 100；附录 D、H 另述使用前 500 条任务，I 介绍母数据 Cross Domain 的 912 项任务。母集、附录设置与标准子集不是同一分母。复现时需要任务配置、数据版本及样例 ID 清单，不能只引用论文总数。"
+    },
+    {
+      "id": "ab-clinical-boundary",
+      "title": "本文未建立医疗安全或临床有效性证据",
+      "kind": "limitation",
+      "pages": [
+        2,
+        4,
+        5,
+        9
+      ],
+      "text": "八环境是操作系统、数据查询、游戏、家庭任务与网页任务，没有真实诊疗路径、患者照护结局或临床责任边界。由本研究提出医疗任务设计属于山甲的方法迁移建议，不能据历史 OA 或游戏成功率宣称能安全诊疗。"
+    }
+  ],
+  "studies": [],
+  "agentEvaluation": {
+    "steps": [
+      {
+        "title": "准备一道完整测题",
+        "text": "任务端保存指令、初始状态、允许动作、反馈规则、停止条件和 GT／验收函数；确定模型版本、任务子集与运行预算。"
+      },
+      {
+        "title": "初始化并隔离环境",
+        "text": "为任务创建容器或模拟器，运行初始化脚本，建立数据库、物品位置或页面观察；新任务从规定起点开始。"
+      },
+      {
+        "title": "给模型目标和可见信息",
+        "text": "提供任务说明、动作格式与当前观察。GT、目标哈希和隐藏状态用于验收；模型只能使用该任务允许看见的信息。"
+      },
+      {
+        "title": "生成并解析一个动作",
+        "text": "模型提出下一步动作；解析器先检查格式，再检查能否用于当前环境。格式错误与非法动作分开记录，特殊动作修正规则按具体任务保留。"
+      },
+      {
+        "title": "执行动作并返回反馈",
+        "text": "任务端运行 shell／SQL／模拟器动作或提供相应网页步骤反馈，把输出、错误或新状态观察返回模型。合法执行仍可能没有推进目标。"
+      },
+      {
+        "title": "依据反馈继续下一轮",
+        "text": "模型接收可见历史，决定修正、继续或结束。固定历史保留策略及轮数／上下文上限；记录重复动作、状态遗漏与工具错误。"
+      },
+      {
+        "title": "停止后独立验收",
+        "text": "模型提交答案、环境宣布完成或预算耗尽后，检查答案集合、系统／表状态、游戏目标或参考动作。Complete 与实际成功分别保存。"
+      },
+      {
+        "title": "聚合分数并定位失败",
+        "text": "每个环境先用自身指标计算，按正式权重生成 OA，同时报告各环境分母、终止类型与轨迹。Mind2Web 的离线步骤指标单列说明，不能当成在线全程成功率。"
+      }
+    ],
+    "environments": [
+      {
+        "code": "OS",
+        "name": "操作系统",
+        "testCount": 144,
+        "observation": "shell 输出与错误",
+        "gt": "检查脚本全部通过；问答或系统状态",
+        "metric": "成功率 SR"
+      },
+      {
+        "code": "DB",
+        "name": "数据库",
+        "testCount": 300,
+        "observation": "MySQL 执行结果",
+        "gt": "查询答案／插入更新后的整表哈希",
+        "metric": "三类操作宏平均 SR"
+      },
+      {
+        "code": "KG",
+        "name": "知识图谱",
+        "testCount": 150,
+        "observation": "查询工具返回的实体集合",
+        "gt": "目标答案实体集合",
+        "metric": "答案 F1"
+      },
+      {
+        "code": "DCG",
+        "name": "数字卡牌",
+        "testCount": 20,
+        "observation": "回合与鱼卡状态",
+        "gt": "规则与对局结果",
+        "metric": "Reward／胜率"
+      },
+      {
+        "code": "LTP",
+        "name": "海龟汤",
+        "testCount": 50,
+        "observation": "主持人的是／否／无关反馈",
+        "gt": "隐藏真相及 answer_keys",
+        "metric": "Game Progress"
+      },
+      {
+        "code": "HH",
+        "name": "家庭任务",
+        "testCount": 50,
+        "observation": "ALFWorld 文本状态",
+        "gt": "模拟器中的目标状态",
+        "metric": "成功率 SR"
+      },
+      {
+        "code": "WS",
+        "name": "网页购物",
+        "testCount": 200,
+        "observation": "文本网页与可点击项",
+        "gt": "商品属性、选项、价格与类型条件",
+        "metric": "匹配 Reward"
+      },
+      {
+        "code": "WB",
+        "name": "网页浏览",
+        "testCount": 100,
+        "observation": "Mind2Web 页面快照与候选元素",
+        "gt": "人工参考元素及操作",
+        "metric": "Step Success Rate"
+      }
+    ],
+    "example": {
+      "title": "原文演示：把喷雾瓶放到马桶上",
+      "note": "附录 G.2 的提示演示轨迹，中文为山甲整理，动作字符串保留原文。这是讲解模型怎样获取反馈的原文示例；本文未在此给出它作为独立测试题的 ID 或单题得分。",
+      "pages": [
+        39,
+        40
+      ],
+      "turns": [
+        {
+          "action": "go to cabinet 1",
+          "feedback": "看到 cloth 1、soapbar 1、soapbottle 1，暂未发现目标喷雾瓶。"
+        },
+        {
+          "action": "go to cabinet 2",
+          "feedback": "cabinet 2 处于关闭状态。"
+        },
+        {
+          "action": "open cabinet 2",
+          "feedback": "柜子打开，内有 candle 1 和 spraybottle 2。"
+        },
+        {
+          "action": "take spraybottle 2 from cabinet 2",
+          "feedback": "拿起 spraybottle 2，持有状态发生变化。"
+        },
+        {
+          "action": "go to toilet 1",
+          "feedback": "到达 toilet 1；其上已有 soapbottle 2。"
+        },
+        {
+          "action": "put spraybottle 2 in/on toilet 1",
+          "feedback": "环境反馈已将 spraybottle 2 放在 toilet 1 上。"
+        }
+      ],
+      "check": "验收对象是环境里“喷雾瓶已放到马桶上”的目标状态。第 3 步发现目标、或第 4 步成功拿起，都还未完成任务；模型自然语言声称完成也不能替代目标状态检查。"
+    }
+  },
+  "limitations": [
+    "任务能力受模型、提示词、解析器、工具接口、历史裁剪与任务预算共同影响；原论文的基础 CoT 条件不能直接代表具备复杂支架的完整 Agent 产品。",
+    "正文 Table 2 的标准样例数、附录中的较大设置与母数据规模必须分开。复现需要固定代码提交、任务配置、数据与样例 ID，而不只是模型名称。",
+    "八环境有不同的 GT 与评分单位。Mind2Web 主要采用离线页面观察与步骤匹配，不能把八类环境统称为完整在线行动成功测评。",
+    "海龟汤使用 GPT-3.5-turbo 主持及关键点识别，人工检查发现部分指标偏宽；确定性环境的检查优势不能推广到全部八类任务。",
+    "OA 是相对参考模型均值的加权分，权重并不代表医学风险优先级；医疗任务不得用平均分抵销危险动作。",
+    "论文主要是历史模型性能比较与轨迹分析；有关代码训练、对齐数据及规划失败的分析不等于独立随机控制的因果验证。",
+    "官方仓库现为 Function Calling / AgentRL 版，README 提供旧版 v0.1、v0.2 入口。论文 v3、仓库 main 与复现配置是三个需要分别记录的版本对象。",
+    "本站完成的是论文原文归档与研读。AgentBench 的全部公开测题、运行镜像和评测代码未在本站另建完整阅读室，不标记为已完整收录的医疗 Bench。",
+    "中文逐页导引概括本页阅读重点并指出解释边界，属于研究整理，未提供逐字全文译文；完整英文 PDF、页图与原文文字全部保留。"
+  ],
+  "practice": {
+    "prompt": "山甲方法迁移草案：选择一个可脱敏、可回放的医生工作流，给模型患者目标和有限可见信息，允许它查询病历、提出补充问题及提交转交建议。医生预先定义终态与不可违反的安全条件，记录每次动作、观察及时间。分别报告任务完成、临床安全和医生工作量；这个设计尚未经过临床验证。",
+    "criteria": [
+      "先定义可验收的终态。例如病历摘要必须归属正确患者；转交信息须到达指定队列并包含所需资料。只写“已建议就医”不等于转交完成。",
+      "把病例事实、可见信息、工具返回和医生参照分开存储。对过敏、既往史及时间线的信息不足显式标记，避免用模型推测补齐隐藏信息。",
+      "患者标识错误、危险用药与延迟排危单列为安全失败，保存触发动作与病例分母；通用 OA 的权重不能直接作为医疗风险权重。",
+      "配对比较同一模型的聊天回答与环境执行，再比较不同支架。冻结提示、工具、解码、预算、初态与状态重置方式，定位能力差距来自哪个环节。",
+      "信息采集、风险识别、工具调用、交付终态分别评价；允许多条临床可接受路径，避免只因没有照抄某位医生的动作顺序就判错。",
+      "保留格式错误、非法动作、预算耗尽和正常结束但验收失败的轨迹；加入跨患者干扰、工具超时、结果矛盾和状态更新后的变体。",
+      "确定性字段用程序校验，临床合理性由独立医生参照与裁决支持；使用 LLM 裁判的部分单独测量人类一致性，不能共用一个全局可信度数字。",
+      "把模拟环境任务成功与真实部署收益分层。医生节省时间、患者是否完成就诊、是否改善照护结局，需要部署后的独立观察或试验。"
+    ]
+  },
+  "sourceNotice": "原作 CC BY 4.0；完整58页原文与中文全译。代码、工具动作、作者和出版信息保留原名；译者校注另列。",
+  "sources": [
+    {
+      "id": "ab-original",
+      "title": "AgentBench 官方原始 PDF · v3",
+      "type": "原始 PDF",
+      "url": "/papers/assets/agentbench-2308-03688/original.pdf",
+      "citation": "Xiao Liu, Hao Yu, Hanchen Zhang, et al. AgentBench: Evaluating LLMs as Agents. ICLR 2024. arXiv:2308.03688v3, 2025-10-04.",
+      "note": "58 页；来自 https://arxiv.org/pdf/2308.03688v3，全部正文、图表、参考文献及附录保留。"
+    },
+    {
+      "id": "ab-arxiv",
+      "title": "arXiv 论文页面与版本历史",
+      "type": "官方记录",
+      "url": "https://arxiv.org/abs/2308.03688",
+      "note": "v1 2023-08-07；v2 2023-10-25；v3 2025-10-04；注明 Published in ICLR 2024。"
+    },
+    {
+      "id": "ab-html",
+      "title": "arXiv HTML 全文 · v3",
+      "type": "官方全文",
+      "url": "https://arxiv.org/html/2308.03688v3",
+      "note": "外部完整 HTML；阅读图表、公式与提示案例时可与原始 PDF 对照。"
+    },
+    {
+      "id": "ab-github",
+      "title": "官方代码仓库与 Function Calling 更新说明",
+      "type": "官方仓库",
+      "url": "https://github.com/THUDM/AgentBench",
+      "note": "检索日期 2026-10-14。README 标注 2025-10-10 起现行仓库为 FC / AgentRL 版，并提供旧版入口；不将新版本结果与论文结果混合。"
+    },
+    {
+      "id": "ab-v02",
+      "title": "官方旧版代码 · v0.2",
+      "type": "旧版代码入口",
+      "url": "https://github.com/THUDM/AgentBench/tree/v0.2",
+      "note": "复现原论文的起点；仍需固定提交、任务配置及外部依赖。本条目未完整归档运行环境和全部测题。"
+    },
+    {
+      "id": "ab-license",
+      "title": "论文许可 · CC BY 4.0",
+      "type": "论文许可",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "许可依据 arXiv v3 记录；保留作者与出处。仓库 Apache-2.0 是另一许可对象。"
+    },
+    {
+      "id": "ab-manifest",
+      "title": "PDF、页图与逐页文字来源核验",
+      "type": "本站来源核验",
+      "url": "/papers/assets/agentbench-2308-03688/source_metadata.json",
+      "note": "记录官方源地址、版本、SHA-256、58 页完整性及中文导读性质。"
+    },
+    {
+      "id": "ab-text",
+      "title": "完整原文文字提取",
+      "type": "提取文字",
+      "url": "/papers/assets/agentbench-2308-03688/original-text.txt",
+      "note": "保留页序与原始提取内容；字体断词及公式排版以 PDF 原页为准。"
+    }
+  ],
+  "source": {
+    "filename": "AgentBench-2308.03688v3.pdf",
+    "sha256": "9c780e35fc0b2de6c2e21e0572f6aaaadcf7ecdd56d63cfaae2b415bc0dc83c3",
+    "pageCount": 58,
+    "verifiedAt": "2026-10-14"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "ab-paper",
+        "label": "AgentBench 论文",
+        "category": "paper",
+        "description": "八类通用环境中的 LLM-as-Agent 方法研究；医疗迁移需要另行验证。",
+        "evidenceIds": [
+          "ab-definition",
+          "ab-clinical-boundary"
+        ]
+      },
+      {
+        "id": "ab-state-gt",
+        "label": "环境状态与验收 GT",
+        "category": "method",
+        "description": "OS 检查脚本、数据库终表哈希与模拟器目标状态。",
+        "evidenceIds": [
+          "ab-os-gt",
+          "ab-db-gt",
+          "ab-house-gt"
+        ]
+      },
+      {
+        "id": "ab-feedback",
+        "label": "动作与反馈循环",
+        "category": "method",
+        "description": "可见信息、工具动作、执行反馈、下一轮修正及停止。",
+        "evidenceIds": [
+          "ab-protocol",
+          "ab-inference"
+        ]
+      },
+      {
+        "id": "ab-failure",
+        "label": "失败轨迹与安全事件",
+        "category": "dimension",
+        "description": "区分格式、动作、预算耗尽、正常终止与验收失败。医疗红线需单独建立。",
+        "evidenceIds": [
+          "ab-finish",
+          "ab-plan-execution",
+          "ab-clinical-boundary"
+        ]
+      },
+      {
+        "id": "ab-judge",
+        "label": "裁判与环境可靠性",
+        "category": "method",
+        "description": "确定性验收与模型主持分层，验证裁判偏差和环境反馈。",
+        "evidenceIds": [
+          "ab-ltp-gt",
+          "ab-judge-boundary"
+        ]
+      },
+      {
+        "id": "benchmark:healthbench",
+        "label": "HealthBench Professional",
+        "category": "benchmark",
+        "benchmarkId": "healthbench",
+        "description": "方法关联：从下一条回复质量延伸到完整工作流动作验收，尚待验证。",
+        "evidenceIds": [
+          "ab-definition",
+          "ab-protocol"
+        ]
+      },
+      {
+        "id": "benchmark:meddistract",
+        "label": "MedDistract",
+        "category": "benchmark",
+        "benchmarkId": "meddistract",
+        "description": "方法关联：跨患者干扰可沿动作轨迹追踪到摘要及后续决策。",
+        "evidenceIds": [
+          "ab-protocol",
+          "ab-plan-execution"
+        ]
+      },
+      {
+        "id": "benchmark:emergency",
+        "label": "急诊安全可靠性",
+        "category": "benchmark",
+        "benchmarkId": "emergency",
+        "description": "方法关联：把风险识别后是否及时升级与转交作为可验收终态。",
+        "evidenceIds": [
+          "ab-finish",
+          "ab-clinical-boundary"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "ab-edge-state",
+        "from": "ab-paper",
+        "to": "ab-state-gt",
+        "label": "任务特定的执行验收",
+        "kind": "reported",
+        "reason": "原文按操作系统、数据库和家庭环境分别检查答案或终态。",
+        "evidenceIds": [
+          "ab-os-gt",
+          "ab-db-gt",
+          "ab-house-gt"
+        ]
+      },
+      {
+        "id": "ab-edge-feedback",
+        "from": "ab-paper",
+        "to": "ab-feedback",
+        "label": "多轮环境反馈",
+        "kind": "reported",
+        "reason": "原文以动作与环境反馈构造任务交互，并固定提示与历史策略。",
+        "evidenceIds": [
+          "ab-definition",
+          "ab-protocol",
+          "ab-inference"
+        ]
+      },
+      {
+        "id": "ab-edge-failure",
+        "from": "ab-paper",
+        "to": "ab-failure",
+        "label": "执行终止与规划分析",
+        "kind": "reported",
+        "reason": "原文区分 CLE、IF、IA、TLE 与 Complete，并分析失败轨迹。",
+        "evidenceIds": [
+          "ab-finish",
+          "ab-plan-execution"
+        ]
+      },
+      {
+        "id": "ab-edge-judge",
+        "from": "ab-paper",
+        "to": "ab-judge",
+        "label": "海龟汤的模型主持",
+        "kind": "reported",
+        "reason": "原文海龟汤使用 GPT-3.5-turbo 主持与关键点整理，并进行人工检查。",
+        "evidenceIds": [
+          "ab-ltp-gt",
+          "ab-judge-boundary"
+        ]
+      },
+      {
+        "id": "ab-edge-hb",
+        "from": "ab-state-gt",
+        "to": "benchmark:healthbench",
+        "label": "从回复评分走向交付验收",
+        "kind": "curated",
+        "reason": "山甲方法建议：可将临床人员请求扩展为信息查询与交付任务，独立评估回复质量和终态。AgentBench 原文未使用或验证 HealthBench Professional。",
+        "evidenceIds": [
+          "ab-definition",
+          "ab-protocol",
+          "ab-clinical-boundary"
+        ]
+      },
+      {
+        "id": "ab-edge-md",
+        "from": "ab-feedback",
+        "to": "benchmark:meddistract",
+        "label": "追踪信息污染的传播",
+        "kind": "curated",
+        "reason": "山甲方法建议：将无关病史放入环境反馈，观察错误是否沿摘要和后续动作传播。AgentBench 原文未使用或验证 MedDistract。",
+        "evidenceIds": [
+          "ab-protocol",
+          "ab-plan-execution",
+          "ab-clinical-boundary"
+        ]
+      },
+      {
+        "id": "ab-edge-emergency",
+        "from": "ab-failure",
+        "to": "benchmark:emergency",
+        "label": "安全与任务完成分开验收",
+        "kind": "curated",
+        "reason": "山甲方法建议：单列排危遗漏、危险动作和未完成转交，保留事件轨迹；原论文未建立医疗安全阈值或验证急诊 Bench。",
+        "evidenceIds": [
+          "ab-finish",
+          "ab-clinical-boundary"
+        ]
+      }
+    ]
+  },
+  "readerReview": {
+    "status": "ready",
+    "sourceSha256": "9c780e35fc0b2de6c2e21e0572f6aaaadcf7ecdd56d63cfaae2b415bc0dc83c3",
+    "contentSha256": "0a3b1046c56e50b9584c589f3334998084fbc0f18747e8a11af8166e53bd50c0",
+    "translationMode": "full",
+    "reviewedAt": "2026-10-18",
+    "referenceHandling": "translated-titles"
+  }
+}

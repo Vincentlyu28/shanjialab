@@ -1,0 +1,132 @@
+.bridge-overview .hb-original-heading > .button { flex: 0 0 auto; }
+.bridge-overview .hb-original-section > p { max-width: 88ch; }
+.bridge-overview .hb-original-section > p .hb-original-link { margin-inline-start: 8px; }
+.bridge-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.bridge-hero-links { margin-top: 8px; }
+.bridge-note {
+  padding: 14px 17px;border: 1px solid var(--line);
+  border-radius: 8px;background: var(--selected);color: var(--ink);
+}
+.bridge-panel-grid, .bridge-task-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+}
+.bridge-panel, .bridge-task {border: 1px solid var(--line);
+  border-radius: var(--radius);background: var(--surface);
+}
+.bridge-panel { padding: 18px 20px; height: 100%; }
+.bridge-panel h3 { margin: 0 0 7px; font-size: 17px;color: var(--forest); }
+.bridge-panel p { margin: 6px 0; }
+.bridge-breakdown { margin: 0; }
+.bridge-breakdown div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 0;border-bottom: 1px solid var(--line);
+}
+.bridge-breakdown div:last-child {border-bottom: 0; }
+.bridge-breakdown dd { font-weight: 650; margin: 0; }
+.bridge-filters {
+  display: grid;
+  grid-template-columns: minmax(180px, 2fr) repeat(3, minmax(120px, 1fr));
+  gap: 12px;
+  margin: 18px 0 10px;
+}
+.bridge-score-filters { grid-template-columns: minmax(120px, 1fr) repeat(2, minmax(165px, 2fr)); }
+.bridge-filters label { display: grid; gap: 4px; min-width: 0; font-size: 14px; font-weight: 600; }
+.bridge-filters :is(select, input) {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;border: 1px solid var(--input);
+  border-radius: 8px;background: var(--surface);color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+.bridge-status, .bridge-fine-print { font-size: 14px;color: var(--muted); }
+.bridge-status { margin: 8px 0; }
+.bridge-fine-print code { overflow-wrap: anywhere; }
+.bridge-fine-print .hb-original-link { margin-inline-start: 8px; }
+.bridge-task summary { cursor: pointer; padding: 12px 16px; overflow-wrap: anywhere; }
+.bridge-task summary span { display: block;color: var(--muted); font-size: 14px; }
+.bridge-task-details {border-top: 1px solid var(--line); padding: 12px 16px; font-size: 14px; }
+.bridge-task-details dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 8px; }
+.bridge-task-details dt {color: var(--muted); }
+.bridge-task-details dd { margin: 0; overflow-wrap: anywhere; }
+.bridge-pagination, .bridge-score-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.bridge-pagination { margin: 14px 0; font-size: 14px; }
+.bridge-pagination button:disabled { opacity: .48; cursor: default; }
+.bridge-score-meta { justify-content: space-between; }
+.bridge-table-wrap { max-width: 100%; overflow-x: auto; margin-top: 14px;border: 1px solid var(--line); border-radius: 8px;background: var(--surface); }
+.bridge-table { width: 100%; min-width: 530px; border-collapse: collapse; font-size: 14px; }
+.bridge-table :is(th, td) { padding: 9px 12px; text-align: left;border-bottom: 1px solid var(--line); }
+.bridge-table thead th {background: var(--selected); white-space: nowrap; }
+.bridge-table tbody th { font-weight: 600; overflow-wrap: anywhere; }
+.bridge-table tbody tr:last-child > * {border-bottom: 0; }
+.bridge-table:not(.bridge-method-table) :is(th, td):last-child { text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 780px) {
+  .bridge-filters, .bridge-score-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bridge-score-filters label:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 590px) {
+  .bridge-panel-grid, .bridge-task-grid { grid-template-columns: minmax(0, 1fr); }
+  .bridge-overview .hb-original-heading > .button { align-self: stretch; }
+}
+
+.bridge-task-details .bridge-task-brief {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0 0 10px;border-bottom: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+.bridge-task-brief dd {color: var(--ink); font-weight: 550; }
+.bridge-case-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bridge-case { margin: 14px 0; }
+.bridge-case-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.bridge-case-heading .eyebrow { margin: 0; }
+.bridge-case-heading .bridge-pagination { margin: 0; }
+.bridge-case h4 { margin: 16px 0 8px; font-size: 15px; }
+.bridge-case-input {
+  margin: 0;
+  padding: 14px;
+  max-height: 26rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;border: 1px solid var(--line);
+  border-radius: 8px;background: var(--canvas);
+  font: inherit;
+}
+.bridge-case-outcome {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.bridge-case-outcome > div { padding: 10px;background: var(--canvas); border-radius: 8px; }
+.bridge-case-outcome dt { font-size: 13px;color: var(--muted); }
+.bridge-case-outcome dd { margin: 0; overflow-wrap: anywhere; }
+.bridge-case-machine { margin: 16px 0 12px; }
+.bridge-case-machine > summary { font-weight: 600; cursor: pointer; }
+.bridge-evidence-table :is(td, th) { min-width: 65px; }
+.bridge-evidence-table td { white-space: nowrap; }
+.bridge-evidence-table tbody th { min-width: 145px; }
+.bridge-case .bridge-evidence-table td { white-space: normal; }
+.bridge-score-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.bridge-score-summary strong { display: block;color: var(--forest); font-size: 22px; font-variant-numeric: tabular-nums; }
+.bridge-score-summary small { display: block; margin-top: 3px;color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 590px) {
+  .bridge-case-filters, .bridge-case-outcome, .bridge-score-summary { grid-template-columns: minmax(0, 1fr); }
+}
+.bridge-private-reader { height: auto; margin: 18px 0; }
+.bridge-private-reader > summary { cursor: pointer; font-weight: 650;color: var(--forest); }
+.bridge-file-input { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.bridge-file-input input { max-width: 100%; }
+.bridge-local-record { margin-top: 14px; }
+.bridge-local-record h4 { margin: 12px 0 6px; }

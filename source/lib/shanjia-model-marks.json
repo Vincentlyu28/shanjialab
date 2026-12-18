@@ -1,0 +1,177 @@
+{
+  "ChatGPT": {
+    "kind": "product",
+    "label": "ChatGPT",
+    "fallback": "GPT",
+    "file": "chatgpt.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/openai.svg"
+  },
+  "豆包": {
+    "kind": "product",
+    "label": "豆包",
+    "fallback": "豆",
+    "file": "doubao-app.webp",
+    "source": "https://apps.apple.com/cn/app/id6459478672"
+  },
+  "DeepSeek": {
+    "kind": "product",
+    "label": "DeepSeek",
+    "fallback": "DS",
+    "file": "deepseek.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/deepseek-color.svg"
+  },
+  "Kimi": {
+    "kind": "product",
+    "label": "Kimi",
+    "fallback": "K",
+    "file": "kimi.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/kimi-color.svg"
+  },
+  "Qwen": {
+    "kind": "product",
+    "label": "Qwen",
+    "fallback": "Q",
+    "file": "qwen.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/qwen-color.svg"
+  },
+  "Gemini": {
+    "kind": "product",
+    "label": "Gemini",
+    "fallback": "G",
+    "file": "gemini.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/gemini-color.svg"
+  },
+  "OpenEvidence": {
+    "kind": "product",
+    "label": "OpenEvidence",
+    "fallback": "OE",
+    "file": "oe-app.webp",
+    "source": "https://apps.apple.com/us/app/openevidence/id6612007783"
+  },
+  "蚂蚁阿福": {
+    "kind": "product",
+    "label": "蚂蚁阿福",
+    "fallback": "阿福",
+    "file": "afu.webp",
+    "source": "https://apps.apple.com/cn/app/id6743828427"
+  },
+  "蚂蚁阿福PC": {
+    "kind": "product",
+    "label": "蚂蚁阿福",
+    "fallback": "阿福",
+    "file": "afu.webp",
+    "source": "https://apps.apple.com/cn/app/id6743828427"
+  },
+  "京东小康": {
+    "kind": "publisher",
+    "label": "京东健康（所属品牌）",
+    "fallback": "小康",
+    "file": "jd-health.webp",
+    "source": "https://apps.apple.com/cn/app/id1498018017"
+  },
+  "京东知医": {
+    "kind": "product",
+    "label": "京东知医（产品字标）",
+    "fallback": "知医",
+    "file": "zhiyi.webp",
+    "source": "https://news.ikanchai.com/2026/0421/655245.shtml"
+  },
+  "好伴AI": {
+    "kind": "product",
+    "label": "好伴AI",
+    "fallback": "好伴",
+    "file": "haoban.webp",
+    "source": "https://apps.apple.com/cn/app/id6504523521"
+  },
+  "小荷AI医生": {
+    "kind": "product",
+    "label": "小荷AI医生",
+    "fallback": "小荷",
+    "file": "xiaohe.webp",
+    "source": "https://apps.apple.com/cn/app/id6746402600"
+  },
+  "百小医": {
+    "kind": "product",
+    "label": "百小医",
+    "fallback": "百",
+    "file": "baixiaoyi.webp",
+    "source": "https://apps.apple.com/cn/app/id6469997551"
+  },
+  "安诊儿": {
+    "kind": "product",
+    "label": "安诊儿",
+    "fallback": "安诊",
+    "file": "anzhener.webp",
+    "source": "https://app.mi.com/details?id=com.antgroup.anzhener.android"
+  },
+  "上海交通大学附属瑞金医院": {
+    "kind": "publisher",
+    "label": "瑞金医院发布的瑞金鲸项目形象",
+    "fallback": "瑞鲸",
+    "file": "ruijin.webp",
+    "source": "https://web.shobserver.com/sgh/detail?id=1607141"
+  },
+  "复旦大学附属华山医院": {
+    "kind": "publisher",
+    "label": "复旦大学附属华山医院（所属机构）",
+    "fallback": "华山",
+    "file": "huashan-org.webp",
+    "source": "https://www.huashan.org.cn/images/favicon.ico"
+  },
+  "协和医院": {
+    "kind": "publisher",
+    "label": "北京协和医院（所属机构）",
+    "fallback": "太初",
+    "file": "pumch-org.webp",
+    "source": "https://www.pumch.cn/favicon.ico"
+  },
+  "百度文心健康管家": {
+    "kind": "publisher",
+    "label": "百度（所属品牌）",
+    "fallback": "文心",
+    "file": "baidu-site.webp",
+    "source": "https://www.baidu.com/favicon.ico"
+  },
+  "讯飞晓医": {
+    "kind": "product",
+    "label": "讯飞晓医",
+    "fallback": "晓医",
+    "file": "xiaoyi.webp",
+    "source": "https://apps.apple.com/cn/app/id6446920806"
+  },
+  "未来医生": {
+    "kind": "product",
+    "label": "未来医生",
+    "fallback": "未来",
+    "file": "futuredoc.webp",
+    "source": "https://futuredoctor.com/index/v3/brand/future-doctor-logo.png"
+  },
+  "医渡智循": {
+    "kind": "publisher",
+    "label": "医渡科技（所属品牌）",
+    "fallback": "医渡",
+    "file": "yidu-org.webp",
+    "source": "https://www.yidutech.com/news-detail.html?id=335"
+  },
+  "全诊通": {
+    "kind": "product",
+    "label": "全诊通",
+    "fallback": "全诊",
+    "file": "trizen.webp",
+    "source": "https://trizen.ai/"
+  },
+  "丁香园临床决策": {
+    "kind": "product",
+    "label": "丁香园临床决策",
+    "fallback": "丁香",
+    "file": "dxy.webp",
+    "source": "https://apps.apple.com/cn/app/id6753209468"
+  },
+  "氢离子": {
+    "kind": "product",
+    "label": "氢离子",
+    "fallback": "氢",
+    "file": "hydrogen.webp",
+    "source": "https://app.mi.com/details?id=com.alihealth.llm.assistant"
+  }
+}

@@ -1,0 +1,24 @@
+/* The site navigation stays available without changing the document's height. */
+html{scroll-padding-top:calc(var(--site-header-height,96px) + 16px)}
+body .site-header[data-brand=research],body .garden-atlas .site-header[data-brand=research]{position:sticky;top:0;z-index:40;width:100%;align-self:start;background:var(--brand-paper);transition:box-shadow 220ms ease}
+body .site-header[data-brand=research]:after{content:'';position:absolute;inset:auto 0 0;height:1px;background:var(--brand-rule);opacity:0;pointer-events:none;transition:opacity 220ms ease}
+body .site-header[data-brand=research][data-scrolled=true],body .garden-atlas .site-header[data-brand=research][data-scrolled=true]{box-shadow:0 7px 18px #35332e08}
+body .site-header[data-brand=research][data-scrolled=true]:after{opacity:1}
+body .bench-workspace[data-bench-ui] .hb-reader-tools{top:var(--site-header-height,96px)}
+body .bench-workspace[data-bench-ui] .hb-tabs{top:calc(var(--site-header-height,96px) + var(--hb-toolbar-height,65px))}
+body .bench-workspace[data-bench-ui] .hbor-views{top:var(--site-header-height,96px)}
+body .paper-studio .deep-navigation{top:calc(var(--site-header-height,96px) + 24px)}
+body .bench-workspace[data-bench-ui] #question-zh{scroll-margin-top:calc(var(--hb-toolbar-height,65px) + 68px)}
+body .bench-workspace[data-bench-ui] .hbor-detail-heading h2{scroll-margin-top:16px}
+@media(min-width:851px){
+ body .bench-workspace[data-bench-ui] .hb-library{top:calc(var(--site-header-height,96px) + 20px)}
+ body .bench-workspace[data-bench-ui] .hb-case-list{max-height:calc(100dvh - var(--site-header-height,96px) - 400px);min-height:140px}
+ body .bench-workspace[data-bench-ui] .hbor-sidebar{top:calc(var(--site-header-height,96px) + 16px);max-height:calc(100dvh - var(--site-header-height,96px) - 32px);display:flex;flex-direction:column}
+ body .bench-workspace[data-bench-ui] .hbor-case-list{min-height:100px;flex:1;max-height:560px}
+ body.bench-emergency[data-bench-ui] .sidebar{top:calc(var(--site-header-height,96px) + 20px);max-height:calc(100dvh - var(--site-header-height,96px) - 40px)}
+}
+@media(max-width:850px){body .paper-studio .deep-navigation{top:var(--site-header-height,124px)}}
+@media(max-width:620px){body .site-header[data-brand=research] .site-nav{gap:10px}}
+@media(max-width:380px){body .site-header[data-brand=research] .site-nav a{font-size:13px}}
+@media(prefers-reduced-motion:reduce){body .site-header[data-brand=research],body .site-header[data-brand=research]:after{transition:none}}
+@media(max-width:850px){body .site-header[data-brand=research] .site-nav{flex-wrap:wrap;gap:0 20px;overflow:visible}body .site-header[data-brand=research] .site-nav a{min-height:42px}}

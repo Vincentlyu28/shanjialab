@@ -1,9 +1,18 @@
-# 山甲实验室 · 独立官网迁移
+# v88 迁移与发布范围
 
-当前仅提交导入工具，尚未提交完整网站源码和资源，尚未开通 GitHub Pages。
+两个原始归档经仓库 scripts/import-v88.py 校验 SHA-256 并导入隔离工作区，原始导入共 11,405 份文件。该工具只用于在空白副本中复核原包，不能直接将其输出发布。公开构建只运行 scripts/restore-public.py，校验 assets/SHA256SUMS 后依次拼接并恢复评审后的静态文件。压缩分片上限 4 MiB，构建不下载外部题库。
 
-原始 Sites v88 导出包含两个文件：`ShanjiaLab-v88-01-Site.tar.gz` 与 `ShanjiaLab-v88-02-Public-Data.tar.gz`。原导出为无登录、无云账户依赖的公开版本；HealthBench 练习记录仅保存在浏览器。公开前仍需审核第三方数据、论文、再分发许可和隐私。
+## 公开内容
 
-将两份归档放在同一目录，在本地仓库运行 `python3 scripts/import-v88.py ~/Downloads`（Python 3.11+）。该脚本校验哈希、提取公开源码与资源、分块保存超过 95 MiB 的资源，且不自动提交。运行 `python3 scripts/import-v88.py --restore-large` 可重组大文件用于构建。确认许可、凭据和敏感信息后再提交并推送。
+- 保留首页、山甲测评与排行榜、医院工具、三篇博客正文和 13 篇文献的研究页。保留 210 份公开测评回答，一处本机路径已脱敏。论文编辑记录仅写入浏览器本地存储。没有后台、登录、会话或账户同步服务。
+- 此版本不含测评集汇总、题库、独立测题阅读器或下载包。122,438,661 字节的 ObligationBench 原件、分片和镜像均排除。保留论文研读与论文间的图谱关系。
+- 隐去个人手机和微信二维码，保留公开署名和社交平台入口。请勿将未脱敏病历、会话、环境文件或未审查的原始导入目录加入 Git。
 
-原版使用 Next.js standalone，论文库和 BRIDGE 页面需要处理查询参数；GitHub Pages 不能运行 Node 服务器。须完成静态导出改造并验证全部页面、资源、下载与交互后才启用 Pages。暂不修改正式 DNS，不修改原 Sites 项目。
+## 第三方内容
+
+本仓库不对第三方资源授予统一许可。图片、产品标识与论文的权利归原作者。引用、原文、翻译和山甲解读应分别识别。按原包的来源与许可记录整理，尚未取得额外的商业使用授权。
+
+- AgentBench、CheckList、Code4Detail、RarePhenix、Kurate、MedDistractQA（2025）按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 署名保留。作者、出处、版本及整理方式见 source/data/paper-studies 和对应阅读页。页图、文本转换及中译均为整理版本。
+- [MedDistract 2026](https://arxiv.org/abs/2610.08585) 按原包标注的 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 仅供非商业研读，译文及改编沿用该许可。商业化前须移除或另获授权。
+- HealthBench Professional 论文、Utah OAIP 文件、流感风险沟通论文未确认原文再分发权限，省略 PDF、全文译本和页图，保留研究页和发布方链接。PatientAgentBench、DDI 和 OpenEvidence 使用研究保留原有解读与外部入口。
+- 首页富士山图片署名 Kumiko Shimizu，保留原作者链接。模型标志用于产品识别。依赖许可按上游包与 vendor 内的声明执行。

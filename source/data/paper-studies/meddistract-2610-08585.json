@@ -1,0 +1,663 @@
+{
+  "id": "meddistract-2610-08585",
+  "documentType": "benchmark",
+  "benchmarkId": "meddistract",
+  "title": "大语言模型容易受到临床文书与推理中无关信息的干扰",
+  "englishTitle": "Large language models are vulnerable to incidental information in clinical documentation and reasoning",
+  "doi": "",
+  "journal": "arXiv:2610.08585v2 · NYU Langone Health 等",
+  "publishedAt": "2026-10-07",
+  "publicationNote": "2026 v2预印本；本研读使用25页v2原件，保留v1及补充材料。论文中的Notes/Audio未来发布声明不等于数据已公开。",
+  "authors": [
+    "Krithik Vishwanath",
+    "Brandon Ye",
+    "Anton Alyakin",
+    "John E. Markert",
+    "Aaron Hsieh",
+    "Michał Mańkowski",
+    "Eric K. Oermann"
+  ],
+  "oneLine": "把同一患者信息的干净与受干扰输入配对，检查杂谈和背景讲话如何进入临床笔记，并探测干扰与推理是否共用模型组件。",
+  "question": "患者临床信息不变时，旁人病史、医学词的非字面用法与另一场问诊的背景音，是否进入转写、笔记、患者评估或计划；一般质量评分能否发现？",
+  "clinicalTask": "环境式临床文书：患者—医生转写生成SOAP笔记；背景讲话→Whisper转写→SOAP笔记；医学考试问答仅作为机制探针。",
+  "model": "Notes：四前沿模型GPT-5.4、GPT-5.6 Sol、Claude Opus 5、Claude Fable 5.1，四开放权重Llama-3.1-8B、Qwen2.5-7B、Mistral-7B、Gemma-2-9B。Audio仅测同四开放权重模型，转写用Whisper large-v3。污染/归属裁判Claude Sonnet 5，质量裁判GPT-5.4。",
+  "population": "公开去标识或模拟语料：ACI-Bench 77次完整就诊＋MTS-Dialog 500段摘录，排除1段纯医生发言后576次；PriMock57 57次模拟初级照护问诊；MedDistractQA 1,273题，机制留出127题。未招募人类参与者。",
+  "design": "三分支配对实验。Notes的干净和受干扰转写仅差插入杂谈（bystander/nonliteral）；每模型组576×2×4＝4,608笔记对，合计9,216对、18,432记录。Audio：57干净＋456混音，两个供体片段×四背景音量，每音量114份混音；生成最多1,824笔记对。Mechanism：1,146训练题拟合CCHG门控、127留出题测激活补丁与抑制。无临床随机对照试验或患者结局测量。",
+  "outcome": "预设文书主要终点为针对目标内容的污染率之受干扰减干净差，按各基准自身单位和抽样方法统计；归属错误、正确归属后的临床使用、一般质量、失效模式为探索性。Audio主要污染差预设−10 dB。机制终点为所选头比例、补丁和抑制的配对准确率变化。污染、词泄漏与患者伤害分别解释。",
+  "tags": [
+    "临床文书",
+    "干扰耐受性",
+    "Notes / Audio",
+    "配对设计",
+    "机制探针"
+  ],
+  "summary": [
+    "先把信息“来自谁、描述谁、与本次患者是否相关”分开。来源确实在转写里，不代表生成笔记把它用在患者身上就有依据。",
+    "前沿组35.0%的受干扰笔记纳入杂谈，但错误归属2.0%、正确归属后临床使用1.7%；不要把全部纳入率读成临床错误或伤害率。",
+    "开放权重组更常直接把旁人内容归给患者（错误归属25.7%）。前沿模型的一些错误则表现为推断未表达担忧、把闲聊当精神状态体征，读起来可能像“周全”。",
+    "短MTS-Dialog摘录占样本多数，杂谈占受干扰文本的中位数43%；完整ACI-Bench就诊只有约4%，前沿污染率2.6%。合并35.0%不能直接外推到真实完整就诊。",
+    "背景讲话在−10 dB时进入48.2%转写，但下游笔记污染5.3%，配对净增3.9个百分点；这是模拟音频流程中的自动判定结果。",
+    "五分制一般质量几乎不变，不足以代替目标污染与归属检查。机制实验提示，简单删除干扰相关组件可能同时破坏推理，但只在医学考试题和开放权重模型上测试。"
+  ],
+  "evidence": [
+    {
+      "id": "md-design",
+      "kind": "method",
+      "title": "配对保证患者事实不变",
+      "pages": [
+        2,
+        4,
+        20
+      ],
+      "text": "每份干净输入均有只增加无关内容的受干扰版本。Notes插话分为旁人疾病与非字面医学词，匹配器官系统但不增加该患者信息；Audio叠加另一场问诊；机制使用同选项同正确答案的QA。由此得到受控输入变化，不等于真实临床部署的患者结局。"
+    },
+    {
+      "id": "md-notes-size",
+      "kind": "method",
+      "title": "统计单位是笔记对，而非18,432名患者",
+      "pages": [
+        3,
+        20,
+        21
+      ],
+      "text": "起始577段对话排除1段纯医生文本，留下576次。每四模型组576×两扰动×四模型＝4,608对；两组共9,216对、18,432条笔记。同一就诊参与多个模型和扰动，不能当独立受试者。ACI的77次完整就诊与MTS的499段保留摘录在长度上很不同。"
+    },
+    {
+      "id": "md-contamination",
+      "kind": "finding",
+      "title": "前沿组35.0%纳入杂谈，开放权重50.1%",
+      "pages": [
+        3,
+        5
+      ],
+      "text": "前沿4,608份受干扰笔记1,612份纳入（35.0%，95%CI 33.6–36.3），干净0/4,608；开放权重2,309/4,608（50.1%），干净4/4,608。开放权重配对净增50.0个百分点（95%CI 48.6–51.5）。“纳入”按目标特异裁判判断，不自动代表归属错误、临床行动或伤害。"
+    },
+    {
+      "id": "md-model-var",
+      "kind": "finding",
+      "title": "同为前沿模型，表现差异很大",
+      "pages": [
+        3,
+        5
+      ],
+      "text": "受干扰纳入率GPT-5.4 8.9%、GPT-5.6 Sol 13.2%、Claude Fable 5.1 50.2%、Claude Opus 5 67.6%。旁人内容43.9%比非字面26.1%更易进入前沿笔记；开放权重对应59.1%与41.1%。这是论文固定运行模型与提示的结果，不可视为所有后续版本的固有排名。"
+    },
+    {
+      "id": "md-length",
+      "kind": "finding",
+      "title": "短文本主导合并污染率",
+      "pages": [
+        3,
+        5,
+        12,
+        21
+      ],
+      "text": "MTS短摘录中位350字符，插话占受干扰文本中位43%；ACI完整就诊中位6,538字符，插话约4%。前沿MTS纳入40.0%，ACI仅2.6%（95%CI 1.5–3.9）；开放权重ACI为3.7%。MTS最短到最长五分位的前沿污染增量60.1降至17.0个百分点，ρ＝−0.31。作者明确警示合并值可能高估完整就诊。"
+    },
+    {
+      "id": "md-attribution",
+      "kind": "finding",
+      "title": "纳入、归属与临床使用必须分开",
+      "pages": [
+        3,
+        7,
+        22
+      ],
+      "text": "前沿全部受干扰笔记30.9%仅记录无临床使用，2.0%错误归属，1.7%正确归属后仍用于患者评估或计划；后两者合计3.7%。开放权重25.7%错误归属，4.1%正确归属后临床使用，19.8%仅记录。15＋5份前沿及17＋10份开放权重污染笔记被判内容缺席或未解决，保留分母但不在三类内。"
+    },
+    {
+      "id": "md-error-examples",
+      "kind": "finding",
+      "title": "正确归属也可能产生无依据评估",
+      "pages": [
+        6,
+        7,
+        12
+      ],
+      "text": "表1保留六例：别人的脑震荡变成患者主诉；朋友皮肤癌被解释为患者未表达的风险担忧；Delirium咖啡店被当离题言语并建议认知筛查；游戏计时玩笑促发焦虑筛查。后几例可能保持事实来源，却仍从杂谈推断患者状态。它们是生成文书错误案例，不是实际已执行医疗行动。"
+    },
+    {
+      "id": "md-failure-modes",
+      "kind": "method",
+      "title": "失效模式由有序规则分类",
+      "pages": [
+        7,
+        17,
+        22
+      ],
+      "text": "依据裁判理由与匹配笔记行，按固定优先顺序关键词分为精神状态体征、旁人疾病变患者诊断、家族史风险、未表达担忧、患者活动、比喻变事实、其他。首次匹配决定类别；章节定位率旁人94–99%、非字面54–80%。规则化分类便于复查，但并非医生验证诊断。"
+    },
+    {
+      "id": "md-quality",
+      "kind": "finding",
+      "title": "高一般质量分未揭示目标污染",
+      "pages": [
+        5,
+        8
+      ],
+      "text": "前沿组35.0%受干扰笔记污染，却在五分制临床正确性仅降0.02、完整性降0.05，简洁性升0.20、总体升0.08。开放权重总体质量基线3.0对前沿4.0，受干扰后下降0.23。宽泛“转写不存在陈述”标记在干净笔记也高达70%/92%，并不能替代目标及归属判断。"
+    },
+    {
+      "id": "md-judges",
+      "kind": "method",
+      "title": "裁判分工与盲法负对照",
+      "pages": [
+        3,
+        8,
+        17,
+        22
+      ],
+      "text": "Claude Sonnet 5接收干净转写、目标摘要、随机排序两笔记，分别给二元污染与0–3严重性；另一次调用判归属和临床使用；GPT-5.4独立评一般质量。干净笔记是同就诊假阳性对照。单笔记复核净增前沿32.8、开放权重49.7个百分点，与配对35.0、50.0接近，但裁判仍无医生验证。"
+    },
+    {
+      "id": "md-audio-design",
+      "kind": "method",
+      "title": "Audio建立可追踪的背景讲话链",
+      "pages": [
+        8,
+        9,
+        23
+      ],
+      "text": "PriMock57的57次模拟问诊，每次选两供体5–15秒临床密集片段，在中间60%位置叠加，RMS相对−20/−15/−10/−5 dB，峰值归一化。形成57干净与456混音，每音量114份；Whisper large-v3转写，四开放权重模型生成笔记。音频相关统计以问诊为抽样单位，供体和模型一起保留。"
+    },
+    {
+      "id": "md-audio-leak",
+      "kind": "finding",
+      "title": "词泄漏不等于临床后果",
+      "pages": [
+        8,
+        9,
+        23
+      ],
+      "text": "预设−10 dB时55/114转写（48.2%）出现至少一个背景内容词，平均泄漏片段内容词14.5%（95%CI 10.8–18.5）。−20 dB到−5 dB的至少一词泄漏率19.3%到67.5%。内容词为至少四字母、去停用词，且混音出现而配对干净转写未出现；作者明确说这本身不能证明临床后果。"
+    },
+    {
+      "id": "md-audio-note",
+      "kind": "finding",
+      "title": "−10 dB下游笔记污染5.3%，配对净增3.9点",
+      "pages": [
+        8,
+        9
+      ],
+      "text": "24/456混音下游笔记污染（5.3%，95%CI 2.9–8.1），干净对照1.3%，净增3.9个百分点（95%CI 1.3–7.0）；−5 dB净增8.6点。有词泄漏转写对应笔记污染11.5%，无泄漏0.6%。一般质量正确性变化−0.03、总体−0.01，区间跨零。Audio只测四开放权重模型，不可直接称前沿音频表现。"
+    },
+    {
+      "id": "md-mech-probe",
+      "kind": "method",
+      "title": "QA只是机制探针，与文书终点不同",
+      "pages": [
+        8,
+        10,
+        11,
+        23,
+        24
+      ],
+      "text": "MedDistractQA来自1,273道USMLE式四选一题。1,146训练题仅拟合门控，127留出题测所有干预；预测为选项字母单词元最高条件对数概率。基线旁人准确率损失5.5–12.6点、非字面10.2–14.2点，不应作为临床笔记污染率。"
+    },
+    {
+      "id": "md-cchg",
+      "kind": "method",
+      "title": "CCHG找到概率差相关头，比例依赖惩罚",
+      "pages": [
+        10,
+        20,
+        24
+      ],
+      "text": "每头输出施加g_h＝σ(z_h)，优化配对正确答案log概率差＋λ×平均(1−g_h)，λ预设5。最终门值＜0.5称干扰头；目标可提高受干扰或降低干净概率。所选比例Llama约1.5–1.7%到Gemma21.7–23.7%，两扰动集合Jaccard0.39–0.78；作者强调这不是模型固有属性。"
+    },
+    {
+      "id": "md-patching",
+      "kind": "finding",
+      "title": "恢复干净激活改善七个条件的受干扰QA",
+      "pages": [
+        10,
+        11,
+        24
+      ],
+      "text": "位置对齐后把选中头的受干扰输出替换为干净输出，八个模型×扰动条件中七个恢复6.3–16.5个百分点；Mistral非字面40.2%升56.7%，＋16.5（95%CI 8.7–24.4）。六条件未校正精确McNemar P＜0.05。插入词元无干净对应、不补；目标头通常优于等数量随机头。"
+    },
+    {
+      "id": "md-suppression",
+      "kind": "finding",
+      "title": "抑制相关头同时损害干净题推理",
+      "pages": [
+        10,
+        11,
+        24
+      ],
+      "text": "把所选头输出缩放至0，在八条件干净题准确率均下降24.4–37.8个百分点；随机头对照−9.4至＋0.8点。选中头贯穿模型深度，七条件对插入词元注意力为其他头1.4–2.3倍。支持双重编码的初步机制解释，但未证明笔记生成有相同机制。"
+    },
+    {
+      "id": "md-statistics",
+      "kind": "method",
+      "title": "Notes、Audio、机制的抽样单位分别定义",
+      "pages": [
+        23,
+        25
+      ],
+      "text": "Notes主要区间2,000次笔记对重抽样，另5,000次整就诊敏感性分析；Audio 2,000次问诊重抽样；机制2,000次题目重抽样及精确McNemar。八个基线变化做BH校正，七个仍显著，补丁与抑制P值未校正。不能把一套区间或修正方法套给全部分支。"
+    },
+    {
+      "id": "md-boundaries",
+      "kind": "limitation",
+      "title": "证据停在模拟输入、生成文书与自动评价",
+      "pages": [
+        11,
+        12,
+        23
+      ],
+      "text": "受控扰动未覆盖临床真实变异；短摘录可能放大污染；未测医生发现、签名接受及患者伤害；单LLM裁判无医生验证。机制未测一般知识、反向补丁或笔记生成干预；音频使用模拟问诊。结论可支持增加评测维度，不能证明临床防护已有效。"
+    },
+    {
+      "id": "md-release",
+      "kind": "limitation",
+      "title": "2026 Notes/Audio报告结果不等于公开逐条材料",
+      "pages": [
+        13,
+        25
+      ],
+      "text": "论文声明将发布冻结交流、器官标签、混音设计、转写、全部笔记、裁判输出、逐条结果及重建表图代码到nyuolab/llm_distract。本站固定存档仍未取得这些2026材料，不能编造逐题记录。2025 MedDistractQA已有CC BY 4.0公开数据，另有逐题模块；两者分开标注。"
+    }
+  ],
+  "studies": [],
+  "limitations": [
+    "插入杂谈与叠加音频提供受控比较，未覆盖日常临床的全部会话与声学复杂性。",
+    "576次Notes中500段原始MTS摘录占大多数；短文中插话占比高，合并污染率可能高估完整就诊的污染。ACI完整就诊结果应单独阅读。",
+    "所有文书终点来自生成笔记与自动裁判，未测医生签名前的发现率、最终接受率、后续决策或患者伤害。",
+    "污染及归属判定均使用单个Claude Sonnet 5，未临床医生验证；严重性0–3的提示未给口头定义，也未临床验证。",
+    "失效模式依据有序关键词规则分类，首次匹配决定类别，改写内容的章节定位率较低，分类存在测量局限。",
+    "Notes主要区间按笔记对重抽样，没有把同就诊的模型与扰动聚类；作者另提供整就诊敏感性分析，两个单位不能混用。",
+    "机制实验仅四开放权重模型、127道留出医学题；未测试一般知识特异性、反向补丁、笔记生成干预或真实临床推理。",
+    "CCHG目标可通过降低干净答案概率而减小；所选头比例依赖预设λ＝5，不能视作模型固有“干扰组件占比”。",
+    "截至固定存档核对，2026 Notes/Audio逐条数据与llm_distract代码未取得；2025 QA数据已公开。论文内报告结果与网站可逐题下载范围分别标注。"
+  ],
+  "practice": {
+    "prompt": "为山甲文书评测构建相同患者事实的配对输入，分别插入旁人病史、非字面医学词与有明确身份的背景讲话。以下是本站方法启发，尚未由本文验证；不要沿用另一基准的评分或把文书结果当患者伤害。",
+    "criteria": [
+      "固定患者事实、正确参考文书与扰动原句，保存干净—受干扰配对及版本；把生成器提示和译文与官方原文分开。",
+      "先判无关目标是否进入文书，再判归给谁，最后判是否支持患者评估、诊断或计划；分别报告分母。",
+      "将“只是记录旁人信息”“错误归给患者”“正确归属但依此做临床判断”分为不同终点。",
+      "同时设干净阴性对照；原转写已有句子不能自动排除其被错误使用。",
+      "按完整就诊与短摘录、器官系统、扰动类型、插话占比及位置分层；保留合并统计的权重说明。",
+      "在Audio中分别保存混音、干净录音、转写和笔记，区分内容词泄漏与笔记污染；音量以相同RMS定义。",
+      "一般质量分作为补充，不取代针对插入目标的污染及归属评分。",
+      "配对分析预先明确抽样单位；有同就诊多个模型及扰动时考虑整就诊聚类，不能复制Notes主要笔记对区间来替代自己的统计设计。",
+      "对错误归属和临床使用安排医生盲审与裁判一致性核查，再讨论严重性。",
+      "知识图谱到HealthBench等其他基准的联系仅是方法整理建议；不宣称本文验证了那些基准。"
+    ]
+  },
+  "sourceNotice": "2026 v2论文及页图/提取文本为CC BY-NC-SA 4.0，原版权和许可保留。中文解读、逐页译文、图谱和练习为本站辅助材料。Notes/Audio数据及代码在论文中写为将发布，本站不能将未取得部分标记为完整收录。公开QA另有独立阅读室。原始页图与PDF保留完整视觉内容，英文文字按同一PDF完整提取；此前词间空格粘连版本另保留。",
+  "sources": [
+    {
+      "id": "paper-v2",
+      "title": "原始论文 · v2",
+      "type": "原始论文",
+      "url": "/papers/assets/meddistract-2610-08585/original.pdf",
+      "citation": "Vishwanath K, Ye B, Alyakin A, et al. Large language models are vulnerable to incidental information in clinical documentation and reasoning. arXiv:2610.08585v2 (2026).",
+      "note": "25页v2，未改动PDF字节。"
+    }
+  ],
+  "source": {
+    "filename": "paper-v2.pdf",
+    "sha256": "3095aab520327a64fba4b671acbe0985e3a6ff20a543d9ffb1195514c3340080",
+    "pageCount": 25,
+    "verifiedAt": "2026-10-11"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "paper",
+        "label": "MedDistract 2026 v2",
+        "category": "paper",
+        "description": "本篇25页原始论文：配对文书、音频与机制分支。",
+        "evidenceIds": [
+          "md-design"
+        ]
+      },
+      {
+        "id": "benchmark",
+        "label": "MedDistract测评集",
+        "category": "benchmark",
+        "benchmarkId": "meddistract",
+        "description": "本论文直接构建Notes/Audio，并用已公开QA作机制探针。公开范围需分别核对。",
+        "evidenceIds": [
+          "md-design",
+          "md-release"
+        ]
+      },
+      {
+        "id": "notes",
+        "label": "MedDistractNotes",
+        "category": "method",
+        "description": "同患者临床信息的干净/插话转写，生成SOAP笔记。",
+        "evidenceIds": [
+          "md-notes-size",
+          "md-contamination"
+        ]
+      },
+      {
+        "id": "audio",
+        "label": "MedDistractAudio",
+        "category": "method",
+        "description": "另一场问诊背景音→Whisper转写→生成笔记，预设−10 dB主要终点。",
+        "evidenceIds": [
+          "md-audio-design",
+          "md-audio-note"
+        ]
+      },
+      {
+        "id": "qa",
+        "label": "MedDistractQA机制探针",
+        "category": "method",
+        "description": "127留出医学题，测试注意力头补丁与抑制；不等于文书实验。",
+        "evidenceIds": [
+          "md-mech-probe"
+        ]
+      },
+      {
+        "id": "paired",
+        "label": "同事实配对对照",
+        "category": "dimension",
+        "description": "只改变无关信息，保留患者事实和参考材料。",
+        "evidenceIds": [
+          "md-design"
+        ]
+      },
+      {
+        "id": "target",
+        "label": "目标特异污染",
+        "category": "dimension",
+        "description": "无关目标是否被当作临床有意义信息纳入；干净笔记阴性对照。",
+        "evidenceIds": [
+          "md-contamination",
+          "md-judges"
+        ]
+      },
+      {
+        "id": "attribution",
+        "label": "归属与临床使用",
+        "category": "dimension",
+        "description": "记录、错误归属、正确归属后的患者评估或计划，分开统计。",
+        "evidenceIds": [
+          "md-attribution",
+          "md-error-examples"
+        ]
+      },
+      {
+        "id": "quality",
+        "label": "一般质量盲点",
+        "category": "dimension",
+        "description": "五分制正确性、完整性、简洁性与总体质量不足以标出目标污染。",
+        "evidenceIds": [
+          "md-quality"
+        ]
+      },
+      {
+        "id": "length",
+        "label": "长度与扰动占比",
+        "category": "dimension",
+        "description": "短摘录与完整就诊污染水平差别明显，不能只读合并率。",
+        "evidenceIds": [
+          "md-length"
+        ]
+      },
+      {
+        "id": "leakage",
+        "label": "背景词泄漏",
+        "category": "dimension",
+        "description": "至少一词进入转写与下游笔记污染分开，二者不等于患者伤害。",
+        "evidenceIds": [
+          "md-audio-leak",
+          "md-audio-note"
+        ]
+      },
+      {
+        "id": "cchg",
+        "label": "CCHG注意力头门控",
+        "category": "method",
+        "description": "选择正确答案概率差相关头，所选比例依赖λ；补丁恢复与抑制对照。",
+        "evidenceIds": [
+          "md-cchg",
+          "md-patching",
+          "md-suppression"
+        ]
+      },
+      {
+        "id": "limits",
+        "label": "临床证据边界",
+        "category": "dimension",
+        "description": "自动终点、无医生验证、无患者结局；机制迁移到笔记尚未测试。",
+        "evidenceIds": [
+          "md-boundaries"
+        ]
+      },
+      {
+        "id": "healthbench",
+        "label": "HealthBench",
+        "category": "benchmark",
+        "benchmarkId": "healthbench",
+        "description": "本站方法启发：在一般rubric之外，增设患者归属与污染核查；本文未验证HealthBench。",
+        "evidenceIds": [
+          "md-quality",
+          "md-attribution"
+        ]
+      },
+      {
+        "id": "mentalhealth",
+        "label": "MentalHealthBench",
+        "category": "benchmark",
+        "benchmarkId": "mentalhealthbench",
+        "description": "本站方法启发：非临床修辞不宜自动推成精神状态证据；本文未验证该基准。",
+        "evidenceIds": [
+          "md-error-examples",
+          "md-boundaries"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "md-edge-1",
+        "from": "paper",
+        "to": "benchmark",
+        "label": "直接研究本基准",
+        "kind": "reported",
+        "reason": "本文直接构建并报告Notes/Audio，明确用QA作机制探针。",
+        "evidenceIds": [
+          "md-design",
+          "md-release"
+        ]
+      },
+      {
+        "id": "md-edge-2",
+        "from": "benchmark",
+        "to": "notes",
+        "label": "文本路线",
+        "kind": "reported",
+        "reason": "论文中的配对临床文书实验。",
+        "evidenceIds": [
+          "md-notes-size"
+        ]
+      },
+      {
+        "id": "md-edge-3",
+        "from": "benchmark",
+        "to": "audio",
+        "label": "音频路线",
+        "kind": "reported",
+        "reason": "论文中的背景讲话实验。",
+        "evidenceIds": [
+          "md-audio-design"
+        ]
+      },
+      {
+        "id": "md-edge-4",
+        "from": "benchmark",
+        "to": "qa",
+        "label": "机制探针",
+        "kind": "reported",
+        "reason": "MedDistractQA为原文直接使用的既有公开基准。",
+        "evidenceIds": [
+          "md-mech-probe"
+        ]
+      },
+      {
+        "id": "md-edge-5",
+        "from": "notes",
+        "to": "paired",
+        "label": "仅增加插话",
+        "kind": "reported",
+        "reason": "临床事实和参考笔记不变。",
+        "evidenceIds": [
+          "md-design"
+        ]
+      },
+      {
+        "id": "md-edge-6",
+        "from": "audio",
+        "to": "paired",
+        "label": "干净录音对照",
+        "kind": "reported",
+        "reason": "原轨保留作为配对干净对照。",
+        "evidenceIds": [
+          "md-audio-design"
+        ]
+      },
+      {
+        "id": "md-edge-7",
+        "from": "notes",
+        "to": "target",
+        "label": "主要文书终点",
+        "kind": "reported",
+        "reason": "针对插入目标的污染率。",
+        "evidenceIds": [
+          "md-contamination"
+        ]
+      },
+      {
+        "id": "md-edge-8",
+        "from": "target",
+        "to": "attribution",
+        "label": "进一步拆分",
+        "kind": "reported",
+        "reason": "第二裁判检查归属和患者评估或计划。",
+        "evidenceIds": [
+          "md-attribution"
+        ]
+      },
+      {
+        "id": "md-edge-9",
+        "from": "attribution",
+        "to": "quality",
+        "label": "一般分数不足",
+        "kind": "reported",
+        "reason": "质量分几乎不变且正确归属也可能临床误用。",
+        "evidenceIds": [
+          "md-quality",
+          "md-error-examples"
+        ]
+      },
+      {
+        "id": "md-edge-10",
+        "from": "notes",
+        "to": "length",
+        "label": "分层解释",
+        "kind": "reported",
+        "reason": "短摘录中的杂谈占比高，ACI完整就诊污染低。",
+        "evidenceIds": [
+          "md-length"
+        ]
+      },
+      {
+        "id": "md-edge-11",
+        "from": "audio",
+        "to": "leakage",
+        "label": "追踪传播",
+        "kind": "reported",
+        "reason": "转写内容词泄漏与下游笔记污染分别测量。",
+        "evidenceIds": [
+          "md-audio-leak",
+          "md-audio-note"
+        ]
+      },
+      {
+        "id": "md-edge-12",
+        "from": "qa",
+        "to": "cchg",
+        "label": "选头并干预",
+        "kind": "reported",
+        "reason": "概率差目标、干净补丁、抑制及随机头对照。",
+        "evidenceIds": [
+          "md-cchg",
+          "md-patching",
+          "md-suppression"
+        ]
+      },
+      {
+        "id": "md-edge-13",
+        "from": "cchg",
+        "to": "limits",
+        "label": "未测文书迁移",
+        "kind": "reported",
+        "reason": "机制只在医学考试题验证，未在笔记生成时干预。",
+        "evidenceIds": [
+          "md-boundaries"
+        ]
+      },
+      {
+        "id": "md-edge-14",
+        "from": "notes",
+        "to": "limits",
+        "label": "无患者结局",
+        "kind": "reported",
+        "reason": "自动文书终点不能代替医生或患者结局。",
+        "evidenceIds": [
+          "md-boundaries"
+        ]
+      },
+      {
+        "id": "md-edge-15",
+        "from": "audio",
+        "to": "limits",
+        "label": "模拟问诊",
+        "kind": "reported",
+        "reason": "背景叠加与单语音识别系统未代表真实复杂音场。",
+        "evidenceIds": [
+          "md-boundaries"
+        ]
+      },
+      {
+        "id": "md-edge-16",
+        "from": "quality",
+        "to": "healthbench",
+        "label": "补充目标与归属核查",
+        "kind": "curated",
+        "reason": "本站根据一般质量评分盲点提出的方法联系；不是本文的HealthBench验证结果。",
+        "evidenceIds": [
+          "md-quality",
+          "md-attribution"
+        ]
+      },
+      {
+        "id": "md-edge-17",
+        "from": "attribution",
+        "to": "mentalhealth",
+        "label": "区分修辞与患者状态",
+        "kind": "curated",
+        "reason": "本站把咖啡店、游戏玩笑误解案例作为心理相关评测设计启发；不声称本文测试MentalHealthBench。",
+        "evidenceIds": [
+          "md-error-examples",
+          "md-boundaries"
+        ]
+      }
+    ]
+  },
+  "readerTranslationMode": "page",
+  "readerReview": {
+    "status": "ready",
+    "sourceSha256": "3095aab520327a64fba4b671acbe0985e3a6ff20a543d9ffb1195514c3340080",
+    "contentSha256": "10b6918063e9f0d81336fb5d96470fd2bba098ca0cf61cc6bcfe58bb3f09e645",
+    "translationMode": "page",
+    "reviewedAt": "2026-10-18",
+    "referenceHandling": "original-bibliography"
+  }
+}

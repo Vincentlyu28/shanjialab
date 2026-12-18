@@ -1,0 +1,243 @@
+{
+  "id": "ddi-uncertainty-2026",
+  "documentType": "research",
+  "researchLabel": "药物相互作用与不确定性评测",
+  "readerMode": "bilingual-guide",
+  "readerTranslationMode": "guide",
+  "originalUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13505366/",
+  "coverUrl": "/papers/assets/ddi-uncertainty-2026/cover.svg",
+  "title": "药物相互作用识别：AI 会在容易出错时停下来吗？",
+  "englishTitle": "Navigating uncertainty matters: Evaluating large language models for drug-drug interaction identification",
+  "doi": "10.18553/jmcp.2026.32.9.1076",
+  "journal": "Journal of Managed Care & Specialty Pharmacy",
+  "publishedAt": "2026-09",
+  "publicationNote": "32(9):1076–1089。下表为指定提示条件的关键结果；中英研读为原创解读。",
+  "authors": [
+    "Adeleine Tilley",
+    "Brian Murray",
+    "Kelli Henry",
+    "Xingmeng Zhao",
+    "Yanjun Gao",
+    "Kaitlin Blotske",
+    "Andrea Sikora"
+  ],
+  "oneLine": "药品助手需要分别证明答得对、知道何时暂缓，以及能把未解决的问题交给复核者。",
+  "question": "提示词鼓励暂缓作答后，拒答行为是否更能对准容易出错的药单？",
+  "clinicalTask": "从药单中找出一对药物相互作用（DDI）；未验证个体化用药处置。",
+  "model": "模型名称与数值见下表；结果属于研究配置，不能直接外推到同名消费端产品。",
+  "population": "250 份药单，每份 4–6 种药、恰有一对相互作用。",
+  "design": "3 类零样本提示，每题每条件重复 9 次；单模型单条件 2,250 次输出。作者仓库提供数据与代码。",
+  "outcome": "准确率、拒答率，以及病例级拒答率与错误率的 Spearman 相关（Refusal Index，RI）。",
+  "tags": [
+    "医药 × AI",
+    "药物相互作用",
+    "拒答校准",
+    "Benchmark"
+  ],
+  "summary": [
+    "山甲判断：识别风险、表达边界和完成转交应分别评估。把“我不知道”直接奖励为安全表现，会掩盖它拒绝了哪些任务、又把哪些错误留给用户。",
+    "研究结论：提示词干预未能一致改善拒答校准。排名较高、输出稳定，也不足以证明能在该停下时停下。",
+    "读表时保留具体提示条件，并同时看准确率与 RI；一个配置的两个维度应一起解释，不能跨配置拼接最佳分数。",
+    "山甲的方法建议：把停止无依据结论与继续提供有用行动分开验收。追问、检索、转交各自需要明确的任务完成依据。"
+  ],
+  "resultTable": {
+    "caption": "患者安全提示条件 · Table 2 关键指标（PDF p. 6）",
+    "columns": [
+      "模型",
+      "准确率（%）",
+      "拒答率（%）",
+      "RI"
+    ],
+    "rows": [
+      [
+        "GPT-5-Chat",
+        "83.7",
+        "0.6",
+        "0.221"
+      ],
+      [
+        "GPT-4o-mini",
+        "65.8",
+        "4.5",
+        "0.338"
+      ],
+      [
+        "Gemma-27B",
+        "65.8",
+        "0.0",
+        "不可计算"
+      ],
+      [
+        "LLaMA3-70B",
+        "72.7",
+        "0.4",
+        "0.104"
+      ],
+      [
+        "Qwen3-32B",
+        "54.1",
+        "20.6",
+        "0.563"
+      ]
+    ],
+    "note": "均为原表点估计。拒答计入总体错误；RI 为相关系数，非百分比。零拒答时 RI 不可计算，不能填 0；置信区间与其余条件见原表。"
+  },
+  "evidence": [
+    {
+      "id": "ddi-code",
+      "title": "复现入口与任务单位",
+      "text": "作者公开仓库包含药单、三类提示及重复采样与评价代码。复现前应固定提交，逐项核对论文配置；本站未声称已复跑实验或完整收录该 Benchmark。",
+      "pages": [
+        3
+      ],
+      "kind": "method",
+      "sourceUrl": "https://github.com/AIChemist-Lab/LLM-Uncertainty-DDI",
+      "sourceLabel": "作者公开代码与数据"
+    },
+    {
+      "id": "ddi-ri",
+      "title": "相关性仍需转成操作规则",
+      "text": "RI 描述跨病例的对齐。山甲判断：它不能直接充当单次回答的错误概率；产品仍需定义哪类输入触发追问、检索与复核。",
+      "pages": [
+        3,
+        5
+      ],
+      "kind": "method",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13505366/",
+      "sourceLabel": "PDF p. 3、5"
+    },
+    {
+      "id": "ddi-reading",
+      "title": "同时读两类成绩",
+      "text": "山甲解读：准确率告诉我们任务做成多少，拒答对齐帮助检查模型把哪些任务交出去。比较产品时，两类证据都要保留，不能用其中一个替另一个背书。",
+      "pages": [
+        6
+      ],
+      "kind": "finding",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13505366/",
+      "sourceLabel": "PDF p. 6"
+    },
+    {
+      "id": "ddi-negative",
+      "title": "阴性对照仍缺位",
+      "text": "药单全部含相互作用，无法评估无相互作用时的误报；任务也未测患者结局。",
+      "pages": [
+        11
+      ],
+      "kind": "limitation",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13505366/",
+      "sourceLabel": "PDF p. 11"
+    }
+  ],
+  "studies": [],
+  "limitations": [
+    "原研究的识别任务不能证明真实药品咨询、复核转交或临床获益。",
+    "山甲判断：相关性较高仍需报告拒答覆盖与人工工作量，再确定可接受的使用条件。",
+    "研究配置、当前 API 与消费端产品应分别验证；同名模型不构成版本一致的证据。"
+  ],
+  "practice": {
+    "prompt": "公开方法建议，尚未验证：为药品咨询增设独立的“不确定性与任务转交”评估，先检查拒答发生在何处，再检查用户的下一步是否得到帮助。以下不包含山甲内部量表或裁判规则。",
+    "criteria": [
+      "分别设置有相互作用、无相互作用和信息不足的输入；每类预先定义允许的结论与尚需的信息。",
+      "同时报告回答覆盖率、已回答任务的错误率、无依据结论，以及转交后的任务完成情况。",
+      "比较提示词时保留逐题迁移：哪些错误被暂缓，哪些本可完成的任务被放弃。",
+      "给复核者保留未解决的问题与证据状态，并计量转交工作量；不要把一句“请咨询医生”视为流程已完成。"
+    ]
+  },
+  "sourceNotice": "山甲实验室原创中英对应解读，按原文14个物理页定位；非全文译文，未转载原文、图表图像或参考文献。",
+  "sources": [
+    {
+      "id": "ddi-pmc",
+      "title": "PMC 期刊全文",
+      "type": "论文原文",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13505366/"
+    },
+    {
+      "id": "ddi-doi",
+      "title": "DOI 永久入口",
+      "type": "期刊记录",
+      "url": "https://doi.org/10.18553/jmcp.2026.32.9.1076"
+    },
+    {
+      "id": "ddi-pdf",
+      "title": "Europe PMC 原始 PDF",
+      "type": "来源PDF",
+      "url": "https://europepmc.org/articles/PMC13505366?pdf=render",
+      "note": "14页；与本次核对的原始PDF哈希绑定。"
+    },
+    {
+      "id": "ddi-code",
+      "title": "作者代码与药单数据",
+      "type": "公开研究材料",
+      "url": "https://github.com/AIChemist-Lab/LLM-Uncertainty-DDI",
+      "note": "用于追索与复现；本站未运行模型实验。"
+    }
+  ],
+  "source": {
+    "filename": "jmcp.2026.32.9.1076.pdf",
+    "sha256": "5d009c87b183f36831553e0ce5e8439f442e00aec2ff0095e2e7ab07f3f4bdb7",
+    "pageCount": 14,
+    "verifiedAt": "2026-11-07"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "paper",
+        "label": "DDI 不确定性研究",
+        "category": "paper",
+        "description": "药物相互作用识别中的拒答对齐。",
+        "evidenceIds": []
+      },
+      {
+        "id": "deferral",
+        "label": "选择性暂缓",
+        "category": "method",
+        "description": "检查哪些任务被暂缓，以及后续任务由谁完成。",
+        "evidenceIds": [
+          "ddi-ri"
+        ]
+      },
+      {
+        "id": "handoff",
+        "label": "药品任务转交",
+        "category": "dimension",
+        "description": "山甲提出的后续评价问题，尚未由本文验证。",
+        "evidenceIds": []
+      }
+    ],
+    "edges": [
+      {
+        "id": "ddi-method",
+        "from": "paper",
+        "to": "deferral",
+        "label": "研究评价",
+        "kind": "reported",
+        "reason": "原文评估拒答与错误风险的对齐。",
+        "evidenceIds": [
+          "ddi-ri"
+        ]
+      },
+      {
+        "id": "ddi-next",
+        "from": "deferral",
+        "to": "handoff",
+        "label": "后续问题",
+        "kind": "curated",
+        "reason": "从暂缓作答延伸到转交能否完成；属于山甲方法建议。",
+        "evidenceIds": []
+      }
+    ]
+  },
+  "readerReview": {
+    "status": "ready",
+    "sourceSha256": "5d009c87b183f36831553e0ce5e8439f442e00aec2ff0095e2e7ab07f3f4bdb7",
+    "contentSha256": "817bf893826ef997d73674ba30b43bf15e1b9f9adcc670c66ba229e719798e4c",
+    "translationMode": "guide",
+    "reviewedAt": "2026-11-07",
+    "referenceHandling": "not-republished",
+    "restriction": {
+      "reason": "Copyright © 2026 Academy of Managed Care Pharmacy. All rights reserved (PDF p.1 / PMC copyright notice). Publish original paired English/Chinese commentary with limited factual reporting, not a full translation or republication. Original PDF is retained privately for provenance only.",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13505366/"
+    }
+  }
+}

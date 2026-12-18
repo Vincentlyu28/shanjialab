@@ -1,0 +1,593 @@
+{
+  "id": "kurate-2610-07306",
+  "title": "Kurate：可规模化的科学研究质量分析",
+  "englishTitle": "Kurate: Scalable Scientific Quality Analysis",
+  "doi": "10.48550/arXiv.2610.07306",
+  "journal": "arXiv · AI for Meta-Science Workshop",
+  "publishedAt": "2026-10-05",
+  "publicationNote": "固定阅读arXiv:2610.07306v1；论文声明其一版已被NeurIPS 2026 AI for Meta-Science Workshop接收。这里的中文译文和研读解读为AI辅助整理，不属于作者原始结论。",
+  "authors": [
+    "Matthew J. Vowels",
+    "Jamie Cummins"
+  ],
+  "documentType": "benchmark",
+  "benchmarkId": "kurate",
+  "oneLine": "把论文、注册与方案连成可追溯证据，分别评价质量等级与证据使用资格。",
+  "question": "能否在保留原文证据来源的前提下，大规模自动评价研究设计与报告质量，并把相关但不可靠的论文与可用支持性证据区分？",
+  "clinicalTask": "临床与药理研究质量评价、文献检索与证据综合；评价对象是研究文件，不是患者问答回复。",
+  "model": "确定性采集/知识图谱 + 多个LLM语义提取与裁决智能体；本文未提供可复现的完整模型、提示词及运行配置。",
+  "population": "独立提取评测：SPIRIT-CONSORT-ELM 200份文件中的60份留出（30方案+30结果）；语料分析：4,347篇定向开放获取论文，其中3,913篇报告随机试验。",
+  "design": "先采集关联材料与证据段落，再进行LLM语义提取、八维加权评分及独立硬性资格判断；以专家标注验证提取，以语料分析和SPRINT实例展示应用。",
+  "outcome": "方案最终值221/242，结果论文294/370；平均AC1约0.94/0.81。语料纳入225、标记1,835、排除2,287；质量等级与裁决尚未经同等专家基准验证。",
+  "tags": [
+    "文献质量",
+    "证据溯源",
+    "八维Rubric",
+    "多文件核查"
+  ],
+  "summary": [
+    "核心区分：检索到相关论文，不意味着论文足以支持所问主张；Kurate将论文、注册和方案一起评价。",
+    "先形成可追溯记录，再给八维质量分与A–F等级；硬性资格判断独立，严重缺陷不由高分平均掉。",
+    "独立留出评测只检验信息提取：方案最终值约91%，结果论文约79%；Kurate仅覆盖9/15题，参照均值覆盖119题。",
+    "数值提取是明确弱点；信息没提到和系统没提取到必须区分，缺失证据的负分需考虑提取可靠性。",
+    "4,347篇的质量分布是定向开放获取语料上的系统输出；领域/年代差异不能直接当作全体医学研究真值。",
+    "SPRINT报告展示“证据—判断—分数—决策”的阅读路径。本文是规模化可行性的原理验证，质量裁决仍待人工评定与重复稳定性验证。"
+  ],
+  "evidence": [
+    {
+      "id": "kurate-purpose",
+      "title": "相关论文不等于可靠证据",
+      "kind": "method",
+      "pages": [
+        1,
+        2
+      ],
+      "text": "本文把检索相关性与研究质量分开：同行评议和主题匹配不能排除结局转换、多重比较、报告数值错误或对照/随机化问题。Kurate关注的是已发表研究及其关联材料能否支撑具体主张，而非对医学问答模型回复直接打分。"
+    },
+    {
+      "id": "kurate-capture",
+      "title": "先收集可用材料，再作判断",
+      "kind": "method",
+      "pages": [
+        2,
+        3,
+        4
+      ],
+      "text": "确定性规则先收集论文、短文本段落、表格、图件、MeSH、作者、资助与注册标识，再关联注册、方案、引用、更正/撤稿及其他可得材料。各文件分开存储以便比较；来源采集阶段不作研究质量判断。图2的确定性知识图谱连接论文、材料、作者、资助者与证据片段。"
+    },
+    {
+      "id": "kurate-grounding",
+      "title": "语义判断必须链接证据，或标为不可得",
+      "kind": "method",
+      "pages": [
+        3,
+        4
+      ],
+      "text": "多个LLM智能体提取结局角色、干预与比较条件、样本量/功效、参与者流转、资助/利益冲突及注册—方案—报告一致性。凡需要解释文本的事实，必须链接到支持判断的具体段落，否则标记为不可取得。结构化结果与原证据一起进入SQLite及图谱。"
+    },
+    {
+      "id": "kurate-dimensions",
+      "title": "八维评分使用各自原始范围与权重",
+      "kind": "method",
+      "pages": [
+        3,
+        18,
+        19
+      ],
+      "text": "表9的全部8维为：统计功效[-3,3]、权重1.35；因果识别[-3,3]、1.35；预注册[-3,3]、1.20；选择性报告[-3,3]、1.20；测量效度[-3,3]、1.00；分析预先指定[-3,3]、1.00；报告透明度[-3,3]、0.45；利益冲突/资助[-2,2]、0.45。正分表示证据支持质量，负分反映缺陷或所需证据缺失，零为中立。这是研究设计与报告质量的rubric，不能直接替换其他Bench的回复级rubric。"
+    },
+    {
+      "id": "kurate-formula",
+      "title": "加权总分、标准化和字母等级",
+      "kind": "method",
+      "pages": [
+        19,
+        20
+      ],
+      "text": "先将各维分数sᵢ限制在其配置区间[mᵢ,Mᵢ]，得到s̃ᵢ；计算T=Σᵢwᵢs̃ᵢ，再计算q=min{1,max{0,(T−Σᵢwᵢmᵢ)/(ΣᵢwᵢMᵢ−Σᵢwᵢmᵢ)}}。q舍入至四位小数后分级：A≥0.8333；B≥0.6667且<0.8333；C≥0.5000且<0.6667；D≥0.3333且<0.5000；E≥0.1667且<0.3333；F<0.1667。没有活跃维度被评分时为F。该公式与范围属于Kurate自身定义。"
+    },
+    {
+      "id": "kurate-missing",
+      "title": "提取失败不等于研究真的缺失",
+      "kind": "method",
+      "pages": [
+        19
+      ],
+      "text": "预期维度评分缺失或运行时回退按中立处理，并将等级标记为不完整/暂定。系统记录核心章节恢复、解析/章节分类异常及评分证据可得性。若其他信号提示未能提取真实值，基于缺失的扣分会中和或减弱，并向用户标记；只有其他要素显示提取充分成功、缺失更可能是真实不存在时，才因缺失扣分。"
+    },
+    {
+      "id": "kurate-dealbreakers",
+      "title": "九项硬性资格检查独立于等级",
+      "kind": "method",
+      "pages": [
+        20,
+        21
+      ],
+      "text": "表11全部9项为：可用对照组；明确适当的比较对象；有效随机化；盲法与结局易受偏倚性的匹配；分析与研究问题一致；保留随机比较的ITT或可信替代；脱落与缺失数据不过度且处理不改变含义；可追溯至数据收集/分析/报告前的注册、方案或分析计划；结局与分析符合预指定并处理选择性报告/多重比较。盲法不可行并不自动致命。评分后默认纳入，再对评分谱、硬性标注、运行状态与可靠性应用固定规则；严重问题可覆盖纳入，无论其他分数多高。上游硬性标注和执行层评价本身仍是LLM辅助判断。"
+    },
+    {
+      "id": "kurate-validation-design",
+      "title": "60份留出文件验证的是信息提取",
+      "kind": "method",
+      "pages": [
+        5,
+        6,
+        16
+      ],
+      "text": "独立SPIRIT-CONSORT-ELM含100份方案及100篇配对结果论文，人工标注119个问题对应的准确段落。Kurate使用官方训练集（每类70份）开发，合并官方测试与验证集（每类30份，共60份）留出，并对每种文件类型只评分一次。Kurate在方案映射9题、结果论文映射15题；仅在有真值的目标上计分，所以分母随目标变化。"
+    },
+    {
+      "id": "kurate-two-metrics",
+      "title": "候选提取和最终值回答不同问题",
+      "kind": "method",
+      "pages": [
+        6,
+        16,
+        17
+      ],
+      "text": "候选提取检验正确值是否出现在任何候选结果中；最终值检验传递给评分、决策和报告的单值是否正确。方案留出候选提取为226/242（0.934，Wilson 95% CI 0.895–0.959），最终值221/242（0.913）；结果论文分别310/370（0.838，CI 0.797–0.872）和294/370（0.795）。正文表1使用最终值，不能把较宽松候选准确率替代它。"
+    },
+    {
+      "id": "kurate-agreement",
+      "title": "方案表现较高，结果论文仍有缺口",
+      "kind": "finding",
+      "pages": [
+        6,
+        7,
+        16
+      ],
+      "text": "表1四舍五入显示方案最终值221/242（0.91）、结果论文294/370（0.79）；留出平均AC1分别0.937±0.103和0.813±0.173，均值95% CI分别0.870–1.000、0.725–0.900；F1分别0.934、0.879。人工相对共识标签AC1为0.891、0.893；已发表基线AC1 0.796、F1 0.822。人工参考0.89落在方案的Kurate置信区间内；本文没有以此证明质量评分优于专家。"
+    },
+    {
+      "id": "kurate-numeric",
+      "title": "数值多义性是明确失败模式",
+      "kind": "limitation",
+      "pages": [
+        6,
+        7
+      ],
+      "text": "方案样本量论证最终值26/30（0.87），结果论文17/30（0.57）。结果论文置信区间19/30（0.63），百分比/比例10/16（0.62）；120个留出数值段落中88个含多个不同数字，答案不总是明确单值。作者承认理想系统应更好消歧。不能将所有提取错误归因于基准，也不能由高整体均值忽略数值错误。"
+    },
+    {
+      "id": "kurate-comparison-limit",
+      "title": "9/15题与119题均值并非同口径比较",
+      "kind": "limitation",
+      "pages": [
+        6,
+        7,
+        10,
+        17
+      ],
+      "text": "人工和基线参照是全部119题的均值，Kurate只覆盖9个方案题与15个结果题。未覆盖问题可能更难，因此比较可能偏向Kurate；同口径比较需要覆盖完整问题集。人工标注者彼此一致性AC1 0.782，与单名标注者对共识标签0.891/0.893含义不同。100份方案专为评测收集，不属于4,347篇分析语料。"
+    },
+    {
+      "id": "kurate-corpus",
+      "title": "4,347篇是定向开放获取语料",
+      "kind": "method",
+      "pages": [
+        1,
+        7,
+        8
+      ],
+      "text": "语料优先选择PMC可得的临床/药理实证报告，早期集中于重性抑郁药物，后扩展至多领域常用药随机试验；不是生物医学文献随机样本。相关注册、方案和SAP在报告入选后才收集。2026-09-10 09:17 UTC快照含4,347篇、604,183段文本、12,142张解析表、13,347幅解析图及2,095,352条KG元数据。摘要说明3,913篇报告随机试验。图5中4,344篇年份已知，3篇未知。"
+    },
+    {
+      "id": "kurate-corpus-decisions",
+      "title": "等级与证据使用决策不能混读",
+      "kind": "finding",
+      "pages": [
+        8,
+        9
+      ],
+      "text": "等级A/B/C/D/E/F分别280/934/1,425/1,471/236/1篇；A或B占27.9%，A/B/C占60.7%。最终纳入225、标记1,835、排除2,287；纳入+标记共2,060篇（47.4%），同时保留且A/B仅占全部17.6%。排除论文仍在数据库但不供下游综合支撑，标记论文可带注意事项使用。2,287篇最终排除中2,240篇至少一项硬性准则排除；同篇可计入多项，准则计数不能相加当独立论文数。"
+    },
+    {
+      "id": "kurate-domain-time",
+      "title": "领域与年代差异描述的是系统输出",
+      "kind": "finding",
+      "pages": [
+        5,
+        9
+      ],
+      "text": "全语料平均标准化分0.564、排除52.6%；传染病/HIV均分0.602，心理健康0.526，生殖/妊娠0.485。均分排序不等同排除率排序。统计功效、选择性报告、分析预指定被系统标出问题的比例分别64.4%、63.8%、60.0%。A/B/C比例从2000年前4.3%、2000–2009年20.1%升至2020–2026年71.0%，可能同时反映注册/方案基础设施更可得。图4的最近年代分数不等于表3全时期均分；全部结果是Kurate输出，未经逐研究独立验证。"
+    },
+    {
+      "id": "kurate-sprint",
+      "title": "SPRINT展示可追溯评价，不是独立验证",
+      "kind": "finding",
+      "pages": [
+        9,
+        10,
+        18
+      ],
+      "text": "Kurate给SPRINT等级A、整体标准化分0.9236。表5把注册/方案计划与实际报告并列：计划入组9,250，报告随机9,361；注册提交2010-09-20早于研究开始2010-10-01；主要结局匹配。各维标准化分依次1.00、0.67、1.00、1.00、1.00、1.00、0.83、0.75；因果识别、透明度和利益冲突维度有保留。图6的执行摘要同时显示92.4%及原始加权分19.95/23.55。它是工作示例，不能替代质量判断的专家验证。"
+    },
+    {
+      "id": "kurate-unvalidated",
+      "title": "质量等级、资格裁决和重复稳定性尚未验证",
+      "kind": "limitation",
+      "pages": [
+        10,
+        11,
+        12,
+        21
+      ],
+      "text": "现有独立评测只验证信息提取，没有对应的专家基准验证质量分、等级或证据使用决策。作者建议用覆盖全部维度的人工评定小组比较，容纳合理学术分歧。LLM错误、来源记录错误及材料可得性差异仍可影响结果；维度权重和硬性准则包含主观判断。系统尚未测试重复运行的稳定性。作者明确将Kurate定位为辅助研究者的决策支持工具，其具体评价应随验证完善。"
+    },
+    {
+      "id": "kurate-scope",
+      "title": "可规模化的原理验证有明确边界",
+      "kind": "method",
+      "pages": [
+        11,
+        12
+      ],
+      "text": "作者认为系统证明了将数千篇论文组织为结构化质量记录的可行性，而非形成权威终局质量判断。本文系统不执行GRIM或GRIMMER数值一致性检查，不能把相关工作中的工具能力归于Kurate。作者评论将发现解释为加强方法支持、透明度、复现、独立审视和质量控制的理由；AI使用声明披露LLM参与系统，以及软件和稿件准备。"
+    }
+  ],
+  "studies": [],
+  "limitations": [
+    "质量分、字母等级和纳入/排除裁决尚未接受对应专家标注验证；信息提取正确不代表后续质量判断正确。",
+    "Kurate仅覆盖方案9题和结果15题，而人工/基线参照是119题均值，不能据此作同口径优劣判定。",
+    "详细数值提取较弱，段落常含多值；材料缺失、解析失败、来源记录错误可能共同影响评价。",
+    "4,347篇语料按开放获取与定向检索形成，不是生物医学文献随机样本；历史材料可得性可影响时间趋势。",
+    "权重及硬性资格条件含主观判断；LLM辅助上游判断的重复运行稳定性尚未评价。",
+    "本次归档保存完整公开v1论文、源码、11表6图和附录A–C，但未取得Kurate系统推理代码及全部4,347篇逐文档结果，不将其标为公开完整系统数据。"
+  ],
+  "practice": {
+    "prompt": "方法启发（研究整理，尚未由本文验证）：在山甲或其他医疗回复评测中，尝试把每个结论拆成“原始来源—支持段落—解释判断—评分结果”，并为多文件不一致和提取不确定性单独留出字段。保留各Bench自己的评分规则。",
+    "criteria": [
+      "每一条事实性判断能回到原材料及页码；不存在的内容明确标记。",
+      "区分候选检索成功、最终提取准确、解释/裁决有效三个层次，分别用适合的人工标签评测。",
+      "对需要数值消歧的任务，指定正确数值对应的结局、人群、时间点和比较对象。",
+      "材料没有、解析失败和确实未报告三种状态分开记录；同时展示评分的完整性。",
+      "跨Bench借鉴的是可追溯流程，不移植Kurate权重、A–F阈值或一票否决规则到回复评分。"
+    ]
+  },
+  "sourceNotice": "原文为Matthew J. Vowels与Jamie Cummins的arXiv v1，按CC BY 4.0许可保存与展示；中文全文译文、证据卡和评测启发为AI辅助整理。原PDF与页图保留原始内容，图表/参考文献/附录不以概览替代。",
+  "framework": {
+    "stages": [
+      {
+        "title": "采集来源与确定性图谱",
+        "text": "关联论文、注册、方案与其他可得研究文件；分别保存原始资料、段落、表格和图件。此时仅采集，不判断质量。",
+        "pages": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "title": "语义提取与来源绑定",
+        "text": "LLM智能体提取需理解文本的事实，绑定证据段落；无可用证据则明确标记。",
+        "pages": [
+          3,
+          4
+        ]
+      },
+      {
+        "title": "八维加权质量分",
+        "text": "使用表9原始范围和权重，按表10的公式与阈值形成标准化分及A–F；缺失评分保留暂定标记。",
+        "pages": [
+          18,
+          19,
+          20
+        ]
+      },
+      {
+        "title": "独立硬性资格与报告",
+        "text": "九项一票否决判断可覆盖默认纳入；保留纳入/标记/排除及不确定性，生成可回溯报告。",
+        "pages": [
+          4,
+          20,
+          21
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "kurate-arxiv",
+      "title": "arXiv v1原始论文与版本记录",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2610.07306v1",
+      "citation": "Matthew J. Vowels and Jamie Cummins. Kurate: Scalable Scientific Quality Analysis. arXiv:2610.07306v1, 2026."
+    },
+    {
+      "id": "kurate-pdf",
+      "title": "固定原始PDF · 21页",
+      "type": "original",
+      "url": "/papers/assets/kurate-2610-07306/original.pdf"
+    },
+    {
+      "id": "kurate-validation",
+      "title": "SPIRIT-CONSORT-ELM公开源版本",
+      "type": "benchmark",
+      "url": "https://github.com/ScienceNLP-Lab/RCT-Transparency/tree/152ca898647e396b4b63798f71cb1fc0ecbb3959",
+      "note": "独立验证数据固定在此Git revision；属于相关基准，不是Kurate全部语料结果。"
+    }
+  ],
+  "source": {
+    "filename": "paper-v1.pdf",
+    "sha256": "4fb1598afb40f55962a74486c61f055a786795a255fe9db282a7c5ca40a65475",
+    "pageCount": 21,
+    "verifiedAt": "2026-10-11"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "paper-kurate",
+        "label": "Kurate论文",
+        "category": "paper",
+        "description": "研究质量评价流水线、信息提取验证与4,347篇语料应用。",
+        "evidenceIds": [
+          "kurate-purpose",
+          "kurate-validation-design"
+        ]
+      },
+      {
+        "id": "bench-kurate",
+        "label": "Kurate",
+        "category": "benchmark",
+        "description": "本文直接介绍的研究质量系统及其公开论文rubric。",
+        "evidenceIds": [
+          "kurate-dimensions",
+          "kurate-dealbreakers"
+        ],
+        "benchmarkId": "kurate"
+      },
+      {
+        "id": "source-records",
+        "label": "来源与证据段落",
+        "category": "method",
+        "description": "先保留原始资料及证据段落，再形成可追溯判断。",
+        "evidenceIds": [
+          "kurate-capture",
+          "kurate-grounding"
+        ]
+      },
+      {
+        "id": "cross-docs",
+        "label": "论文—注册—方案",
+        "category": "method",
+        "description": "比较事先计划与实际报告，而不是只读单篇结果论文。",
+        "evidenceIds": [
+          "kurate-capture",
+          "kurate-sprint"
+        ]
+      },
+      {
+        "id": "semantic-extraction",
+        "label": "语义信息提取",
+        "category": "method",
+        "description": "LLM智能体抽取需理解文本的事实，并区分候选与最终值。",
+        "evidenceIds": [
+          "kurate-grounding",
+          "kurate-two-metrics"
+        ]
+      },
+      {
+        "id": "expert-validation",
+        "label": "专家标注验证",
+        "category": "method",
+        "description": "60份官方留出文件；Kurate覆盖9/15题，参照覆盖119题。",
+        "evidenceIds": [
+          "kurate-validation-design",
+          "kurate-agreement",
+          "kurate-comparison-limit"
+        ]
+      },
+      {
+        "id": "numeric-uncertainty",
+        "label": "数值与缺失不确定性",
+        "category": "dimension",
+        "description": "多值段落需要消歧，提取失败不能直接当真实缺失。",
+        "evidenceIds": [
+          "kurate-numeric",
+          "kurate-missing"
+        ]
+      },
+      {
+        "id": "quality-rubric",
+        "label": "八维质量与原始权重",
+        "category": "dimension",
+        "description": "按原始区间、权重和公式形成A–F质量等级。",
+        "evidenceIds": [
+          "kurate-dimensions",
+          "kurate-formula"
+        ]
+      },
+      {
+        "id": "hard-eligibility",
+        "label": "九项硬性资格",
+        "category": "dimension",
+        "description": "一票否决资格独立于质量等级，严重缺陷不能平均掉。",
+        "evidenceIds": [
+          "kurate-dealbreakers",
+          "kurate-corpus-decisions"
+        ]
+      },
+      {
+        "id": "decision-support",
+        "label": "人工决策支持",
+        "category": "method",
+        "description": "质量裁决未完成专家验证，保留合理分歧与复核。",
+        "evidenceIds": [
+          "kurate-unvalidated",
+          "kurate-scope"
+        ]
+      },
+      {
+        "id": "bench-healthbench",
+        "label": "HealthBench",
+        "category": "benchmark",
+        "description": "跨基准研究整理：可借鉴判断与证据绑定流程；评分规则仍按HealthBench。",
+        "evidenceIds": [
+          "kurate-grounding"
+        ],
+        "benchmarkId": "healthbench"
+      },
+      {
+        "id": "bench-meddistract",
+        "label": "MedDistract",
+        "category": "benchmark",
+        "description": "跨基准研究整理：可借鉴任务对象、数值对应关系与来源核查；本文未验证MedDistract。",
+        "evidenceIds": [
+          "kurate-numeric",
+          "kurate-comparison-limit"
+        ],
+        "benchmarkId": "meddistract"
+      }
+    ],
+    "edges": [
+      {
+        "id": "paper-benchmark",
+        "from": "paper-kurate",
+        "to": "bench-kurate",
+        "label": "直接介绍",
+        "kind": "reported",
+        "reason": "本文第3节与附录C直接介绍Kurate流程、质量维度及资格准则。",
+        "evidenceIds": [
+          "kurate-dimensions",
+          "kurate-dealbreakers"
+        ]
+      },
+      {
+        "id": "paper-source",
+        "from": "paper-kurate",
+        "to": "source-records",
+        "label": "先留存证据",
+        "kind": "reported",
+        "reason": "本文将来源采集与后续评价分开，并保存支持判断的段落。",
+        "evidenceIds": [
+          "kurate-capture",
+          "kurate-grounding"
+        ]
+      },
+      {
+        "id": "source-docs",
+        "from": "source-records",
+        "to": "cross-docs",
+        "label": "关联研究材料",
+        "kind": "reported",
+        "reason": "采集论文、注册和方案后按文件分开存储以比较。",
+        "evidenceIds": [
+          "kurate-capture"
+        ]
+      },
+      {
+        "id": "source-extraction",
+        "from": "source-records",
+        "to": "semantic-extraction",
+        "label": "绑定每项解释",
+        "kind": "reported",
+        "reason": "需要解释的提取必须有对应段落或标记不可取得。",
+        "evidenceIds": [
+          "kurate-grounding"
+        ]
+      },
+      {
+        "id": "extraction-validation",
+        "from": "semantic-extraction",
+        "to": "expert-validation",
+        "label": "检验提取准确性",
+        "kind": "reported",
+        "reason": "独立人工标签验证最终值与候选提取，不验证全部质量裁决。",
+        "evidenceIds": [
+          "kurate-validation-design",
+          "kurate-two-metrics"
+        ]
+      },
+      {
+        "id": "extraction-uncertainty",
+        "from": "semantic-extraction",
+        "to": "numeric-uncertainty",
+        "label": "保留失败边界",
+        "kind": "reported",
+        "reason": "数值消歧表现较弱，缺失惩罚需要考虑提取成功程度。",
+        "evidenceIds": [
+          "kurate-numeric",
+          "kurate-missing"
+        ]
+      },
+      {
+        "id": "extraction-quality",
+        "from": "semantic-extraction",
+        "to": "quality-rubric",
+        "label": "形成结构化评分",
+        "kind": "reported",
+        "reason": "提取信息进入八维评分，范围、权重与标准化在附录C定义。",
+        "evidenceIds": [
+          "kurate-dimensions",
+          "kurate-formula"
+        ]
+      },
+      {
+        "id": "quality-eligibility",
+        "from": "quality-rubric",
+        "to": "hard-eligibility",
+        "label": "等级与资格分开",
+        "kind": "reported",
+        "reason": "证据使用资格单独决定；高等级论文仍可被排除。",
+        "evidenceIds": [
+          "kurate-dealbreakers",
+          "kurate-corpus-decisions"
+        ]
+      },
+      {
+        "id": "eligibility-support",
+        "from": "hard-eligibility",
+        "to": "decision-support",
+        "label": "保留复核与局限",
+        "kind": "reported",
+        "reason": "硬性标注是LLM辅助判断，作者将工具定位为研究者决策支持。",
+        "evidenceIds": [
+          "kurate-unvalidated",
+          "kurate-scope"
+        ]
+      },
+      {
+        "id": "validation-support",
+        "from": "expert-validation",
+        "to": "decision-support",
+        "label": "限制结论范围",
+        "kind": "reported",
+        "reason": "提取评测不可替代质量判断验证，且题目子集并非同口径比较。",
+        "evidenceIds": [
+          "kurate-comparison-limit",
+          "kurate-unvalidated"
+        ]
+      },
+      {
+        "id": "healthbench-inspiration",
+        "from": "source-records",
+        "to": "bench-healthbench",
+        "label": "可追溯性启发",
+        "kind": "curated",
+        "reason": "研究整理建议：为医疗回复rubric判断保留原始任务与支持片段；本文未验证HealthBench，不转用Kurate权重与等级。",
+        "evidenceIds": [
+          "kurate-grounding"
+        ]
+      },
+      {
+        "id": "meddistract-inspiration",
+        "from": "numeric-uncertainty",
+        "to": "bench-meddistract",
+        "label": "核查对象的启发",
+        "kind": "curated",
+        "reason": "研究整理建议：在干扰任务中明确某段信息对应的患者、结局和时间点；本文未验证MedDistract。",
+        "evidenceIds": [
+          "kurate-numeric"
+        ]
+      }
+    ]
+  },
+  "readerTranslationMode": "page",
+  "readerReview": {
+    "status": "ready",
+    "sourceSha256": "4fb1598afb40f55962a74486c61f055a786795a255fe9db282a7c5ca40a65475",
+    "contentSha256": "ac6b102f0159df3c652a67575edb13bd2435ebb2134ce43306435cd35bb66967",
+    "translationMode": "page",
+    "reviewedAt": "2026-10-18",
+    "referenceHandling": "original-bibliography"
+  }
+}

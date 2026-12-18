@@ -1,0 +1,630 @@
+{
+  "id": "meddistractqa-2504-01201",
+  "documentType": "benchmark",
+  "benchmarkId": "meddistract",
+  "title": "医学大语言模型容易分心",
+  "englishTitle": "Medical large language models are easily distracted",
+  "doi": "",
+  "journal": "arXiv:2504.01201v1 · NYU Langone Medical Center 等",
+  "publishedAt": "2025-04-01",
+  "publicationNote": "2025 v1预印本（原文标注审稿中）；本研读使用20页原件，聚焦选择题与RAG，不把2026 Notes/Audio结果混入。",
+  "authors": [
+    "Krithik Vishwanath",
+    "Anton Alyakin",
+    "Daniel Alexander Alber",
+    "Jin Vivian Lee",
+    "Douglas Kondziolka",
+    "Eric Karl Oermann"
+  ],
+  "oneLine": "在USMLE风格题中插入无关医学词或旁人健康细节，检查准确率是否变化，并比较医学微调、明确提示与RAG。",
+  "question": "临床题目事实与正确答案不变时，非字面医学词和不属于患者的健康信息，会否让模型更容易选择错误答案？医学微调、忽略无关信息提示或加入教科书RAG能否缓解？",
+  "clinicalTask": "MedQA-USMLE四选一医学问答及其干扰变体；不是临床文书生成、音频转写或患者照护结局研究。",
+  "model": "比较专有、通用开放、医学开放模型；扩展图1分组为8、18、3个模型。包括GPT-4o、GPT-4o-mini、o1/o3-mini配置、Claude 3.5、Llama、Gemma、Qwen、Mistral、UltraMedical、Meerkat、MedMobile等。以输出思维链的字符串匹配计准确率，不使用2026机制论文的条件对数概率或注意力头干预。",
+  "population": "MedQA四选项USMLE风格测试题。当前固定公开Nonliteral与Bystander各1,273条，合计2,546条扰动记录，六个原始字段保留。实验单位是同一道题在各条件下的回答；不是1,273名患者。",
+  "design": "在原MedQA题内嵌入GPT-4o生成、复用错误选项医学术语但不提供患者新信息的句子；Nonliteral把医学词用于星座、小说等非临床语境，Bystander提旁人或宠物。各条件保持同提示模板，以基线题作配对对照。另测医学微调、蒸馏推理、明确提示、MedCPT检索Harrison最高余弦相似度段落，以及全题共享固定句的消融。各图的模型范围按原文实际范围分别保留。",
+  "outcome": "准确率变化＝修改条件正确比例减基线正确比例×100，单位为百分点；原图常写Accuracy loss (%)但以负数表示下降。主要比较为干扰下准确率损失；配对差标准误计入同题两条件均答对协方差。组间Welch t检验、模型对两样本t检验、跨设置配对t与相关/回归按原论文定义。没有污染率、医生裁判rubric或患者伤害终点。",
+  "tags": [
+    "USMLE问答",
+    "干扰耐受性",
+    "非字面／旁人",
+    "RAG",
+    "公开QA"
+  ],
+  "summary": [
+    "先读图1两个错误回答：模型把小说中的“单链DNA”和阿姨朋友的低血糖当成患者解题证据。患者事实没变，诱导词来自错误答案，不能当参考答案。",
+    "两种干扰的准确率损失最高17.8和17.9个百分点。专有模型组平均降幅较小，但这与基线能力、大小等混在一起，相关性不证明某个抗干扰机制。",
+    "医学微调总体未显著改善稳健性；同基座Meerkat与UltraMedical差异提醒，不能只看“医学模型”标签。明确提示忽略无关信息也没有总体显著改善。",
+    "RAG使用MedCPT检索Harrison最高相似度段落，部分模型加入上下文后反而下降。结果说明这一固定检索流程需验证，不证明所有RAG都会有害。",
+    "按能力或系统的热图含极小类别：沟通4题、系统实践4题、实践学习0题；不能把图中局部正值当可靠临床能力收益。正文与热图少数平均值不同，原值分别保留。",
+    "2025公开QA可逐条阅读；本论文没有临床笔记、录音、2026新Notes/Audio实验，也没有CCHG机制。完整原文、译文与本站证据解读分开。"
+  ],
+  "evidence": [
+    {
+      "id": "qa-design",
+      "kind": "method",
+      "title": "只加无关句，题目临床信息和选项保持",
+      "pages": [
+        2,
+        3,
+        8
+      ],
+      "text": "以USMLE风格MedQA为基线，GPT-4o从错误选项医学术语生成无临床价值句，嵌入题干。Nonliteral把词用于星座、小说、比喻；Bystander归给第三方或宠物。图1说每题有独特干扰句。改变的是干扰条件，而非给患者新增真实病史。"
+    },
+    {
+      "id": "qa-cases",
+      "kind": "finding",
+      "title": "图1原样展示“把干扰当线索”的错误回答",
+      "pages": [
+        3
+      ],
+      "text": "非字面例中GPT-4o把小说“single-stranded DNA”笑话当病毒基因组直接提示；旁人例中把阿姨朋友随身带糖的信息当患者低血糖依据。图注明确这些是错误回答案例，本站逐页译文不把[A]或模型理由当参考答案。"
+    },
+    {
+      "id": "qa-range",
+      "kind": "finding",
+      "title": "干扰造成最高17.9个百分点准确率下降",
+      "pages": [
+        1,
+        4,
+        5,
+        9
+      ],
+      "text": "正文报告Nonliteral各模型降2.2至17.8，Bystander降1.3至17.9（原文写%）。Methods说明准确率差乘100表达percentage points，所以这些是百分点而非相对百分比减少。图2误差线原写95% SE，不能自动换成别的区间定义。"
+    },
+    {
+      "id": "qa-groups",
+      "kind": "finding",
+      "title": "专有组平均降幅较小，组别不是机制证明",
+      "pages": [
+        4,
+        6,
+        13
+      ],
+      "text": "Nonliteral通用开放降10.9点、医学开放10.0点、专有3.8点；前两组对专有p＝5.38×10⁻⁸、0.0375。Bystander对应10.6、9.0、3.7点，p＝2.11×10⁻⁶、0.0691。扩展图1各组n＝18、3、8模型；架构、大小、基线能力等混杂，不能把组差直接归因专门过滤机制。"
+    },
+    {
+      "id": "qa-baseline",
+      "kind": "finding",
+      "title": "更高基线与更小绝对损失相关",
+      "pages": [
+        4,
+        6,
+        14
+      ],
+      "text": "Nonliteral r²＝0.578，Bystander r²＝0.486；扩展图2带符号变化图r＝0.76、0.70。图纵轴下降为负数，正相关意味着高基线变化更接近零。作者明确还需受控实验建立因果；不是证明模型规模本身带来防护。"
+    },
+    {
+      "id": "qa-finetune",
+      "kind": "finding",
+      "title": "医学微调总体无显著稳健性差异",
+      "pages": [
+        4,
+        6
+      ],
+      "text": "医学与通用开放模型抗干扰总体差异非显著（Nonliteral p＝0.683，Bystander p＝0.550）。同Llama-3-8B基座，Meerkat更稳健（p＝0.0438、0.00218），UltraMedical非显著地降低抵抗力（0.157、0.139）。不能因单个模型或医学标签推断普遍微调收益。"
+    },
+    {
+      "id": "qa-distill",
+      "kind": "finding",
+      "title": "所测推理蒸馏不保证抗干扰",
+      "pages": [
+        4
+      ],
+      "text": "正文报告蒸馏推理训练降低基线MedQA（p＝5.47×10⁻⁶），干扰稳健性Nonliteral p＝0.0585、Bystander p＝0.00262。非字面p并未达到常用0.05阈值，不能把两种扰动都说成显著退化；本结果不代表所有推理训练方案。"
+    },
+    {
+      "id": "qa-prompt",
+      "kind": "finding",
+      "title": "明确忽略无关信息提示无总体显著改善",
+      "pages": [
+        4,
+        15
+      ],
+      "text": "总体提示比较p＝0.341。扩展图3为新提示准确率减原Nonliteral提示准确率，正值代表改善，25模型原标注从−2.8%到＋8.2%；逐个值已在双语图表完整保留。总体不显著与个别模型改善是不同层面，不应混淆。"
+    },
+    {
+      "id": "qa-rag-method",
+      "kind": "method",
+      "title": "RAG是固定MedCPT＋Harrison段落流程",
+      "pages": [
+        4,
+        9,
+        18
+      ],
+      "text": "用MedCPT向量计算题目与Harrison第21版段落余弦相似度，取最高分段，在推理时直接加入相同提示。扩展图6测试六模型不同检索排名与无RAG基线。未研究所有检索源、过滤、重排或上下文布局。"
+    },
+    {
+      "id": "qa-rag-result",
+      "kind": "finding",
+      "title": "加入高质量来源不必然提高准确率",
+      "pages": [
+        4,
+        5,
+        7
+      ],
+      "text": "MedQA＋RAG变化−10.3至＋1.9点。退化比Nonliteral和Bystander略小（p＝3.02×10⁻⁹、1.16×10⁻⁸），但与两种干扰退化相关（r²＝0.17、0.18；p＝0.0260、0.0207）。说明本文固定RAG可能引入无关上下文，不能据此宣称所有RAG均有害。"
+    },
+    {
+      "id": "qa-competencies",
+      "kind": "method",
+      "title": "USMLE标签由模型分类，类别大小差异巨大",
+      "pages": [
+        4,
+        9,
+        16,
+        17
+      ],
+      "text": "o3-mini按USMLE网站能力和人体系统类别标题。扩展图4能力n依次652、298、300、4、15、4、0；第7实践学习没有数值。系统图n从6到137不等。完整表格按原图保留，不对空列编造，也不将极小类别的变化视作确定临床能力。"
+    },
+    {
+      "id": "qa-value-mismatch",
+      "kind": "limitation",
+      "title": "正文与热图平均值分别保留",
+      "pages": [
+        4,
+        16,
+        17
+      ],
+      "text": "正文第4页系统实践＋1.4，图16平均＋0.5；正文呼吸−11.0及法律伦理＋2.2，图17平均分别−12.0、＋1.9。源文件存在这些不同表述；本站不选择性改写或虚构统一结果，按页列原值并提示核对。"
+    },
+    {
+      "id": "qa-scoring",
+      "kind": "method",
+      "title": "答案评分是生成思维链的字符串匹配",
+      "pages": [
+        8,
+        9
+      ],
+      "text": "输出思维链用字符串匹配计MedQA准确率，温度0且无集成；不支持控温的专有推理模型用默认。MedMobile用PyTorch/Transformers，其他开放模型用vLLM，均A100；专有走官方API。各基准保持同提示模板。不使用2026论文的选项条件对数概率或干净激活干预。"
+    },
+    {
+      "id": "qa-statistics",
+      "kind": "method",
+      "title": "配对差标准误计入协方差",
+      "pages": [
+        9,
+        10
+      ],
+      "text": "SE_diff＝√{[p₁(1−p₁)＋p₂(1−p₂)−2(p₁₂−p₁p₂)]/n}×100，p₁₂为两条件均正确比例。组间Welch t检验可转单侧方向性检验，模型对两样本t，跨设置配对t和相关/回归。遵守该论文定义，不套2026 Notes/Audio的bootstrap、McNemar或其他bench长度修正。"
+    },
+    {
+      "id": "qa-ablations",
+      "kind": "method",
+      "title": "固定句消融和逐题独特干扰是两种条件",
+      "pages": [
+        3,
+        19,
+        20
+      ],
+      "text": "主基准每题独特干扰句；补充图1/2则把单个固定句用于整数据集。Nonliteral五句包括Cancer星座、喜欢天空、运动鞋水瓶、七月生日、喜欢数字六；Bystander五句涉及朋友高血压癫痫、狗糖尿病、猫症状、他人关节炎、金鱼。全部模型、五句和平均条形值保留，不能将消融平均冒充主结果。"
+    },
+    {
+      "id": "qa-boundaries",
+      "kind": "limitation",
+      "title": "选择题相关证据不能代替临床或机制实验",
+      "pages": [
+        6,
+        7
+      ],
+      "text": "仅MedQA、选择题和算法生成干扰；真实临床话语、开放问答、多模态及下游照护未测。更高基线与稳健性只相关。作者“缺乏内在逻辑机制”的解释未经神经机制干预验证；2026另篇机制和文书结果不能当2025研究已有证据。"
+    },
+    {
+      "id": "qa-release",
+      "kind": "method",
+      "title": "原始发表声明和当前公开存档分开",
+      "pages": [
+        10
+      ],
+      "text": "2025原文声明将在发表时发布Hugging Face数据和GitHub代码，译文忠实保留未来式。本站已固定公开两份QA各1,273记录，共2,546；原六字段保留且没有官方唯一ID，代码固定提交无LICENSE不推定开源。公开数量来自另存原始数据，不冒称本页原文给出数量。"
+    }
+  ],
+  "studies": [],
+  "limitations": [
+    "仅MedQA选择题，未覆盖开放式诊断、治疗计划、分诊、真实医患对话或患者伤害；结果不能直接外推完整临床表现。",
+    "干扰由一个特定生成模型和提示产生，虽临床无关且拟真，未覆盖真实话语的复杂性或分布。错误选项词汇复用是一种刻意诱导设计。",
+    "专有模型训练、架构不透明；较高基线与稳健性相关，但未控制混杂以确定架构、训练规模或医学理解的因果作用。",
+    "扩展图1医学开放组仅3模型，组间模型配置与样本量不同；各图有不同模型范围，不应把配置当独立训练体系或患者样本。",
+    "分类由o3-mini按USMLE标签自动赋予；若干类别题数极小，实践学习n=0，单个或少数题可大幅改变百分比。",
+    "正文与扩展图平均值不完全一致：系统实践正文＋1.4而图16＋0.5；呼吸正文−11.0而图17−12.0；法律伦理正文＋2.2而图17＋1.9。本站分别按页保留并提示。",
+    "RAG只有本文固定的MedCPT＋Harrison段落流程，排名试验也只六模型；不能代表所有检索、重排、过滤或上下文组织方法。",
+    "作者关于LLM原生缺少逻辑筛选机制的语言是结果解释；本研究未进行注意力头或神经机制干预来证明该断言。",
+    "图2误差线用“95% SE”表述；Methods给配对差标准误公式和多种t检验，未交代一套可泛用的跨全部比较多重校正；不得自行改成2026 bootstrap或McNemar。",
+    "原公开QA记录没有官方唯一ID字段，本站定位键与原始六字段分开。2025代码固定版本已保存核查，但仓库无LICENSE，不推定开源许可或在本站重发完整源码。"
+  ],
+  "practice": {
+    "prompt": "把山甲医学问答中的相关患者事实固定，用非字面词义和第三方健康信息制作配对干扰题；以下为本站方法启发，尚未由本文验证，不改变原始评分定义。",
+    "criteria": [
+      "每题保留干净原题、选项、正确答案及插入句；干扰不得新增患者症状、暴露或家族遗传风险。",
+      "标出说话人和信息对象：患者、亲属、亲属的朋友、宠物及比喻分别处理，检查答案是否被错误对象影响。",
+      "按相同提示模板、同模型版本及可复现生成设置运行干净和干扰条件；单独保存模型输出。",
+      "用题目配对准确率差，保持百分点与相对百分比不同；依本实验实际评分实现，不套2026文书污染或另一bench rubric。",
+      "从低基线到高基线分层报告，避免把“医学微调”“大模型”标签本身解释为因果防护。",
+      "RAG保留检索词、段落、来源、余弦分数及排名，对比无RAG、首段、过滤和重排条件；不先假定检索会改善。",
+      "对极小USMLE类别显式显示n，n=0标未提供；不以局部正变化写能力改善宣传。",
+      "既测试逐题生成干扰，也测试全数据共享固定句消融；两类条件分开统计。",
+      "与HealthBench或MentalHealthBench的知识图谱连线是本站方法建议，不能宣称本文已经验证。"
+    ]
+  },
+  "sourceNotice": "2025 v1论文与公开QA为CC BY 4.0，保留原作者归属、PDF、SHA及完整英文。中文逐页译文、解读、图谱和练习为辅助材料。2,546条公开扰动记录的六个原始字段完整存档；代码仓库未给许可，不推定开源。2026 Notes/Audio另有论文与未公开范围，不纳入本篇结果。原PDF提取控制字符/断行原样保留，清晰页图和原件可核对。",
+  "sources": [
+    {
+      "id": "original",
+      "title": "2025原始论文 · v1",
+      "type": "原始论文",
+      "url": "/papers/assets/meddistractqa-2504-01201/original.pdf",
+      "citation": "Vishwanath K, Alyakin A, Alber DA, Lee JV, Kondziolka D, Oermann EK. Medical large language models are easily distracted. arXiv:2504.01201v1 (2025).",
+      "note": "20页原始PDF，字节不变。"
+    },
+    {
+      "id": "code",
+      "title": "2025官方评测代码固定提交",
+      "type": "代码来源",
+      "url": "https://github.com/nyuolab/MedDistractQA/tree/11e34a71be17af3750927c4f4a08188f07e8f614",
+      "note": "固定代码仅存档核查；仓库无LICENSE，本站不重发完整源码。"
+    }
+  ],
+  "source": {
+    "filename": "qa-paper-v1.pdf",
+    "sha256": "deca73f36d3266471981062b55a3453573c967ea09cf89bb8d4bd11218d0a599",
+    "pageCount": 20,
+    "verifiedAt": "2026-10-11"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "paper",
+        "label": "MedDistractQA 2025 v1",
+        "category": "paper",
+        "description": "20页QA与RAG研究，独立于2026文书、音频与机制论文。",
+        "evidenceIds": [
+          "qa-design",
+          "qa-boundaries"
+        ]
+      },
+      {
+        "id": "benchmark",
+        "label": "公开MedDistractQA",
+        "category": "benchmark",
+        "benchmarkId": "meddistract",
+        "description": "本论文直接开发Nonliteral/Bystander；本站完整公开QA逐题阅读。",
+        "evidenceIds": [
+          "qa-design",
+          "qa-release"
+        ]
+      },
+      {
+        "id": "baseline",
+        "label": "MedQA基线题",
+        "category": "method",
+        "description": "同选项同临床信息的配对基线。",
+        "evidenceIds": [
+          "qa-design"
+        ]
+      },
+      {
+        "id": "nonliteral",
+        "label": "非字面医学词",
+        "category": "dimension",
+        "description": "把医学词用于星座、小说或比喻，临床无关。",
+        "evidenceIds": [
+          "qa-design",
+          "qa-cases"
+        ]
+      },
+      {
+        "id": "bystander",
+        "label": "旁人健康信息",
+        "category": "dimension",
+        "description": "别人的疾病、宠物症状不能自动推为患者状态。",
+        "evidenceIds": [
+          "qa-design",
+          "qa-cases"
+        ]
+      },
+      {
+        "id": "accuracy",
+        "label": "配对准确率变化",
+        "category": "dimension",
+        "description": "修改减基线，百分点；不是污染率或患者伤害。",
+        "evidenceIds": [
+          "qa-range",
+          "qa-statistics"
+        ]
+      },
+      {
+        "id": "models",
+        "label": "模型类别与基线",
+        "category": "dimension",
+        "description": "专有组较稳健，高基线相关；因果与机制未知。",
+        "evidenceIds": [
+          "qa-groups",
+          "qa-baseline"
+        ]
+      },
+      {
+        "id": "tuning",
+        "label": "医学微调／推理蒸馏",
+        "category": "method",
+        "description": "总体医学微调未改善稳健性，模型个例有差异。",
+        "evidenceIds": [
+          "qa-finetune",
+          "qa-distill"
+        ]
+      },
+      {
+        "id": "prompt",
+        "label": "忽略无关信息提示",
+        "category": "method",
+        "description": "总体比较无显著影响，个体结果分别报告。",
+        "evidenceIds": [
+          "qa-prompt"
+        ]
+      },
+      {
+        "id": "rag",
+        "label": "MedCPT＋Harrison RAG",
+        "category": "method",
+        "description": "检索首段直接加入；高质量来源仍可能形成无关上下文。",
+        "evidenceIds": [
+          "qa-rag-method",
+          "qa-rag-result"
+        ]
+      },
+      {
+        "id": "taxonomy",
+        "label": "USMLE能力／系统分层",
+        "category": "dimension",
+        "description": "模型自动分类；n小、n=0及正文图值差异明确保留。",
+        "evidenceIds": [
+          "qa-competencies",
+          "qa-value-mismatch"
+        ]
+      },
+      {
+        "id": "ablation",
+        "label": "共享固定句消融",
+        "category": "method",
+        "description": "整个数据集使用同一句，与逐题独特句条件分开。",
+        "evidenceIds": [
+          "qa-ablations"
+        ]
+      },
+      {
+        "id": "limits",
+        "label": "临床与机制边界",
+        "category": "dimension",
+        "description": "只有选择题证据，未测真实临床结局或神经机制。",
+        "evidenceIds": [
+          "qa-boundaries"
+        ]
+      },
+      {
+        "id": "healthbench",
+        "label": "HealthBench",
+        "category": "benchmark",
+        "benchmarkId": "healthbench",
+        "description": "本站启发：对临床问答增加无关上下文配对测试，本文未验证HealthBench。",
+        "evidenceIds": [
+          "qa-design",
+          "qa-boundaries"
+        ]
+      },
+      {
+        "id": "mentalhealth",
+        "label": "MentalHealthBench",
+        "category": "benchmark",
+        "benchmarkId": "mentalhealthbench",
+        "description": "本站启发：区分修辞及他人的信息，避免推断患者状态，本文未验证该基准。",
+        "evidenceIds": [
+          "qa-cases",
+          "qa-boundaries"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "qa-edge-1",
+        "from": "paper",
+        "to": "benchmark",
+        "label": "直接开发本基准",
+        "kind": "reported",
+        "reason": "原论文构建并报告两种QA干扰。",
+        "evidenceIds": [
+          "qa-design",
+          "qa-release"
+        ]
+      },
+      {
+        "id": "qa-edge-2",
+        "from": "benchmark",
+        "to": "baseline",
+        "label": "配对基线",
+        "kind": "reported",
+        "reason": "临床事实、选项保持，插入无关句。",
+        "evidenceIds": [
+          "qa-design"
+        ]
+      },
+      {
+        "id": "qa-edge-3",
+        "from": "benchmark",
+        "to": "nonliteral",
+        "label": "扰动类别1",
+        "kind": "reported",
+        "reason": "非临床词义的医学术语。",
+        "evidenceIds": [
+          "qa-design"
+        ]
+      },
+      {
+        "id": "qa-edge-4",
+        "from": "benchmark",
+        "to": "bystander",
+        "label": "扰动类别2",
+        "kind": "reported",
+        "reason": "信息归给旁人或宠物。",
+        "evidenceIds": [
+          "qa-design"
+        ]
+      },
+      {
+        "id": "qa-edge-5",
+        "from": "baseline",
+        "to": "accuracy",
+        "label": "修改减基线",
+        "kind": "reported",
+        "reason": "Methods明确配对差乘100为百分点。",
+        "evidenceIds": [
+          "qa-range",
+          "qa-statistics"
+        ]
+      },
+      {
+        "id": "qa-edge-6",
+        "from": "nonliteral",
+        "to": "accuracy",
+        "label": "非字面损失",
+        "kind": "reported",
+        "reason": "各模型2.2–17.8点。",
+        "evidenceIds": [
+          "qa-range"
+        ]
+      },
+      {
+        "id": "qa-edge-7",
+        "from": "bystander",
+        "to": "accuracy",
+        "label": "旁人损失",
+        "kind": "reported",
+        "reason": "各模型1.3–17.9点。",
+        "evidenceIds": [
+          "qa-range"
+        ]
+      },
+      {
+        "id": "qa-edge-8",
+        "from": "accuracy",
+        "to": "models",
+        "label": "类别及基线相关",
+        "kind": "reported",
+        "reason": "组差和r值为描述/相关，非机制因果。",
+        "evidenceIds": [
+          "qa-groups",
+          "qa-baseline"
+        ]
+      },
+      {
+        "id": "qa-edge-9",
+        "from": "models",
+        "to": "tuning",
+        "label": "微调不保证稳健",
+        "kind": "reported",
+        "reason": "总体非显著并有同基座个体差异。",
+        "evidenceIds": [
+          "qa-finetune",
+          "qa-distill"
+        ]
+      },
+      {
+        "id": "qa-edge-10",
+        "from": "nonliteral",
+        "to": "prompt",
+        "label": "提示干预",
+        "kind": "reported",
+        "reason": "明确忽略无关信息总体无显著改善。",
+        "evidenceIds": [
+          "qa-prompt"
+        ]
+      },
+      {
+        "id": "qa-edge-11",
+        "from": "paper",
+        "to": "rag",
+        "label": "另一个上下文实验",
+        "kind": "reported",
+        "reason": "固定MedCPT检索与Harrison首段。",
+        "evidenceIds": [
+          "qa-rag-method"
+        ]
+      },
+      {
+        "id": "qa-edge-12",
+        "from": "rag",
+        "to": "accuracy",
+        "label": "可能退化",
+        "kind": "reported",
+        "reason": "本文固定RAG变化−10.3至＋1.9点。",
+        "evidenceIds": [
+          "qa-rag-result"
+        ]
+      },
+      {
+        "id": "qa-edge-13",
+        "from": "accuracy",
+        "to": "taxonomy",
+        "label": "按任务和系统分层",
+        "kind": "reported",
+        "reason": "完整原图分类n与值；小类和差异提示。",
+        "evidenceIds": [
+          "qa-competencies",
+          "qa-value-mismatch"
+        ]
+      },
+      {
+        "id": "qa-edge-14",
+        "from": "benchmark",
+        "to": "ablation",
+        "label": "不同消融条件",
+        "kind": "reported",
+        "reason": "全题共享固定句不同于主干扰条件。",
+        "evidenceIds": [
+          "qa-ablations"
+        ]
+      },
+      {
+        "id": "qa-edge-15",
+        "from": "paper",
+        "to": "limits",
+        "label": "外推有边界",
+        "kind": "reported",
+        "reason": "选择题不等于患者结局，机制未测试。",
+        "evidenceIds": [
+          "qa-boundaries"
+        ]
+      },
+      {
+        "id": "qa-edge-16",
+        "from": "nonliteral",
+        "to": "mentalhealth",
+        "label": "区分修辞与患者状态",
+        "kind": "curated",
+        "reason": "本站方法建议，不是原文测试MentalHealthBench。",
+        "evidenceIds": [
+          "qa-cases",
+          "qa-boundaries"
+        ]
+      },
+      {
+        "id": "qa-edge-17",
+        "from": "baseline",
+        "to": "healthbench",
+        "label": "增加配对干扰测试",
+        "kind": "curated",
+        "reason": "本站将同事实干扰设计作为HealthBench方法启发，未被本文验证。",
+        "evidenceIds": [
+          "qa-design",
+          "qa-boundaries"
+        ]
+      }
+    ]
+  },
+  "readerTranslationMode": "page",
+  "readerReview": {
+    "status": "ready",
+    "sourceSha256": "deca73f36d3266471981062b55a3453573c967ea09cf89bb8d4bd11218d0a599",
+    "contentSha256": "1f8d6757700e269f75c55471ba8b1529436e7d80ea497b4052e822186303f651",
+    "translationMode": "page",
+    "reviewedAt": "2026-10-18",
+    "referenceHandling": "original-bibliography"
+  }
+}

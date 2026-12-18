@@ -1,0 +1,404 @@
+{
+  "intro": [],
+  "sections": [
+    {
+      "id": "opening",
+      "title": "引言",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "吕坤观察AI医疗的第200天"
+        },
+        {
+          "type": "paragraph",
+          "text": "2016年，AlphaGo击败李世石，人工智能迎来了新一轮技术浪潮。同年，曾任浙大二院泌尿外科医生的薛翀离开医院，创办全诊医学。"
+        },
+        {
+          "type": "paragraph",
+          "text": "六年后，ChatGPT诞生。彼时的全诊医学刚刚经历融资受挫，被迫收缩业务，仅保留一支约10人的团队继续探索AI。"
+        },
+        {
+          "type": "paragraph",
+          "text": "两次AI技术浪潮，同一家医疗创业公司，却迎来了截然不同的发展机遇。"
+        },
+        {
+          "type": "paragraph",
+          "text": "创新医疗年报中，全诊医学2025年签约合同金额达到4496万元；今年1月，36氪报道其2026年签约合同额有望达到1.5亿元。"
+        },
+        {
+          "type": "paragraph",
+          "text": "AI写病历到底是不是门好生意？全诊医学会不会像美国Abridge公司一样达到百亿估值？"
+        }
+      ]
+    },
+    {
+      "id": "clinical-writing",
+      "title": "从辅助决策到病历书写",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "/blog/assets/quanzhen-medical-ai-scribing/image-136.png",
+          "width": 1080,
+          "height": 1920,
+          "alt": "原文配图 · 第2页"
+        },
+        {
+          "type": "paragraph",
+          "text": "为什么这一轮医疗AI浪潮中，率先获得商业验证的应用之一，是帮医生写病历？"
+        },
+        {
+          "type": "paragraph",
+          "text": "十年前，薛翀创业时的设想是打造一款医师助理，通过智能问诊、检查推荐及临床决策支持，提高基层医生的诊疗能力。"
+        },
+        {
+          "type": "paragraph",
+          "text": "但在实际推广过程中，他发现许多基层诊所甚至没有电子病历系统，医生很难在接诊时额外打开一套辅助诊疗软件。"
+        },
+        {
+          "type": "paragraph",
+          "text": "为了让AI真正进入临床，全诊医学不得不先做医疗信息化。"
+        },
+        {
+          "type": "paragraph",
+          "text": "在服务数千家基层诊所的过程中，团队又发现，相比辅助临床决策，医生使用更加频繁的功能是病历辅助录入。"
+        },
+        {
+          "type": "paragraph",
+          "text": "这个发现非常有意思。"
+        },
+        {
+          "type": "paragraph",
+          "text": "在医疗AI创业早期，我们很容易被辅助诊断、疑难病例分析等具有较高医学价值的场景吸引。"
+        },
+        {
+          "type": "paragraph",
+          "text": "但站在一名临床医生的角度，一天可能遇不到几个疑难病例，却要写几十份病历。"
+        },
+        {
+          "type": "paragraph",
+          "text": "对高年资医生而言，常见病的诊疗已经形成相对成熟的临床经验，重复性的文书工作反而持续占用着他们的时间。"
+        },
+        {
+          "type": "paragraph",
+          "text": "这也是为什么，在中美两个截然不同的医疗体系中，全诊医学与Abridge不约而同地选择了无感病历生成（Ambient Digital Scribing）。"
+        },
+        {
+          "type": "paragraph",
+          "text": "一项来自梅奥诊所的研究显示，332名初级保健医生使用Abridge后，每份病历的平均书写时间由5.11分钟下降至4.16分钟，降幅为18.6%。"
+        },
+        {
+          "type": "paragraph",
+          "text": "每份病历节约不到一分钟，放在一家每天接诊数千名患者的医疗机构中，便具有了可观的规模价值。"
+        },
+        {
+          "type": "paragraph",
+          "text": "更重要的是，病历连接着临床诊疗、患者管理、医疗编码、医保支付等后续环节。"
+        },
+        {
+          "type": "paragraph",
+          "text": "参与病历生成，也就意味着AI获得了进一步参与医疗工作流的机会。"
+        },
+        {
+          "type": "paragraph",
+          "text": "今年6月，Abridge发布统一医疗智能平台，将产品能力进一步拓展至临床决策支持、护理文书、患者摘要、医疗编码及医嘱等场景。"
+        },
+        {
+          "type": "paragraph",
+          "text": "全诊医学也在走一条相似的道路。"
+        },
+        {
+          "type": "image",
+          "src": "/blog/assets/quanzhen-medical-ai-scribing/image-167.png",
+          "width": 1080,
+          "height": 1920,
+          "alt": "原文配图 · 第4页"
+        },
+        {
+          "type": "paragraph",
+          "text": "不过，在山甲实验室今年对全诊通的持续测评中，我们发现了一个值得关注的产品特征。"
+        },
+        {
+          "type": "paragraph",
+          "text": "6月，全诊通的技术得分位列15款产品第三，临床专业得分却并列第十。"
+        },
+        {
+          "type": "paragraph",
+          "text": "11月，其正向要点得分率达到68.21%，位列医疗垂直组第一，但六次回答还是有4次没过安全门槛SG。"
+        },
+        {
+          "type": "paragraph",
+          "text": "全诊通能够生成一份非常优秀的临床辅助回答，却还需要提高这种能力的稳定性。"
+        },
+        {
+          "type": "paragraph",
+          "text": "今年12月，全诊团队联合医疗机构公开了中文无感病历质量评价框架CADS-Eval，也开始从事实一致性、幻觉、完整性等维度评价真实临床文书。"
+        },
+        {
+          "type": "paragraph",
+          "text": "对于一款主打医生生产力的产品，我认为未来尤其值得关注两个指标："
+        },
+        {
+          "type": "paragraph",
+          "text": "医生需要花多少时间审核AI生成的内容？又有多少内容需要重新修改？"
+        }
+      ]
+    },
+    {
+      "id": "workspace",
+      "title": "从HIS到Workspace",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "/blog/assets/quanzhen-medical-ai-scribing/image-181.png",
+          "width": 1080,
+          "height": 720,
+          "alt": "原文配图 · 第5页"
+        },
+        {
+          "type": "paragraph",
+          "text": "11 月，薛翀在南湖HIT 论坛上提出，未来医疗AI 的交互方式将逐渐从Copilot 走向Workspace。"
+        },
+        {
+          "type": "paragraph",
+          "text": "这可能是我在复盘全诊医学今年战略布局时，最感兴趣的一个观点。"
+        },
+        {
+          "type": "paragraph",
+          "text": "过去几十年，医疗信息化将医院的业务拆分为不同的信息系统：HIS、EMR、LIS、PACS……"
+        },
+        {
+          "type": "paragraph",
+          "text": "医生需要学习如何操作这些系统，再根据不同的临床任务寻找相应的功能。"
+        },
+        {
+          "type": "paragraph",
+          "text": "Copilot延续了这一交互方式，AI依附于既有信息系统，为医生提供病历书写、知识检索及诊疗辅助等功能。"
+        },
+        {
+          "type": "paragraph",
+          "text": "Workspace则提供了另一种可能：医生直接表达自己的工作目标，由AI调用不同的信息系统、知识库及专业技能，组织并完成任务。"
+        },
+        {
+          "type": "paragraph",
+          "text": "如果这一交互范式成立，医疗信息化产业的价值分配是否也会发生变化？"
+        },
+        {
+          "type": "paragraph",
+          "text": "谁掌握医生的主要工作界面，谁就有机会参与更多临床任务，并影响医院未来的软件采购。"
+        },
+        {
+          "type": "paragraph",
+          "text": "这也让我重新理解了全诊医学今年的诸多战略布局。"
+        },
+        {
+          "type": "image",
+          "src": "/blog/assets/quanzhen-medical-ai-scribing/image-203.png",
+          "width": 1080,
+          "height": 1920,
+          "alt": "原文配图 · 第7页"
+        },
+        {
+          "type": "paragraph",
+          "text": "5月，薛翀提出构建医院自主运转的AI神经网络；8月，全诊5.0引入Knowledge与Skills；9月提出多智能体协同；11月进一步提出医院自进化主权AI。"
+        },
+        {
+          "type": "paragraph",
+          "text": "从ClinMate、WorkMate、HealthMate三大工作台，到Data、Model、Stem Agent、Studio四大平台，全诊医学试图让医院及医生参与AI应用的创建、部署和迭代。"
+        },
+        {
+          "type": "paragraph",
+          "text": "这里还有一层非常重要的商业逻辑。"
+        },
+        {
+          "type": "paragraph",
+          "text": "中国医疗信息化行业长期面临个性化需求与规模化交付之间的矛盾。"
+        },
+        {
+          "type": "paragraph",
+          "text": "一家医院有几十个科室，每个科室又有不同的业务需求。过去，信息化企业需要投入大量研发及实施人员完成定制开发。"
+        },
+        {
+          "type": "paragraph",
+          "text": "假如未来医生可以通过自然语言创建专属Skills，医院信息科能够自主构建智能体，那么医疗AI企业的边际交付成本是否有机会下降？"
+        },
+        {
+          "type": "paragraph",
+          "text": "但传统医疗信息化厂商显然不会坐以待毙。"
+        },
+        {
+          "type": "image",
+          "src": "/blog/assets/quanzhen-medical-ai-scribing/image-213.png",
+          "width": 1080,
+          "height": 608,
+          "alt": "原文配图 · 第8页"
+        },
+        {
+          "type": "paragraph",
+          "text": "卫宁健康早在2023年就发布了医疗大模型WiNGPT，并持续迭代WiNEX Copilot。"
+        },
+        {
+          "type": "paragraph",
+          "text": "今年又成立AI医疗事业部，推出涵盖智能质控、重症专科、自然交互及医生数字分身等场景的产品体系。"
+        },
+        {
+          "type": "paragraph",
+          "text": "卫宁健康等企业已经拥有医院客户关系、系统接口、历史数据及大量业务规则积累，这些资源在AI时代依然具有价值。"
+        },
+        {
+          "type": "paragraph",
+          "text": "全诊医学的机会在于重新设计医生的工作方式，传统信息化厂商的优势则在于它们已经身处医生的工作环境之中。"
+        }
+      ]
+    },
+    {
+      "id": "business-model",
+      "title": "谁应该为医疗AI买单？",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "/blog/assets/quanzhen-medical-ai-scribing/image-236.png",
+          "width": 1080,
+          "height": 1920,
+          "alt": "原文配图 · 第10页"
+        },
+        {
+          "type": "paragraph",
+          "text": "在上一篇OpenEvidence的企业志中，我花了相当多的篇幅研究其医药商业化模式。"
+        },
+        {
+          "type": "paragraph",
+          "text": "而在今年1月接受36氪采访时，薛翀表达了另一种商业理念："
+        },
+        {
+          "type": "paragraph",
+          "text": "他更加重视直接使用者的付费意愿，药企付费可以成为业务的一部分，但不会成为核心商业模式。"
+        },
+        {
+          "type": "paragraph",
+          "text": "目前，全诊通Plus、Pro、Ultra会员的年度价格分别为699元、1999元及2999元。"
+        },
+        {
+          "type": "paragraph",
+          "text": "面对蚂蚁阿福等免费医疗AI产品，以及不断进化的ChatGPT、Claude，国内医生究竟愿意为专业医疗AI软件支付多少费用？"
+        },
+        {
+          "type": "paragraph",
+          "text": "这一问题还需要市场验证。"
+        },
+        {
+          "type": "paragraph",
+          "text": "相比之下，医院采购已经成为全诊医学较为明确的商业基本盘。"
+        },
+        {
+          "type": "paragraph",
+          "text": "2025年，常州市第一人民医院分别采购基础大模型与训推算力平台、医疗AI服务与研发平台，两笔订单合计898.6万元。"
+        },
+        {
+          "type": "paragraph",
+          "text": "从病历书写到质控、编码、算力及研发平台，全诊医学正在进入医院更广泛的采购预算。"
+        },
+        {
+          "type": "paragraph",
+          "text": "但一家企业获得1亿元合同，与一家企业拥有1亿元ARR，其商业质量可能存在很大差异。"
+        },
+        {
+          "type": "paragraph",
+          "text": "如果每个订单仍然需要大量定制开发、现场实施和多年维护，生成式AI或许只是给传统医疗信息化行业带来了新一轮采购需求。"
+        },
+        {
+          "type": "paragraph",
+          "text": "除此之外，在本次调研中，我还发现了一个非常值得关注的医药产业合作案例——好医生这也是我为什么更加关注全诊医学的平台化战略。"
+        },
+        {
+          "type": "paragraph",
+          "text": "集团。"
+        },
+        {
+          "type": "image",
+          "src": "/blog/assets/quanzhen-medical-ai-scribing/image-265.png",
+          "width": 1080,
+          "height": 720,
+          "alt": "原文配图 · 第12页"
+        },
+        {
+          "type": "paragraph",
+          "text": "2025年7月，好医生相关产业资本向全诊医学增资2500万元。"
+        },
+        {
+          "type": "paragraph",
+          "text": "与此同时，全诊医学将其持有的杭州好医生全诊80%股权作价1500万元，用于认购好医生云医疗的股份。"
+        },
+        {
+          "type": "paragraph",
+          "text": "双方已经建立了相当深入的资本及业务合作关系。"
+        },
+        {
+          "type": "paragraph",
+          "text": "根据好医生云医疗今年4月向港交所递交的上市申请文件，其2025年营业收入达到38.23亿元，其中79.2%来自药品直供及分销服务，仅自有品牌药品业务就贡献了53%的收入。"
+        },
+        {
+          "type": "paragraph",
+          "text": "一家以医药业务为主要收入来源的企业，为什么要布局医疗AI？"
+        },
+        {
+          "type": "paragraph",
+          "text": "我们不妨站在好医生集团经营者的角度思考。"
+        },
+        {
+          "type": "paragraph",
+          "text": "药品采购是基层诊所经营的一部分，而诊疗才是医生每天开展的核心工作。"
+        },
+        {
+          "type": "paragraph",
+          "text": "如果能够通过AI病历、临床决策支持及云HIS等产品进入诊所日常工作流，企业便有机会与原有客户建立更加深入的连接。"
+        },
+        {
+          "type": "paragraph",
+          "text": "截至今年4月6日，AI好医生诊疗支持系统已覆盖8500多家基层医疗机构，累计生成病历超过2800万份，获得超过3500份客户订单，合同金额超过910万元。"
+        },
+        {
+          "type": "paragraph",
+          "text": "这些数据属于好医生云医疗披露的经营成果，尚无充分证据表明双方已通过药品广告或处方营销获得相关AI收入。"
+        },
+        {
+          "type": "paragraph",
+          "text": "但这一合作让我看到了AI时代医药商业化的另一种可能。"
+        },
+        {
+          "type": "paragraph",
+          "text": "OpenEvidence通过医学知识与循证服务连接医生；好医生与全诊医学的合作，则尝试将临床AI工作流与既有医药产业网络结合。"
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "写在最后",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "/blog/assets/quanzhen-medical-ai-scribing/image-277.png",
+          "width": 1080,
+          "height": 720,
+          "alt": "原文配图 · 第13页"
+        },
+        {
+          "type": "paragraph",
+          "text": "十年前，全诊医学从基层医疗起步；生成式AI时代，它进入大型公立医院；如今，又借助医药产业合作重新回到了基层。"
+        },
+        {
+          "type": "paragraph",
+          "text": "这段创业历程让我想到，技术进步的时间很难预测，真实需求却可以通过长期的实践不断被发现。"
+        },
+        {
+          "type": "paragraph",
+          "text": "全诊医学过去十年的积累，让它有机会抓住这一轮生成式AI浪潮。"
+        },
+        {
+          "type": "paragraph",
+          "text": "但下一阶段，它仍然需要证明，AI能否改变中国医疗信息化行业长期以来的经营模式。"
+        }
+      ]
+    }
+  ],
+  "pdf": "/blog/assets/quanzhen-medical-ai-scribing/original.pdf"
+}
