@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import {SITE_ORIGIN,SITE_NAME,SITE_DESCRIPTION} from '@/lib/seo';
+import {SITE_ORIGIN,SITE_DESCRIPTION} from '@/lib/seo';
 import './globals.css';
 import './ui-polish.css';
 import './experience.css';
@@ -13,7 +13,7 @@ import {ReadingTools} from '@/components/reading-tools';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
-  title: {default: SITE_NAME + ' | AI医疗第三方测评与研究', template:'%s · 山甲实验室'},
+  title: {default: '山甲实验室', template:'%s · 山甲实验室'},
   description: SITE_DESCRIPTION,
   icons: { icon: { url: '/assets/pangolin-tab-icon.png', type: 'image/png', sizes: '64x64' }, shortcut: '/assets/pangolin-tab-icon.png' },
 };
