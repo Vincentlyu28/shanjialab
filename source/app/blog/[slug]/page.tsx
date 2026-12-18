@@ -9,11 +9,11 @@ import {blogArticles,findBlogArticle,type BlogArticle} from '@/lib/blog-content'
 import '@/components/blog.css';
 
 type Props={params:Promise<{slug:string}>};
-const origin='https://www.shanjialab.com';
+import {SITE_ORIGIN as origin,SITE_NAME} from '@/lib/seo';
 export function generateStaticParams(){return blogArticles.map(post=>({slug:post.slug}));}
 export async function generateMetadata({params}:Props):Promise<Metadata>{
   const post=findBlogArticle((await params).slug);if(!post)return{title:'文章未找到'};
-  return {title:post.series+'｜'+post.title,description:post.excerpt,alternates:{canonical:origin+blogHref(post.slug)},openGraph:{type:'article',title:post.series+'｜'+post.title,description:post.excerpt,url:origin+blogHref(post.slug),publishedTime:post.publishedAt,modifiedTime:post.updatedAt,authors:[post.author],images:[{url:origin+post.cover,width:post.coverWidth,height:post.coverHeight,alt:post.coverAlt}]}};
+  return {title:post.series+'｜'+post.title,description:post.excerpt,alternates:{canonical:origin+blogHref(post.slug)},openGraph:{type:'article',siteName:SITE_NAME,locale:'zh_CN',title:post.series+'｜'+post.title,description:post.excerpt,url:origin+blogHref(post.slug),publishedTime:post.publishedAt,modifiedTime:post.updatedAt,authors:[post.author],images:[{url:origin+post.cover,width:post.coverWidth,height:post.coverHeight,alt:post.coverAlt}]}};
 }
 function Contents({post}:{post:BlogArticle}){
   if(post.sections)return <>{post.sections.map(section=><a href={'#'+section.id} key={section.id}>{section.title}</a>)}</>;

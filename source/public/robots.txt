@@ -1,0 +1,8 @@
+# Public research and evaluation pages may be crawled.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.shanjialab.com/sitemap.xml

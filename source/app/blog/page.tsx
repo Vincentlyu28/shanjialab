@@ -1,3 +1,4 @@
+import {siteUrl} from '@/lib/seo';
 
 import {sitePath} from '@/lib/site-path';
 import type {Metadata} from 'next';
@@ -7,7 +8,7 @@ import {BlogFeature} from '@/components/blog-feature';
 import {blogPosts,featuredBlogPosts,blogDate,blogHref} from '@/lib/blog';
 import '@/components/blog.css';
 
-export const metadata:Metadata={title:'博客',description:'山甲实验室的官方文章、访谈与思考。记录医疗 AI 的实践、判断与边界。'};
+export const metadata:Metadata={alternates: {canonical: siteUrl('/blog/')}, title:'博客',description:'山甲实验室的官方文章、访谈与思考。记录医疗 AI 的实践、判断与边界。'};
 export default function BlogPage(){
   const featured=featuredBlogPosts[0]||blogPosts[0];
   return <><SiteHeader active="blog"/><main id="main" className="blog-index" tabIndex={-1}>

@@ -2,6 +2,8 @@
 from pathlib import Path
 from urllib.parse import urlsplit, unquote, urljoin
 from html.parser import HTMLParser
+from xml.etree import ElementTree as ET
+import json
 root = Path(__file__).resolve().parents[1] / 'source/out'
 prefix = '/'
 bad = set()
@@ -28,6 +30,44 @@ assert all(f.stat().st_size < 100_000_000 for f in root.rglob('*') if f.is_file(
 for page in pages:
     current='https://local.invalid'+prefix+page.relative_to(root).as_posix()
     Check().feed(page.read_text())
+# Verify SEO artifacts before the workflow can publish.
+origin = 'https://www.shanjialab.com'
+robots = (root/'robots.txt').read_text()
+assert 'User-agent: OAI-SearchBot' in robots and 'Sitemap: '+origin+'/sitemap.xml' in robots
+ns = {'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+sitemap = ET.parse(root/'sitemap.xml')
+urls = [node.text for node in sitemap.findall('s:url/s:loc', ns)]
+expected = {origin+'/' + (section+'/' if section else '') for section in ['', 'evaluations', 'hospital', 'blog', 'papers']}
+expected.update(origin+'/blog/'+p.parent.name+'/' for p in (root/'blog').glob('*/index.html'))
+assert set(urls) == expected and len(urls) == len(expected), ('Sitemap URL mismatch', urls, sorted(expected))
+class SEO(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.canonicals = []
+        self.ld = []
+        self.in_ld = False
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'link' and 'canonical' in attrs.get('rel','').split():
+            self.canonicals.append(attrs.get('href'))
+        if tag == 'script' and attrs.get('type') == 'application/ld+json':
+            self.in_ld = True
+            self.ld.append('')
+    def handle_data(self, data):
+        if self.in_ld:
+            self.ld[-1] += data
+    def handle_endtag(self, tag):
+        if tag == 'script':
+            self.in_ld = False
+for url in urls:
+    file = root / unquote(urlsplit(url).path).lstrip('/') / 'index.html'
+    seo = SEO()
+    seo.feed(file.read_text())
+    assert seo.canonicals == [url], (file, seo.canonicals, url)
+    if url == origin+'/':
+        types = {json.loads(data).get('@type') for data in seo.ld}
+        assert {'Organization','WebSite'} <= types, types
+print(len(urls), 'SEO URLs verified, canonical and sitemap consistent')
 for pair in sorted(bad): print(*pair)
 print(len(pages),'pages,',len(checked),'targets,',len(bad),'errors')
 raise SystemExit(bool(bad))
