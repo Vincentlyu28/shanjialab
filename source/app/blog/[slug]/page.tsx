@@ -9,7 +9,7 @@ import {blogArticles,findBlogArticle,type BlogArticle} from '@/lib/blog-content'
 import '@/components/blog.css';
 
 type Props={params:Promise<{slug:string}>};
-const origin='https://vincentlyu28.github.io/shanjialab';
+const origin='https://www.shanjialab.com';
 export function generateStaticParams(){return blogArticles.map(post=>({slug:post.slug}));}
 export async function generateMetadata({params}:Props):Promise<Metadata>{
   const post=findBlogArticle((await params).slug);if(!post)return{title:'文章未找到'};

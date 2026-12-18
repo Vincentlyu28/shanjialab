@@ -12,7 +12,7 @@
   --brand-rule: #d8e3ec;
   --brand-selected: #e1edf9;
   --brand-focus: #2666b7;
-  --brand-white-light: linear-gradient(180deg,#ffffff19 0%,#ffffff38 36%,#fff 100%),url('/shanjialab/assets/home-white-window-light.webp');
+  --brand-white-light: linear-gradient(180deg,#ffffff19 0%,#ffffff38 36%,#fff 100%),url('/assets/home-white-window-light.webp');
   --primary: var(--brand-accent);
   --primary-foreground: #fff;
   --ring: var(--brand-focus);
@@ -144,7 +144,7 @@ html{min-height:100%}
 body {
   min-height:100vh;
   background-color:#fff;
-  background-image:linear-gradient(180deg,#ffffff16 0%,#ffffff35 35%,#ffffff86 100%),url('/shanjialab/assets/home-white-window-light.webp');
+  background-image:linear-gradient(180deg,#ffffff16 0%,#ffffff35 35%,#ffffff86 100%),url('/assets/home-white-window-light.webp');
   background-size:100% 100%,cover;
   background-position:top center,center 42%;
   background-attachment:fixed;
@@ -225,7 +225,7 @@ body.bench-emergency[data-bench-ui] .workflow button[aria-pressed=true] :is(stro
 /* Legacy emergency entry loads a second stylesheet after the common bundle. */
 body.bench-emergency[data-bench-ui] {
   background-color:#fff;
-  background-image:linear-gradient(180deg,#ffffff16 0%,#ffffff35 35%,#ffffff86 100%),url('/shanjialab/assets/home-white-window-light.webp');
+  background-image:linear-gradient(180deg,#ffffff16 0%,#ffffff35 35%,#ffffff86 100%),url('/assets/home-white-window-light.webp');
   background-repeat:no-repeat;background-size:cover;background-position:center 43%;background-attachment:fixed
 }
 body .garden-atlas[data-home-theme=white].garden-atlas{background:transparent}

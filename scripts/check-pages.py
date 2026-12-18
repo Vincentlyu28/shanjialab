@@ -3,7 +3,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, unquote, urljoin
 from html.parser import HTMLParser
 root = Path(__file__).resolve().parents[1] / 'source/out'
-prefix = '/shanjialab/'
+prefix = '/'
 bad = set()
 checked = set()
 class Check(HTMLParser):

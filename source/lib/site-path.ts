@@ -3,10 +3,10 @@ export const originalSources: Record<string,string> = {
   "oaip-healthcare-ai-sandbox-2026": "https://ai.utah.gov/",
   "flu-risk-communication-2026": "https://www.nature.com/articles/s41562-026-02603-4"
 };
-// Next Link already handles basePath. Native attributes and fetch need it explicitly.
+// Keep external source substitutions for images and downloads not included in the public build.
 export function sitePath<T>(value:T):T {
-  if(typeof value !== 'string' || !/^\/(?!\/|shanjialab(?:\/|$))/.test(value)) return value;
+  if(typeof value !== 'string' || !/^\/(?!\/)/.test(value)) return value;
   const id=value.split('/')[3];
   if(value.startsWith('/papers/assets/') && Object.hasOwn(originalSources,id)) return originalSources[id] as T;
-  return ('/shanjialab'+value) as T;
+  return value;
 }
