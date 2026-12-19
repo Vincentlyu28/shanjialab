@@ -42,6 +42,8 @@ class Content(HTMLParser):
         a = dict(attrs)
         if tag == "meta" and a.get("name") == "description":
             self.parts.append(("description", a.get("content", "")))
+        if tag == "link" and "icon" in a.get("rel", "").lower().split():
+            self.parts.append(("icon", a.get("href", ""), a.get("sizes", "")))
         if tag in ("a", "img", "iframe"):
             value = a.get("href" if tag == "a" else "src", "")
             if value and not value.startswith(("#", "/_next/")):
@@ -81,6 +83,14 @@ def manifest(out):
         digest = hashlib.sha256(json.dumps(parser.parts, ensure_ascii=False, separators=(",", ":")).encode())
         # Capture published datasets used by interactive pages even if the
         # initial rendered HTML is unchanged.
+        if path == "/":
+            # A refreshed icon at a stable URL should also prompt a homepage recrawl.
+            for asset in ("favicon.ico", "favicon-96.png", "assets/shanjia-logo-search.png"):
+                target = out / asset
+                if target.is_file():
+                    digest.update(asset.encode())
+                    digest.update(b"\0")
+                    digest.update(target.read_bytes())
         if path in ("/", "/evaluations/"):
             add_data(digest, list((REPO / "source/lib/generated").rglob("*")) +
                      list((out / "data/lab-results").rglob("*")))
@@ -160,6 +170,9 @@ def self_test():
     p.feed('<p class="one">Text</p><script>build123</script>')
     q.feed('<p class="two">Text</p><script>build456</script>')
     assert p.parts == q.parts
+    p.feed('<link rel="icon" href="/favicon.ico">')
+    assert p.parts != q.parts
+
     try:
         canonical("https://example.org/")
     except ValueError:

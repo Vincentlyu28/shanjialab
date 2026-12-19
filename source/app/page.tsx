@@ -19,7 +19,7 @@ const organization = {
   name: '山甲实验室',
   alternateName: ['Shanjia Lab'],
   url: SITE_ORIGIN+'/',
-  logo: siteUrl('/assets/pangolin-tab-icon.png'),
+  logo: siteUrl('/assets/shanjia-logo-search.png'),
   description: SITE_DESCRIPTION,
 };
 const website = {

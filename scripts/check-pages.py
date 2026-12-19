@@ -4,6 +4,7 @@ from urllib.parse import urlsplit, unquote, urljoin
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
 import json
+import struct
 root = Path(__file__).resolve().parents[1] / 'source/out'
 prefix = '/'
 bad = set()
@@ -50,14 +51,25 @@ urls = [node.text for node in sitemap.findall('s:url/s:loc', ns)]
 expected = {origin+'/' + (section+'/' if section else '') for section in ['', 'evaluations', 'hospital', 'blog', 'papers']}
 expected.update(origin+'/blog/'+p.parent.name+'/' for p in (root/'blog').glob('*/index.html'))
 assert set(urls) == expected and len(urls) == len(expected), ('Sitemap URL mismatch', urls, sorted(expected))
+# Protect both the conventional favicon path and the square logo used in metadata.
+ico = (root/'favicon.ico').read_bytes()
+reserved, image_type, count = struct.unpack_from("<HHH", ico)
+assert (reserved, image_type, count) == (0, 1, 5)
+assert {(ico[6 + 16*i], ico[7 + 16*i]) for i in range(count)} == {(16,16),(24,24),(32,32),(48,48),(64,64)}
+for icon_path, size in [('favicon-96.png', 96), ('assets/shanjia-logo-search.png', 256)]:
+    data = (root/icon_path).read_bytes()
+    assert data[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack_from('>II', data, 16) == (size, size), icon_path
 class SEO(HTMLParser):
     def __init__(self):
         super().__init__()
         self.canonicals = []
+        self.icons = set()
         self.ld = []
         self.in_ld = False
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == 'link' and 'icon' in attrs.get('rel','').split():
+            self.icons.add(attrs.get('href'))
         if tag == 'link' and 'canonical' in attrs.get('rel','').split():
             self.canonicals.append(attrs.get('href'))
         if tag == 'script' and attrs.get('type') == 'application/ld+json':
@@ -74,9 +86,12 @@ for url in urls:
     seo = SEO()
     seo.feed(file.read_text())
     assert seo.canonicals == [url], (file, seo.canonicals, url)
+    assert {"/favicon.ico", "/favicon-96.png"} <= seo.icons, (file, seo.icons)
     if url == origin+'/':
         types = {json.loads(data).get('@type') for data in seo.ld}
         assert {'Organization','WebSite'} <= types, types
+        org = next(d for d in map(json.loads, seo.ld) if d.get('@type') == 'Organization')
+        assert org['logo'] == origin+'/assets/shanjia-logo-search.png'
 print(len(urls), 'SEO URLs verified, canonical and sitemap consistent')
 for pair in sorted(bad): print(*pair)
 print(len(pages),'pages,',len(checked),'targets,',len(bad),'errors')
