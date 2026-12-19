@@ -52,16 +52,22 @@ const footerResources = [
   { href: '/hospital/', label: '山甲医院' },
 ] as const;
 
-export function SiteFooter({home=false}:{home?:boolean}={}) {
+export function SiteFooter(_props: {home?:boolean} = {}) {
   const {locale,tr}=useSiteLanguage();
 
   return (
     <footer className="site-footer lab-footer" data-theme="monochrome">
+      <svg className="lab-footer-fuji" viewBox="0 0 440 128" fill="none" aria-hidden="true" focusable="false">
+        <path className="lab-fuji-ridge" d="M4 119c15-2 24-4 39-7 19-5 29-9 43-17l20-12c12-10 20-16 34-31l12-16c10-12 20-23 34-26 10-3 16 0 26-1l12 1 12-1c11 2 20 14 30 26l18 22c15 16 22 19 35 27 22 13 48 20 72 27l19 4 24 3"/>
+        <path className="lab-fuji-trace" d="M9 121c39-7 66-17 106-42m11-9c22-21 38-49 60-57l12-1 22 1 16-1c8 2 14 8 20 15m13 14c17 22 28 29 44 40 21 14 41 19 63 25m10 3c18 5 29 6 43 9"/>
+        <path className="lab-fuji-snow" d="M163 27c5 2 9 1 14 5l6-2 8-6 8 6 8 10 6-2 8-8 4 3 8 2 7-4 7-6m-94 16 12-7 8-1m65-2 8 3 6-1 8 4"/>
+        <path className="lab-fuji-hatch" d="M160 42l-17 15m24-14-25 27m34-28-16 20m28-21-14 17m25-13-7 10m45-13 13 16m-4-17 15 22m-8-22 23 27m-10-13 18 17m-3-7 14 10m-170-8-17 10m-10 5-18 11m208-12 15 9m12 2 26 10"/>
+        <path className="lab-fuji-ground" d="M13 124c26-1 44-5 71-12m14-4 17-7m204 5 25 7m13 3c24 6 39 7 60 8"/>
+      </svg>
       <div className="lab-footer-grid">
         <section className="lab-footer-brand" aria-labelledby="footer-brand-title">
-          <p className="lab-footer-kicker">PANGOLIN LAB</p>
-          <h2 id="footer-brand-title">{(home ? tr("让每一次判断，都能回到证据。") : tr("山甲实验室"))}</h2>
-          <p className="lab-footer-summary">独立医疗 AI 评测与研究。看测评、读论文，也看清结论的边界。</p>
+          <p className="lab-footer-kicker">PangolinLab</p>
+          <h2 id="footer-brand-title">{tr("穿三甲：打破壁垒，探寻AI与医疗的通路。")}</h2>
           <a className="lab-footer-cta" href={sitePath("/evaluations/")}><LibraryBig size={17} strokeWidth={1.7} aria-hidden="true"/>查看山甲测评</a>
         </section>
         <nav className="lab-footer-resources" aria-labelledby="footer-resources-title">
@@ -74,7 +80,7 @@ export function SiteFooter({home=false}:{home?:boolean}={}) {
             <div className="lab-footer-person">
               <p className="lab-footer-name">{tr("吕坤")} <span>Vincent</span></p>
               <nav className="lab-footer-social" aria-label={tr("社交平台")}>
-                <a href="https://mp.weixin.qq.com/s/8LKQrwdqJ7cQAg5C8cLGuA" target="_blank" rel="noopener noreferrer" aria-label={tr("公众号文章：和三甲医院医生聊了聊AI医疗")}>{tr("公众号文章")}</a>
+                <a href="https://mp.weixin.qq.com/s/8LKQrwdqJ7cQAg5C8cLGuA" target="_blank" rel="noopener noreferrer" aria-label={tr("微信公众号：和三甲医院医生聊了聊AI医疗")}>{tr("微信公众号")}</a>
                 <a href="https://weixin.qq.com/sph/A00Tx28MYf" target="_blank" rel="noopener noreferrer">{tr("视频号")}</a>
                 <a href="https://xhslink.com/o/8ktLWDa8sCw" target="_blank" rel="noopener noreferrer">{tr("小红书")}</a>
                 <a href="https://www.zhihu.com/people/7e2396a56887c8889d89085b291f2ea8" target="_blank" rel="noopener noreferrer">{tr("知乎")}</a>
@@ -83,10 +89,6 @@ export function SiteFooter({home=false}:{home?:boolean}={}) {
             </div>
           </div>
         </section>
-      </div>
-      <div className="lab-footer-strip">
-        <span>{tr("山甲实验室 · 医疗 AI 评测与研究")}</span>
-        <span>{tr("公开资料 · 个人学习")}</span>
       </div>
     </footer>
   );
