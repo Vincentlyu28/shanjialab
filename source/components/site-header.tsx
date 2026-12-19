@@ -7,7 +7,7 @@ import {sitePath} from '@/lib/site-path';
 import { useEffect, useRef, useState } from 'react';
 import { LibraryBig, FileText, QrCode, X } from 'lucide-react';
 
-export type SiteHeaderProps = { active?: 'home'|'blog'|'research'|'learning'|'papers'|'evaluations'|'hospital'|'none' };
+export type SiteHeaderProps = { active?: 'home'|'blog'|'research'|'learning'|'papers'|'evaluations'|'hospital'|'about'|'none' };
 export function ScaleMark({className = ''}: {className?: string}) {
   return <span className={'scale-mark ' + className} aria-hidden="true"><i/><i/><i/></span>;
 }
@@ -25,7 +25,7 @@ export function SiteHeader({ active = 'home' }: SiteHeaderProps) {
     window.addEventListener('scroll',onScroll,{passive:true});
     return()=>{observer.disconnect();window.removeEventListener('scroll',onScroll);if(frame)cancelAnimationFrame(frame);};
   },[]);
-  const section = active === 'evaluations' ? 'evaluations' : active === 'blog' ? 'blog' : active === 'home' ? 'home' : active === 'papers' ? 'papers' : active === 'hospital' ? 'hospital' : active === 'none' ? 'none' : active === 'research' || active === 'learning' ? 'learning' : 'none';
+  const section = active === 'evaluations' ? 'evaluations' : active === 'blog' ? 'blog' : active === 'home' ? 'home' : active === 'papers' ? 'papers' : active === 'hospital' ? 'hospital' : active === 'about' ? 'about' : active === 'none' ? 'none' : active === 'research' || active === 'learning' ? 'learning' : 'none';
   return <>
     <a className="skip-link" href="#main">{tr("跳到主要内容")}</a>
     <header ref={headerRef} className="site-header" data-brand="research">
@@ -39,6 +39,7 @@ export function SiteHeader({ active = 'home' }: SiteHeaderProps) {
           <a href={sitePath("/hospital/")} aria-current={section === 'hospital' ? 'page' : undefined}>{tr("山甲医院")}</a>
           <a href={sitePath("/blog/")} aria-current={section === 'blog' ? 'page' : undefined}>{tr("山甲博客")}</a>
           <a href={sitePath("/papers/")} aria-current={section === 'papers' ? 'page' : undefined}>{tr("论文精读")}</a>
+          <a href={sitePath("/about/")} aria-current={section === 'about' ? 'page' : undefined}>{tr("关于我们")}</a>
         </nav>
         <div className="header-account"><SiteLanguageSwitch/></div>
       </div>
@@ -50,6 +51,7 @@ const footerResources = [
   { href: '/papers/', label: '论文研读' },
   { href: '/blog/', label: '博客' },
   { href: '/hospital/', label: '山甲医院' },
+  { href: '/about/', label: '关于我们' },
 ] as const;
 
 export function SiteFooter(_props: {home?:boolean} = {}) {
@@ -72,7 +74,7 @@ export function SiteFooter(_props: {home?:boolean} = {}) {
         </section>
         <nav className="lab-footer-resources" aria-labelledby="footer-resources-title">
           <h2 id="footer-resources-title">{tr("研究入口")}</h2>
-          <ul>{footerResources.map(({href, label}) => <li key={href}><a href={sitePath(href)}>{label}</a></li>)}</ul>
+          <ul>{footerResources.map(({href, label}) => <li key={href}><a href={sitePath(href)}>{label==="关于我们"?tr(label):label}</a></li>)}</ul>
         </nav>
         <section className="lab-footer-contact" id="contact" aria-labelledby="footer-contact-title">
           <h2 id="footer-contact-title">{tr("联系山甲")}</h2>

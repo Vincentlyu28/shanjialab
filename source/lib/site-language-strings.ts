@@ -1,4 +1,5 @@
 const english:Readonly<Record<string,string>> = {
+  "关于我们": "About us",
   "讯飞医疗：延续十年的AI医疗梦想": "iFLYTEK Healthcare: A Decade-Long Vision for Healthcare AI",
   "从智医助理到讯飞晓医，结合六批患者端实测，回顾讯飞医疗十年的产品演进、家庭健康布局与商业化探索。": "From AI clinical assistance to the Xiaoyi app, we look back at a decade of product development, family health services and commercialization, drawing on six batches of independent patient-facing tests.",
   "讯飞医疗企业志原封面：2026 科大讯飞全球 1024 开发者节": "Original cover photo from the 2026 iFLYTEK Global 1024 Developer Festival",

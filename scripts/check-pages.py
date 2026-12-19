@@ -34,9 +34,16 @@ for file in previews:
     assert set(record) == {"sample_id", "track", "product_id", "specialty", "run", "prompt_preview", "answer_preview"}
     assert all(isinstance(record[k], str) and 1 <= len(record[k]) <= 96 for k in ("prompt_preview", "answer_preview"))
 print("Protected evaluation assets: 210 previews, no full-text files")
-for section in ['','papers','blog','hospital','evaluations']:
+for section in ['','papers','blog','hospital','evaluations','about']:
     assert (root/section/'index.html').is_file(),section
 assert len(list((root/'blog').glob('*/index.html')))>=3
+about = (root/'about/index.html').read_text()
+assert all(text in about for text in ('庞俊杰', '吕坤', '山甲医生', '/assets/about/fuji-street.webp'))
+assert '首次联系请勿发送可识别患者身份的资料。' not in about
+for file in ('vincent-lyu.webp', 'junjie-pang.webp', 'fuji-street.webp'):
+    assert (root/'assets/about'/file).is_file(), file
+assert (root/'assets/vincent-wechat.webp').is_file()
+
 assert all(f.stat().st_size < 100_000_000 for f in root.rglob('*') if f.is_file())
 for page in pages:
     current='https://local.invalid'+prefix+page.relative_to(root).as_posix()
@@ -48,7 +55,7 @@ assert 'User-agent: OAI-SearchBot' in robots and 'Sitemap: '+origin+'/sitemap.xm
 ns = {'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
 sitemap = ET.parse(root/'sitemap.xml')
 urls = [node.text for node in sitemap.findall('s:url/s:loc', ns)]
-expected = {origin+'/' + (section+'/' if section else '') for section in ['', 'evaluations', 'hospital', 'blog', 'papers']}
+expected = {origin+'/' + (section+'/' if section else '') for section in ['', 'evaluations', 'hospital', 'blog', 'papers', 'about']}
 expected.update(origin+'/blog/'+p.parent.name+'/' for p in (root/'blog').glob('*/index.html'))
 assert set(urls) == expected and len(urls) == len(expected), ('Sitemap URL mismatch', urls, sorted(expected))
 # Protect both the conventional favicon path and the square logo used in metadata.

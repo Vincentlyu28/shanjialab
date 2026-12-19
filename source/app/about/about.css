@@ -1,0 +1,116 @@
+.sj-about{--about-blue:#0037a4;--about-ink:#142840;--about-muted:#455b76;--about-rule:#d7e4f3;color:var(--about-ink);overflow:clip}
+.sj-about-shell{width:min(1120px,calc(100% - 72px));margin-inline:auto}
+.sj-about-hero{position:relative;border-bottom:1px solid var(--about-rule)}
+.sj-about-hero-inner{position:relative;padding-block:clamp(65px,9vw,124px) 32px;isolation:isolate}
+.sj-about-hero-copy{position:relative;z-index:1;max-width:690px}
+.sj-about-kicker{margin:0 0 17px;color:var(--about-blue);font-size:.72rem;line-height:1.4;font-weight:720;letter-spacing:.15em}
+.sj-about h1,.sj-about h2,.sj-about h3{margin:0;font-weight:680;text-wrap:balance}
+.sj-about h1{font-size:clamp(2.8rem,6vw,5.4rem);line-height:1.09;letter-spacing:-.055em}
+.sj-about h1 span{color:var(--about-blue)}
+.sj-about-lede{max-width:32rem;margin:24px 0 0;color:var(--about-muted);font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.8}
+.sj-about-actions{display:flex;flex-wrap:wrap;gap:12px 23px;align-items:center;margin-top:30px}
+.sj-about-button,.sj-about-textlink{display:inline-flex;align-items:center;gap:9px;color:var(--about-blue);font-size:.92rem;font-weight:670;text-decoration:none;min-height:44px}
+.sj-about-button{background:var(--about-blue);border:1px solid transparent;border-radius:8px;color:#fff!important;padding:10px 16px}
+.sj-about-button:hover{background:#0c4bb8}
+.sj-about-textlink:hover{text-decoration:underline;text-underline-offset:4px}
+.sj-about a:focus-visible,.sj-about summary:focus-visible{outline:2px solid #2b62bf;outline-offset:4px}
+.sj-about-art{position:absolute;pointer-events:none;z-index:-1;right:-2%;top:12%;width:min(48%,540px);display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.sj-about-art svg{width:100%;height:auto}
+.sj-about-art span{font-size:.69rem;font-weight:650;letter-spacing:.18em;color:#5778a5;margin-right:8%}
+.sj-about-metrics{border-top:1px solid var(--about-rule);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,3vw,28px);margin:clamp(54px,8vw,93px) 0 0;padding-top:24px}
+.sj-about-metrics div{display:flex;flex-direction:column-reverse;gap:5px;padding-left:20px;border-left:1px solid var(--about-rule)}
+.sj-about-metrics div:first-child{padding-left:0;border:0}
+.sj-about-metrics dd{margin:0;font-size:clamp(1.25rem,3vw,2.35rem);font-weight:720;line-height:1.12;letter-spacing:-.045em;color:var(--about-blue)}
+.sj-about-metrics dt,.sj-about-metrics-note{font-size:.82rem;line-height:1.5;color:var(--about-muted)}
+.sj-about-metrics-note{margin:15px 0 0;font-size:.75rem}
+.sj-about-section{padding-block:clamp(56px,8vw,96px);scroll-margin-top:85px}
+.sj-about h2{font-size:clamp(2rem,4vw,3.25rem);line-height:1.17;letter-spacing:-.045em}
+.sj-about-section-intro{font-size:1.06rem;color:var(--about-muted);line-height:1.75;max-width:48rem;margin:13px 0 0}
+.sj-about-founders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px;align-items:start}
+.sj-about-founder{background:#fff;border:1px solid var(--about-rule);border-radius:18px;min-width:0;overflow:hidden}
+.sj-about-portrait{height:clamp(245px,35vw,380px);position:relative;margin:0;overflow:hidden;background:#eef4fa;border-bottom:1px solid var(--about-rule)}
+.sj-about-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 21%}
+.sj-about-portrait.vincent-lyu img{width:100%;height:100%;object-fit:contain;object-position:center bottom;padding-top:16px}
+.sj-about-portrait.junjie-pang img{object-position:center 28%}
+.sj-about-bio{padding:clamp(20px,3vw,33px);color:var(--about-muted);line-height:1.75}
+.sj-about-bio .sj-about-kicker{margin-bottom:9px;letter-spacing:.09em}
+.sj-about-bio h3{display:flex;gap:7px 12px;flex-wrap:wrap;align-items:baseline;font-size:clamp(1.65rem,3vw,2.2rem);color:var(--about-ink);line-height:1.13}
+.sj-about-bio h3 span{font-size:.86rem;font-weight:520;color:var(--about-muted)}
+.sj-about-bio>p:not(.sj-about-kicker){margin:11px 0 0}
+.sj-about-bio p.sj-about-role{font-weight:650;color:var(--about-blue)}
+.sj-about-bio details{border-top:1px solid var(--about-rule);margin-top:20px;padding-top:9px}
+.sj-about-bio summary{color:var(--about-blue);cursor:pointer;font-weight:650;padding:8px 0}
+.sj-about-bio blockquote{margin:18px 0 0;padding:3px 0 3px 14px;border-left:3px solid #a4c4ed;color:var(--about-ink);font-weight:630}
+.sj-about-join{background:#eff5fc;border-top:1px solid var(--about-rule);scroll-margin-top:64px}
+.sj-about-ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:29px}
+.sj-about-ways article{background:#fff;border:1px solid var(--about-rule);border-radius:12px;padding:22px;min-width:0}
+.sj-about-ways article>span{color:var(--about-blue);font:650 .76rem/1.2 ui-monospace,monospace}
+.sj-about-ways h3{font-size:1.27rem;margin-top:9px}
+.sj-about-ways p{margin:7px 0 0;line-height:1.7;color:var(--about-muted)}
+@media(max-width:840px){.sj-about-shell{width:calc(100% - 48px)}.sj-about-art{width:48%;top:12%;opacity:.25}.sj-about h1{letter-spacing:-.04em}.sj-about-ways article{padding:17px}}
+@media(max-width:580px){.sj-about-shell{width:calc(100% - 36px)}.sj-about-hero-inner{padding-top:49px}.sj-about-art{right:-8%;top:8%;width:74%;opacity:.16}.sj-about-art span{display:none}.sj-about-lede{margin-top:16px}.sj-about-actions{margin-top:21px;gap:10px 16px}.sj-about-metrics{margin-top:44px;padding-top:14px}.sj-about-metrics div{padding-left:8px}.sj-about-metrics dt{font-size:.73rem}.sj-about-founders,.sj-about-ways{grid-template-columns:1fr;gap:14px}.sj-about-portrait{height:340px}}
+
+/* Two-column photo composition; the full image sits beside, not behind, the copy. */
+.sj-about-hero-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.96fr);gap:0 clamp(24px,5vw,65px);align-items:center}
+.sj-about h1{font-size:clamp(2.75rem,5.9vw,5rem)}
+html[lang=en] .sj-about h1{font-size:clamp(2.6rem,4.95vw,4.5rem)}
+.sj-about-art{position:static;pointer-events:auto;display:block;margin:0;width:auto;z-index:auto;opacity:1}
+.sj-about-art img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--about-rule);box-shadow:0 14px 38px #1c477619}
+.sj-about-art figcaption{text-align:right;color:var(--about-muted);font-size:.72rem;margin-top:7px}
+.sj-about-art figcaption a{color:inherit;text-underline-offset:3px}
+.sj-about-metrics,.sj-about-hero-inner>.sj-about-metrics-note{grid-column:1/-1}
+.sj-about-button{cursor:pointer}
+@media(max-width:850px){.sj-about-hero-inner{grid-template-columns:1fr;gap:26px;padding-top:55px}.sj-about-art{max-width:660px}.sj-about-metrics{margin-top:9px}.sj-about-hero-inner>.sj-about-metrics-note{margin-top:-12px}}
+@media(max-width:580px){.sj-about-hero-inner{padding-top:45px}.sj-about-art img{border-radius:10px}}
+
+/* About: a compact invitation, with distinct copy and scan steps. */
+.sj-about-wechat{border:1px solid #d8e5f6;border-radius:23px;padding:0;width:min(544px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:#fff;color:var(--about-ink);box-shadow:0 26px 80px #102c5350}
+.sj-about-wechat::backdrop{background:#11294c73;backdrop-filter:blur(6px)}
+.sj-about-wechat-body{padding:0}
+.sj-about-wechat-head{position:relative;padding:24px 26px 19px;background:#eff5ff;border-bottom:1px solid #e0eaf7}
+.sj-about-wechat-emblem{display:grid;place-items:center;width:38px;height:38px;margin-bottom:10px;border-radius:11px;background:#fff;color:var(--about-blue);box-shadow:0 1px 3px #31588d21}
+.sj-about-wechat-head .sj-about-kicker{margin:0 0 5px;font-size:.62rem;letter-spacing:.15em}
+.sj-about-wechat-head h2{font-size:clamp(1.5rem,5vw,1.95rem);text-wrap:balance;margin:0}
+.sj-about-wechat-head>p:last-child{color:var(--about-muted);font-size:.86rem;line-height:1.55;margin:7px 0 0}
+.sj-about-wechat-close{position:absolute;top:14px;right:15px;width:36px;height:36px;display:grid;place-items:center;border:1px solid #dce8f8;border-radius:50%;background:#fff;color:#285084;cursor:pointer}
+.sj-about-wechat-close:hover{background:#e4efff}
+.sj-about-wechat button:focus-visible,.sj-about-wechat input:focus-visible{outline:2px solid #2765c4;outline-offset:3px}
+.sj-about-wechat-steps{padding:18px 22px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:12px}
+.sj-about-wechat-step{border:1px solid #e1eaf6;border-radius:13px;padding:13px;min-width:0;background:#fbfdff}
+.sj-about-step-no{display:inline-grid;place-items:center;border-radius:50%;width:22px;height:22px;background:#e7f0ff;color:var(--about-blue);font:650 .65rem/1 ui-monospace,monospace;margin-bottom:5px}
+.sj-about-wechat-step h3{font-size:.98rem;line-height:1.35}
+.sj-about-wechat-step label{display:block;color:var(--about-muted);font-size:.76rem;line-height:1.4;margin:6px 0 9px}
+.sj-about-copy-row{display:flex;gap:6px}
+.sj-about-copy-row input{flex:1;min-width:0;color:var(--about-blue);font:inherit;font-weight:720;font-size:.9rem;padding:7px 8px;border:1px solid #ceddf0;border-radius:7px;background:#fff}
+.sj-about-copy-row button,.sj-about-qr-save{display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;padding:8px;border:1px solid #bfcfe6;border-radius:7px;color:var(--about-blue);font-size:.75rem;font-weight:660;background:#fff;cursor:pointer;text-decoration:none;min-height:37px}
+.sj-about-copy-row button:hover,.sj-about-qr-save:hover{background:#eaf2ff}
+.sj-about-copy-row button:active,.sj-about-qr-save:active{background:#dce9fc}
+.sj-about-copy-status{min-height:1.2em;margin:6px 0 0;color:var(--about-blue);font-size:.72rem}
+.sj-about-qr-tile{margin:7px 0 6px;display:grid;place-items:center;background:#fff;border:1px solid #e7eef8;border-radius:9px;min-height:145px}
+.sj-about-code{display:block;width:auto;height:138px;object-fit:contain}
+.sj-about-qr-save{display:flex;width:max-content;margin:0 auto}
+.sj-about-qr-tip{text-align:center;color:var(--about-muted);font-size:.72rem;line-height:1.5;margin:0;padding:13px 18px 17px}
+@media(max-width:480px){.sj-about-wechat-head{padding:16px 16px 13px}.sj-about-wechat-emblem{display:none}.sj-about-wechat-close{right:9px;top:9px}.sj-about-wechat-steps{padding:10px 12px 0;grid-template-columns:1fr;gap:8px}.sj-about-wechat-step{padding:9px 11px}.sj-about-step-no{vertical-align:middle;margin:0 4px 0 0}.sj-about-wechat-step h3{display:inline;vertical-align:middle}.sj-about-wechat-step label{margin-block:5px}.sj-about-copy-status{min-height:0}.sj-about-copy-status:empty{margin-top:0}.sj-about-wechat-scan{display:grid;grid-template-columns:24px 1fr auto;column-gap:4px;align-items:center}.sj-about-qr-tile{grid-column:1/-1;grid-row:2;margin:6px 0 1px}.sj-about-qr-save{grid-column:3;grid-row:1}.sj-about-qr-tip{padding:8px 12px 11px}}
+
+/* Same 4:5 matte and baseline for both original photos. The only adjustment is framing. */
+.sj-about .sj-about-portrait{
+  display:grid;place-items:center;
+  height:auto;padding:clamp(17px,2.2vw,27px) 12px;
+  background:#eef3f8;
+}
+.sj-about-portrait-frame{
+  position:relative;width:clamp(198px,23vw,246px);max-width:100%;
+  aspect-ratio:4 / 5;overflow:hidden;border-radius:13px;
+  background:#dad7d3;box-shadow:0 0 0 1px #182c4320;
+}
+.sj-about .sj-about-portrait.vincent-lyu img,
+.sj-about .sj-about-portrait.junjie-pang img{
+  position:absolute;display:block;max-width:none;height:auto;margin:0;padding:0;
+  left:50%;transform:translateX(-50%);border-radius:0;filter:none;
+}
+.sj-about .sj-about-portrait.vincent-lyu img{width:130%;top:5.5%}
+.sj-about .sj-about-portrait.junjie-pang img{width:100%;top:0}
+@media(max-width:700px){.sj-about-portrait-frame{width:min(214px,83%)}}
+
+/* The global reset removes the UA's dialog margin; restore two-axis centering in the top layer. */
+.sj-about .sj-about-wechat[open]{position:fixed;inset:0;margin:auto;max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);overscroll-behavior:contain}
