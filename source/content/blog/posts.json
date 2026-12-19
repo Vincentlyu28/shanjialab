@@ -1,5 +1,22 @@
 [
   {
+    "slug": "iflytek-healthcare-ai-company-profile",
+    "title": "讯飞医疗：延续十年的AI医疗梦想",
+    "series": "企业志",
+    "author": "山甲实验室",
+    "category": "企业志",
+    "publishedAt": "2026-12-19",
+    "updatedAt": "2026-12-19",
+    "featured": true,
+    "excerpt": "从智医助理到讯飞晓医，结合六批患者端实测，回顾讯飞医疗十年的产品演进、家庭健康布局与商业化探索。",
+    "cover": "/blog/assets/iflytek-healthcare-ai-company-profile/cover.webp",
+    "coverAlt": "讯飞医疗企业志原封面：2026 科大讯飞全球 1024 开发者节",
+    "coverWidth": 880,
+    "coverHeight": 495,
+    "source": "iflytek-healthcare-ai-company-profile.json",
+    "format": "structured"
+  },
+  {
     "slug": "future-doctor-ai-company-profile",
     "title": "未来医生：AI医疗的全生态玩家",
     "series": "企业志",
