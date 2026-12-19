@@ -809,7 +809,7 @@
     "updatedAt": "2026-12-16",
     "featured": true,
     "excerpt": "从病历书写到 Workspace，从医生付费到医院采购与医药产业合作，复盘全诊医学十年的产品选择与商业路径。",
-    "cover": "/blog/assets/quanzhen-medical-ai-scribing/image-18.png",
+    "cover": "/blog/assets/quanzhen-medical-ai-scribing/cover.webp",
     "coverAlt": "全诊医学企业志原文封面",
     "coverWidth": 1080,
     "coverHeight": 604,
@@ -1220,7 +1220,7 @@
     ],
     "pdf": "/blog/assets/quanzhen-medical-ai-scribing/original.pdf",
     "sourceHash": "d9fc064e64b6773c889980705fcf18dcdd92939ebe24ffe235f9f0d9df459f57",
-    "coverHash": "51ea87cf46fc8457b4ee21a1928626ee1101f55a658cd75bf92984c15352b937"
+    "coverHash": "491b9755989198d0d489e63865aa14042436e9f601bfd1c83242a9e44dd8595b"
   },
   {
     "slug": "doctors-day-2026",
