@@ -357,17 +357,17 @@ body .garden-atlas .site-header[data-brand=research][data-scrolled=true]{
    Fade them out toward the content instead of drawing a second navigation band. */
 body .site-header[data-brand=research]::before{
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
-  background:linear-gradient(180deg,#f5f9ffe0 0%,#f8fbffad 46%,#fff0 100%);
+  background:linear-gradient(180deg,#e4f0fbd9 0%,#e4f0fb82 58%,#fff0 100%);
   transition:opacity 250ms ease;
 }
 body .site-header[data-brand=research][data-scrolled=true]::before{opacity:1}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   body .site-header[data-brand=research][data-scrolled=true]::before{
-    background:linear-gradient(90deg,#eaf2fd80,#f7faff35 28%,#f7faff35 72%,#eaf2fd80);
-    -webkit-backdrop-filter:blur(16px) saturate(118%);
-    backdrop-filter:blur(16px) saturate(118%);
-    -webkit-mask-image:linear-gradient(#000 0%,#000 42%,transparent 100%);
-    mask-image:linear-gradient(#000 0%,#000 42%,transparent 100%);
+    background:#dcecff78;
+    -webkit-backdrop-filter:blur(24px) saturate(145%);
+    backdrop-filter:blur(24px) saturate(145%);
+    -webkit-mask-image:linear-gradient(#000 0%,#000 56%,transparent 100%);
+    mask-image:linear-gradient(#000 0%,#000 56%,transparent 100%);
   }
 }
 body .site-header[data-brand=research][data-scrolled=true]::after{opacity:0}
@@ -375,10 +375,13 @@ body .site-header[data-brand=research][data-scrolled=true] .site-header-inner{
   max-width:920px;width:calc(100% - 32px);column-gap:18px;padding-inline:24px;pointer-events:auto;z-index:1;
 }
 body .site-header[data-brand=research][data-scrolled=true] .site-header-inner::before{
-  opacity:1;background:#f8fbffde;border-color:#ffffffdc;
-  -webkit-backdrop-filter:blur(22px) saturate(130%);
-  backdrop-filter:blur(22px) saturate(130%);
-  box-shadow:0 8px 28px #244d781d,inset 0 1px 0 #ffffffe6;
+  opacity:1;background:#f0f7ff99;border-color:#ffffffe8;
+  -webkit-backdrop-filter:blur(26px) saturate(150%);
+  backdrop-filter:blur(26px) saturate(150%);
+  box-shadow:0 10px 30px #244d7828,inset 0 1px 0 #fff,inset 0 -1px 0 #78a8d529;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  body .site-header[data-brand=research][data-scrolled=true] .site-header-inner::before{background:#f0f7fff2}
 }
 body .site-header[data-brand=research][data-scrolled=true] .site-nav{gap:18px}
 @media(max-width:850px){
