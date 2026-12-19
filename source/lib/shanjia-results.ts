@@ -6,4 +6,4 @@ export interface ShanjiaProduct{id:string;name:string;clinical:number;technical:
 export interface ShanjiaTrackResults{modelCount:number;caseCount:number;roundCount:number;products:ShanjiaProduct[]}
 export interface ShanjiaResults{period:string;tracks:Record<ShanjiaSide,ShanjiaTrackResults>}
 export interface ShanjiaObservation{sample_id:string;id:string;specialty:string;run:string;sampling_batch:string;final_1A:'Pass'|'Fail';final_1B:'Pass'|'Fail';reviewed:boolean;formal_total:number}
-export interface ShanjiaPublicAnswer{sample_id:string;track:ShanjiaSide;product_id:string;specialty:string;run:string;prompt:string;answer:string}
+export interface ShanjiaPublicAnswer{sample_id:string;track:ShanjiaSide;product_id:string;specialty:string;run:string;prompt_preview:string;answer_preview:string}

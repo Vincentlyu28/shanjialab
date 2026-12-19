@@ -1,10 +1,9 @@
 'use client';
+
 import {useSiteLanguage} from '@/components/site-language';
 import {sitePath} from '@/lib/site-path';
-
-
 import {useEffect,useMemo,useRef,useState} from 'react';
-import {ArrowDown,ArrowUp,ArrowUpRight,ArrowRight,ChevronDown,Copy,Check,Download,Search,X,RefreshCw} from 'lucide-react';
+import {ArrowDown,ArrowUp,ArrowUpRight,ArrowRight,ChevronDown,Copy,Check,Download,LockKeyhole,Search,X,RefreshCw} from 'lucide-react';
 import {SiteHeader,SiteFooter} from './site-header';
 import {Dialog,DialogContent,DialogDescription,DialogTitle} from './ui/dialog';
 import results from '@/lib/generated/shanjia-results.json';
@@ -72,8 +71,58 @@ function SpeedChart({products,onInspect}:{products:ShanjiaProduct[];onInspect:In
   <p className="sj-chart-note"><span className="sj-point-key is-general"/>{tr("通用产品")} <span className="sj-point-key is-medical"/>{tr("医疗产品 · 悬停或选择配置读数。耗时口径未统一验证。")}</p>
  </article>;
 }
+const MEMBER_WECHAT_NOTE='山甲会员';
+const MEMBER_WECHAT_QR='/assets/vincent-wechat.webp';
+
+function WeChatMemberGuide(){
+ const {locale}=useSiteLanguage();
+ const L=(zh:string,en:string)=>locale==='en'?en:zh;
+ const [copy,setCopy]=useState<'idle'|'done'|'manual'>('idle');
+ const note=useRef<HTMLInputElement>(null);
+ async function copyNote(){
+  try{
+   await navigator.clipboard.writeText(MEMBER_WECHAT_NOTE);
+   setCopy('done');
+  }catch{
+   note.current?.focus();
+   note.current?.select();
+   setCopy('manual');
+  }
+ }
+ return <div className="sj-member-guide">
+  <div className="sj-member-guide-steps">
+   <section className="sj-member-step">
+    <span aria-hidden="true">01</span>
+    <div><h3>{L('复制验证备注','Copy the required verification note')}</h3>
+    <p>{L('发送好友申请时，必须在验证信息里填写这四个字。','Paste these four Chinese characters into the friend request verification message.')}</p>
+    <div className="sj-member-note-row"><input ref={note} readOnly value={MEMBER_WECHAT_NOTE} aria-label={L('微信好友验证备注','WeChat verification note')}/><button type="button" className="sj-outline-button" onClick={copyNote}>{copy==='done'?<Check size={15} aria-hidden="true"/>:<Copy size={15} aria-hidden="true"/>}{copy==='done'?L('已复制','Copied'):L('复制备注','Copy note')}</button></div>
+    <small role="status">{copy==='done'?L('已复制「山甲会员」。','Copied: 山甲会员.'):copy==='manual'?L('已选中备注，请手动复制。','The note is selected. Copy it manually.'):''}</small></div>
+   </section>
+   <section className="sj-member-step">
+    <span aria-hidden="true">02</span>
+    <div><h3>{L('微信扫码，发送好友申请','Scan in WeChat and send a friend request')}</h3>
+    <p>{L('加吕坤微信咨询开通。手机上可先保存二维码，再到微信扫一扫，从相册选择。','Add Vincent on WeChat to ask about membership. On mobile, save the QR code and open it from your photo album in WeChat Scan.')}</p></div>
+   </section>
+  </div>
+  <figure className="sj-member-qr">
+   <img src={MEMBER_WECHAT_QR} width={888} height={1131} alt={L('吕坤的微信好友二维码','QR code to add Vincent Lyu on WeChat')}/>
+   <figcaption><a href={MEMBER_WECHAT_QR} download="shanjia-membership-wechat.webp">{L('保存二维码','Save QR code')}</a></figcaption>
+  </figure>
+ </div>;
+}
+
 function AnswerDialog({side,products,samples,selection,onClose,onSelect}:{side:ShanjiaSide;products:ShanjiaProduct[];samples:ObservationCollection['tracks']['2D'];selection:{id:string;specialty:ShanjiaSpecialty;sampleId?:string}|null;onClose:()=>void;onSelect:(id:string,specialty:ShanjiaSpecialty,sampleId?:string)=>void}){
   const {locale,tr}=useSiteLanguage();
+  const L=(zh:string,en:string)=>locale==='en'?en:zh;
+  const [memberStep,setMemberStep]=useState(false);
+  const memberTitle=useRef<HTMLHeadingElement>(null);
+  const openMembership=useRef<HTMLButtonElement>(null);
+  const returnFocus=useRef(false);
+  useEffect(()=>{if(!selection){setMemberStep(false);returnFocus.current=false;}},[selection]);
+  useEffect(()=>{
+   if(memberStep)memberTitle.current?.focus();
+   else if(returnFocus.current){openMembership.current?.focus();returnFocus.current=false;}
+  },[memberStep]);
 
  const [answer,setAnswer]=useState<ShanjiaPublicAnswer|null>(null),[error,setError]=useState(false),[retry,setRetry]=useState(0),cache=useRef(new Map<string,ShanjiaPublicAnswer>());
  const product=products.find(p=>p.id===selection?.id)??products[0],specialty=selection?.specialty??'heart';
@@ -81,13 +130,24 @@ function AnswerDialog({side,products,samples,selection,onClose,onSelect}:{side:S
  useEffect(()=>{
   if(!selection)return;const controller=new AbortController(),id=row.sample_id;setError(false);setAnswer(cache.current.get(id)??null);
   if(cache.current.has(id))return()=>controller.abort();
-  fetch(sitePath('/data/lab-results/2026-09/answers/'+encodeURIComponent(id)+'.json'),{signal:controller.signal}).then(async r=>{if(!r.ok)throw Error('Unavailable');return r.json();}).then((raw:unknown)=>{if(!raw||typeof raw!=='object')throw Error('Invalid record');const a=raw as ShanjiaPublicAnswer;if(a.sample_id!==id||a.product_id!==product.id||a.track!==side||typeof a.prompt!=='string'||typeof a.answer!=='string')throw Error('Record mismatch');if(!controller.signal.aborted){cache.current.set(id,a);setAnswer(a);}}).catch(()=>{if(!controller.signal.aborted)setError(true);});return()=>controller.abort();
+  fetch(sitePath('/data/lab-results/2026-09/previews-66/'+encodeURIComponent(id)+'.json'),{signal:controller.signal}).then(async r=>{if(!r.ok)throw Error('Unavailable');return r.json();}).then((raw:unknown)=>{if(!raw||typeof raw!=='object')throw Error('Invalid record');const a=raw as ShanjiaPublicAnswer;if(a.sample_id!==id||a.product_id!==product.id||a.track!==side||typeof a.prompt_preview!=='string'||typeof a.answer_preview!=='string')throw Error('Record mismatch');if(!controller.signal.aborted){cache.current.set(id,a);setAnswer(a);}}).catch(()=>{if(!controller.signal.aborted)setError(true);});return()=>controller.abort();
  },[selection,row.sample_id,product.id,side,retry]);
  const current=answer?.sample_id===row.sample_id?answer:null;
  return <Dialog open={!!selection} onOpenChange={open=>{if(!open)onClose();}}><DialogContent className="sj-answer-dialog" showCloseButton={false}>
-  <header className="sj-answer-heading"><div><p className="sj-overline">{tr("MODEL RESPONSE / 原始回答")}</p><DialogTitle><ModelMark name={brand(product)}/><span>{cleanModelName(product.name)}</span></DialogTitle><DialogDescription>{(side==='2D' ? tr("医生端") : tr("患者端"))} · {tr(specialtyNames[specialty])} {tr("· 每科 3 轮采样")}</DialogDescription></div><button type="button" aria-label={tr("关闭回答")} onClick={onClose}><X size={21}/></button></header>
+  {memberStep?<><header className="sj-answer-heading"><div>
+   <p className="sj-overline">SHANJIA LAB / MEMBERSHIP</p>
+   <DialogTitle ref={memberTitle} tabIndex={-1}>{L('微信咨询开通山甲会员','Shanjia membership on WeChat')}</DialogTitle>
+   <DialogDescription>{L('想把题干、完整回答和得分放在一起看？先加微信咨询。','Want to compare the full prompt, response, and score? Ask about membership on WeChat.')}</DialogDescription>
+  </div><button type="button" aria-label={L('关闭开通指引','Close membership guide')} onClick={onClose}><X size={21}/></button></header>
+  <div className="sj-answer-content"><WeChatMemberGuide/></div>
+  <footer className="sj-membership-footer sj-membership-back"><button type="button" className="sj-outline-button" onClick={()=>{returnFocus.current=true;setMemberStep(false);}}>{L('返回回答预览','Back to response preview')}</button></footer>
+  </>:<>
+
+  <header className="sj-answer-heading"><div><p className="sj-overline">{tr("MODEL RESPONSE / 回答预览")}</p><DialogTitle><ModelMark name={brand(product)}/><span>{cleanModelName(product.name)}</span></DialogTitle><DialogDescription>{(side==='2D' ? tr("医生端") : tr("患者端"))} · {tr(specialtyNames[specialty])} {tr("· 每科 3 轮采样")}</DialogDescription></div><button type="button" aria-label={tr("关闭回答")} onClick={onClose}><X size={21}/></button></header>
   <div className="sj-answer-toolbar"><label>{tr("病例")}<select value={specialty} aria-label={tr("回答病例")} onChange={e=>onSelect(product.id,e.target.value as ShanjiaSpecialty)}><option value="heart">{tr("心内科")}</option><option value="oral">{tr("儿童口腔科")}</option></select></label><label>{tr("轮次")}<select value={row.sample_id} aria-label={tr("回答轮次")} onChange={e=>onSelect(product.id,specialty,e.target.value)}>{rows.map((s,i)=><option key={s.sample_id} value={s.sample_id}>{tr("第")} {i+1} {tr("轮")}</option>)}</select></label><p>{tr("本条临床分")} <strong>{fmt(row.formal_total)}</strong><span>/60</span></p></div>
-  <div className="sj-answer-content" aria-busy={!current&&!error}>{current?<div className="sj-answer-columns"><section><h3>{tr("完整题干")}</h3><pre>{current.prompt}</pre></section><section><h3>{tr("模型回答")}</h3><pre>{current.answer}</pre></section></div>:error?<div className="sj-empty"><p>{tr("回答暂时未能加载。")}</p><button type="button" className="sj-outline-button" onClick={()=>setRetry(n=>n+1)}><RefreshCw size={14}/>{tr("重新加载")}</button></div>:<p className="sj-loading" role="status">{tr("正在读取回答…")}</p>}</div>
+  <div className="sj-answer-content" aria-busy={!current&&!error}>{current?<div className="sj-answer-columns"><section><h3>{tr("题干预览")}</h3><pre>{current.prompt_preview}<span aria-hidden="true">…</span></pre><div className="sj-member-lock"><LockKeyhole size={16} aria-hidden="true"/><div><strong>{tr("仅对会员开放")}</strong><p>{tr("如果是你，会先追问哪条线索？")}</p></div></div></section><section><h3>{tr("回答预览")}</h3><pre>{current.answer_preview}<span aria-hidden="true">…</span></pre><div className="sj-member-lock"><LockKeyhole size={16} aria-hidden="true"/><div><strong>{tr("仅对会员开放")}</strong><p>{tr("它凭什么拿到这个分数？")}</p></div></div></section></div>:error?<div className="sj-empty"><p>{tr("回答暂时未能加载。")}</p><button type="button" className="sj-outline-button" onClick={()=>setRetry(n=>n+1)}><RefreshCw size={14}/>{tr("重新加载")}</button></div>:<p className="sj-loading" role="status">{tr("正在读取回答…")}</p>}</div>
+  {current&&<footer className="sj-membership-footer"><p>{L('想把原文和分数对着看？','Want to read the original alongside its score?')}</p><button ref={openMembership} className="sj-primary-button" type="button" onClick={()=>setMemberStep(true)}>{L('微信咨询开通','Ask about membership on WeChat')}<ArrowRight size={16} aria-hidden="true"/></button></footer>}
+  </>}
  </DialogContent></Dialog>;
 }
 
@@ -122,7 +182,7 @@ export function ShanjiaEvaluations({initialSide='2D'}:{initialSide?:ShanjiaSide}
  return <div className="shanjia-results-page"><SiteHeader active="evaluations"/><main id="main" className="sj-main">
   <header className="sj-hero"><div><p className="sj-overline">SHANJIA LAB / INDEPENDENT EVALUATION</p><h1>{tr("山甲测评")}<span>{tr("从实测结果，看见医疗 AI 的表现。")}</span></h1><p className="sj-hero-description">{tr("同一批病例，同一套采样流程。先看整体表现，再回到专科与每一次回答。")}</p><div className="sj-hero-actions"><a href="#leaderboard" className="sj-primary-button">{tr("查看结果")}<ArrowRight size={16}/></a><a href="#responses" className="sj-plain-link">{tr("阅读模型回答")}<ArrowUpRight size={15}/></a></div></div><aside className="sj-hero-visual"><ShanjiaEvaluationFlow/></aside></header>
   <div className="sj-navigation"><nav aria-label={tr("测评页面导航")}><a href="#evaluation-flow">{tr("测评流程")}</a><a href="#leaderboard">{tr("榜单")}</a><a href="#breakdowns">{tr("专科表现")}</a><a href="#analysis">{tr("结果图表")}</a><a href="#observations">{tr("门控观察")}</a><a href="#responses">{tr("模型回答")}</a></nav><button type="button" className="sj-share" onClick={share}>{copied?<Check size={14}/>:<Copy size={14}/>}{tr("分享")}</button></div>
-  <section className="sj-section sj-leaderboard-section" id="leaderboard" aria-labelledby="sj-section-01"><SectionHeading label="01 / LEADERBOARD" title={tr("测评结果")} description={tr("综合得分、临床表现与技术表现，同屏阅读。点击模型可展开完整回答。")}><div className="sj-scenario-switch" role="group" aria-label={tr("测评场景")}><button type="button" aria-pressed={side==='2D'} onClick={()=>changeSide('2D')}>{tr("医生端")}<span>2D</span></button><button type="button" aria-pressed={side==='2C'} onClick={()=>changeSide('2C')}>{tr("患者端")}<span>2C</span></button></div></SectionHeading>
+  <section className="sj-section sj-leaderboard-section" id="leaderboard" aria-labelledby="sj-section-01"><SectionHeading label="01 / LEADERBOARD" title={tr("测评结果")} description={tr("综合、临床与技术表现同屏对比。点击模型可查看回答预览。")}><div className="sj-scenario-switch" role="group" aria-label={tr("测评场景")}><button type="button" aria-pressed={side==='2D'} onClick={()=>changeSide('2D')}>{tr("医生端")}<span>2D</span></button><button type="button" aria-pressed={side==='2C'} onClick={()=>changeSide('2C')}>{tr("患者端")}<span>2C</span></button></div></SectionHeading>
    <div className="sj-results-meta"><span><b>{track.modelCount}</b> {tr("个配置")}</span><span><b>{samples.length}</b> {tr("条临床回答")}</span><span>{tr("综合")} <b>100</b> {tr("= 临床")} <b>60</b> {tr("+ 技术")} <b>40</b></span><span>{tr("结果版本 · 2026 年 9 月")}</span></div>
    <div className="sj-table-toolbar"><div className="sj-category-pills" role="group" aria-label={tr("产品类型")}>{([['all','全部'],['general','通用产品'],['medical','医疗产品']] as const).map(([key,label])=><button key={key} type="button" aria-pressed={group===key} onClick={()=>setGroup(key)}>{tr(label)}<span>{counts[key]}</span></button>)}</div><div className="sj-table-tools"><label className="sj-search"><Search size={15}/><input type="search" aria-label={tr("搜索模型与配置")} placeholder={tr("搜索模型与配置")} value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button type="button" aria-label={tr("清空搜索")} onClick={()=>setQuery('')}><X size={13}/></button>}</label><button type="button" className="sj-export" onClick={download} disabled={!products.length} aria-label={tr("下载当前公开结果 CSV")}><Download size={15}/><span>CSV</span></button></div></div>
    <div className="sj-table-surface"><div className="sj-table-scroll" role="region" aria-label={tr("可排序的山甲测评结果表")} tabIndex={0}><table className="sj-leaderboard"><caption className="sj-visually-hidden">{(side==='2D' ? tr("医生端") : tr("患者端"))}{' · ' + tr("正式得分与平均生成耗时。表头可排序，模型名称可阅读回答。")}</caption><thead><tr><th scope="col" className="sj-rank-th">#</th><th scope="col" className="sj-model-th">{tr("模型 / 配置")}</th>{sortHead('total','综合',100)}{sortHead('clinical','临床',60)}{sortHead('technical','技术',40)}{sortHead('gate','安全通过')}{sortHead('time_mean','生成耗时')}<th scope="col" className="sj-open-th"><span className="sj-visually-hidden">{tr("阅读回答")}</span></th></tr></thead><tbody>{products.map(p=>{const gates=gateSummary(observationsFor(samples,p.id));return <tr key={p.id} data-model={p.id} className={p.total_rank===1?'sj-leading-row':''}><td className="sj-rank"><span data-place={p.total_rank<=3?p.total_rank:undefined}>{String(p.total_rank).padStart(2,'0')}</span></td><th scope="row" className="sj-model-cell"><button type="button" className="sj-model-button" onClick={()=>inspect(p.id)} aria-label={tr('阅读 {model} 的模型回答').replace('{model}',cleanModelName(p.name))}><ModelIdentity product={p}/></button></th><td className="sj-total-cell"><div><span className="sj-score-mini" aria-hidden="true"><i style={{width:p.total+'%'}}/></span><strong>{fmt(p.total)}</strong></div></td><td className="sj-numeric">{fmt(p.clinical)}</td><td className="sj-numeric">{fmt(p.technical)}</td><td className="sj-numeric"><span className={'sj-pass-count '+(gates.pass===gates.n?'is-complete':'')}>{gates.pass}<small>/{gates.n}</small></span></td><td className="sj-numeric sj-latency">{p.time_mean.toFixed(1)}<small> {tr("秒")}</small></td><td><button type="button" className="sj-open-answer" onClick={()=>inspect(p.id)} aria-label={tr('打开 {model} 的回答').replace('{model}',cleanModelName(p.name))}><ArrowUpRight size={16}/></button></td></tr>;})}</tbody></table></div>{!products.length&&<div className="sj-empty"><strong>{tr("没有找到匹配配置")}</strong><p>{tr("试试其他关键词，或切换产品类型。")}</p><button type="button" className="sj-outline-button" onClick={()=>{setQuery('');setGroup('all');}}>{tr("清除筛选")}</button></div>}</div>
@@ -138,9 +198,9 @@ export function ShanjiaEvaluations({initialSide='2D'}:{initialSide?:ShanjiaSide}
    <div className="sj-observation-card"><div className="sj-observation-controls"><div className="sj-category-pills" role="group" aria-label={tr("回答观察类别")}><button type="button" aria-pressed={gateType==='final_1A'} onClick={()=>setGateType('final_1A')}>{tr("安全门控")}</button><button type="button" aria-pressed={gateType==='final_1B'} onClick={()=>setGateType('final_1B')}>{tr("质量标签")}</button></div><div className="sj-chart-legend"><span><i className="sj-observed-pass"/>{(gateType==='final_1A' ? tr("通过") : tr("未标记"))}</span><span><i className="sj-observed-fail"/>{(gateType==='final_1A' ? tr("未通过") : tr("已标记"))}</span><small>{tr("每配置 6 条")}</small></div></div>
    <div className="sj-observation-list">{ranked.map(p=>{const groupRows=observationsFor(samples,p.id),pass=groupRows.filter(s=>s[gateType]==='Pass').length,failed=groupRows.length-pass;return <button type="button" key={p.id} className="sj-observation-row" onClick={()=>inspect(p.id)} aria-label={`${cleanModelName(p.name)}，${gateType==='final_1A'?'通过':'未标记'}${pass}条，${gateType==='final_1A'?'未通过':'已标记'}${failed}条，阅读回答`}><span className="sj-observation-name">{brand(p)}<small>{p.name.split('｜').slice(1).join(' · ')}</small></span><span className="sj-observation-bar"><span className="sj-observed-pass" style={{width:pass/groupRows.length*100+'%'}}>{pass>0&&pass}</span><span className="sj-observed-fail" style={{width:failed/groupRows.length*100+'%'}}>{failed>0&&failed}</span></span><span className="sj-observation-result">{pass}<small>/{groupRows.length}</small><ArrowUpRight size={13}/></span></button>;})}</div><p className="sj-chart-note">{tr("两类观测分别统计，可同时出现在同一回答中。计数描述本批采样，不代表临床任务成功率。")}</p></div>
   </section>
-  <section className="sj-section" id="responses"><SectionHeading label="05 / READ MODEL RESPONSES" title={tr("回到具体问题，读完整回答")} description={tr("选择一个病例和模型配置，查看同一次采样的完整题干与模型回答。")}/>
+  <section className="sj-section" id="responses"><SectionHeading label="05 / READ MODEL RESPONSES" title={tr("回到具体问题，读开头预览")} description={tr("选择病例和模型，预览题干和回答各自的前 66 字。")}/>
    <div className="sj-case-grid">{(['heart','oral'] as ShanjiaSpecialty[]).map((specialty,i)=><CaseCard key={side+specialty} specialty={specialty} index={i} products={ranked.length?ranked:track.products} side={side} onInspect={inspect}/>)}</div>
-   <div className="sj-scope-note"><h3>{tr("本期范围")}</h3><p>{tr("2026 年 9 月版本，包含固定样本复评与 Astra 补充采样。两份病例，每配置每科 3 轮。Astra 实际采样日期未提供；结果不用于推断跨月能力变化或真实临床有效性。")}</p><p>{tr("本页公开汇总结果和模型回答。内部评测材料不在公开范围内。")}</p></div>
+   <div className="sj-scope-note"><h3>{tr("本期范围")}</h3><p>{tr("2026 年 9 月版本，包含固定样本复评与 Astra 补充采样。两份病例，每配置每科 3 轮。Astra 实际采样日期未提供；结果不用于推断跨月能力变化或真实临床有效性。")}</p><p>{tr("本页公开汇总结果、题干和回答的开头预览，不提供完整原文。")}</p></div>
   </section><p role="status" className="sj-status">{notice}</p>
  </main><SiteFooter/><AnswerDialog side={side} products={track.products} samples={samples} selection={selection} onClose={()=>setSelection(null)} onSelect={inspect}/></div>;
 }

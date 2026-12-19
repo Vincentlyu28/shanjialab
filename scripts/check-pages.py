@@ -23,6 +23,16 @@ pages=list(root.rglob('index.html'))
 assert not (root/'CNAME').exists()
 for forbidden in ['benchmarks','catalog.json','data/healthbench','data/obligationbench','api','data/shanjia','assets/shanjia-charts']:
     assert not (root/forbidden).exists(), forbidden
+evaluation = root / "data/lab-results/2026-09"
+assert not (evaluation / "answers").exists(), "Legacy raw answer URLs must not be published"
+assert not (evaluation / "previews").exists(), "Previous long previews must not be published"
+previews = list((evaluation / "previews-66").glob("*.json"))
+assert len(previews) == 210
+for file in previews:
+    record = json.loads(file.read_text())
+    assert set(record) == {"sample_id", "track", "product_id", "specialty", "run", "prompt_preview", "answer_preview"}
+    assert all(isinstance(record[k], str) and 1 <= len(record[k]) <= 96 for k in ("prompt_preview", "answer_preview"))
+print("Protected evaluation assets: 210 previews, no full-text files")
 for section in ['','papers','blog','hospital','evaluations']:
     assert (root/section/'index.html').is_file(),section
 assert len(list((root/'blog').glob('*/index.html')))>=3
