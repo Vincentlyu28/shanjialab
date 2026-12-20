@@ -157,11 +157,12 @@ function PaperShelf(){
 
 export function ResearchHome(){
   const {locale,tr}=useSiteLanguage();
+  useEffect(()=>{document.title=locale==='en'?'PangolinLab':'山甲实验室';},[locale]);
 
   return <div className="research-home pl-editorial-home">
     <div className="white-home-stage">
       <section className="white-home-intro" aria-labelledby="home-title">
-        <p className="white-home-kicker">{tr("独立医疗 AI 评测与研究")}</p>
+        <p className="white-home-kicker">{locale==='en'?'PangolinLab · Independent healthcare AI evaluations':'山甲实验室｜独立医疗 AI 测评与研究'}</p>
         <h1 id="home-title">{tr("看清医疗 AI，")}<wbr/>{tr("从测题与证据开始。")}</h1>
         <p className="white-home-description">看实测回答，核对原文，也看清结论的边界。</p>
         <a className="white-home-action" href={sitePath("/evaluations/")}>查看山甲测评</a>

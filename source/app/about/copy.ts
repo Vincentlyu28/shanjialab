@@ -1,7 +1,7 @@
 export const aboutCopy = {
   zh:{
     eyebrow:'PANGOLINLAB / 关于我们', title:['好的医疗 AI，','由谁来定义？'],
-    intro:'山甲实验室是一个独立的医疗 AI 测评与研究平台。我们从真实临床问题出发，和医生一起判断：AI 能不能理解病情、识别风险，并给出可执行的下一步。',
+    intro:'山甲实验室（PangolinLab）是一个独立的医疗 AI 测评与研究平台。我们从真实临床问题出发，和医生一起判断：AI 能不能理解病情、识别风险，并给出可执行的下一步。',
     meet:'认识创始人', join:'成为山甲医生', evaluation:'查看山甲测评',
     metrics:[['9 个月','连续开展医疗 AI 测评'],['50+','参测大模型与垂直产品'],['3 万+','测评累计关注人次']],
     metricsNote:'数据来自山甲实验室统计，累计关注按人次计。',
@@ -31,7 +31,7 @@ export const aboutCopy = {
   },
   en:{
     eyebrow:'PANGOLINLAB / ABOUT', title:['Who gets to define','good healthcare AI?'],
-    intro:'PangolinLab is an independent healthcare AI evaluation and research platform. We start with real clinical questions and work with clinicians to see whether AI understands the case, spots risk and offers a next step people can act on.',
+    intro:'PangolinLab (山甲实验室 in Chinese) is an independent healthcare AI evaluation and research platform. We start with real clinical questions and work with clinicians to see whether AI understands the case, spots risk and offers a next step people can act on.',
     meet:'Meet the founders', join:'Build with us', evaluation:'See our evaluations',
     metrics:[['9 months','of consecutive healthcare AI testing'],['50+','general and healthcare-specific products tested'],['30,000+','cumulative instances of audience engagement']],
     metricsNote:'PangolinLab’s own figures. Audience engagement is cumulative, not a count of unique people.',

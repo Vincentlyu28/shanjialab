@@ -99,6 +99,10 @@ for url in urls:
         assert {'Organization','WebSite'} <= types, types
         org = next(d for d in map(json.loads, seo.ld) if d.get('@type') == 'Organization')
         assert org['logo'] == origin+'/assets/shanjia-logo-search.png'
+        website = next(d for d in map(json.loads, seo.ld) if d.get('@type') == 'WebSite')
+        assert website['url'] == url and website['name'] == '山甲实验室'
+        assert website['alternateName'] == ['PangolinLab', 'Shanjia Lab']
+        assert '山甲实验室｜独立医疗 AI 测评与研究' in file.read_text()
 print(len(urls), 'SEO URLs verified, canonical and sitemap consistent')
 for pair in sorted(bad): print(*pair)
 print(len(pages),'pages,',len(checked),'targets,',len(bad),'errors')
