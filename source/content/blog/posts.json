@@ -1,5 +1,22 @@
 [
   {
+    "slug": "baichuan-ai-company-profile",
+    "title": "百川智能：造AI医生的大模型公司",
+    "series": "企业志",
+    "author": "山甲实验室",
+    "category": "企业志",
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "featured": true,
+    "excerpt": "从医疗大模型到 AI 家庭医生，结合百小医医患双端实测，复盘百川智能的技术路线、临床可靠性与商业化。",
+    "cover": "/blog/assets/baichuan-ai-company-profile/cover.webp",
+    "coverAlt": "百川智能企业志封面：百川智能与 AI 医疗产品展示区",
+    "coverWidth": 880,
+    "coverHeight": 435,
+    "source": "baichuan-ai-company-profile.json",
+    "format": "structured"
+  },
+  {
     "slug": "iflytek-healthcare-ai-company-profile",
     "title": "讯飞医疗：延续十年的AI医疗梦想",
     "series": "企业志",
