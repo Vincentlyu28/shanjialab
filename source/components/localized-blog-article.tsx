@@ -2,6 +2,7 @@
 
 import {useSiteLanguage} from '@/components/site-language';
 import {sitePath} from '@/lib/site-path';
+import {BlogArticleViews} from '@/components/blog-views';
 import {ArrowLeft,ArrowUp} from 'lucide-react';
 import {SiteHeader,SiteFooter} from '@/components/site-header';
 import {blogDate,blogHref} from '@/lib/blog';
@@ -19,7 +20,7 @@ export default function LocalizedBlogArticle({post}:{post:BlogArticle}){
 
   return <><SiteHeader active="blog"/><main id="main" className="blog-article" tabIndex={-1}>
     <a className="blog-back" href={sitePath("/blog/")}><ArrowLeft size={16} aria-hidden="true"/>{tr("全部博客")}</a>
-    <header className="blog-article-heading" id="article-top"><p className="blog-eyebrow">{tr(post.category)} / {tr(post.series)}</p><h1>{tr(post.title)}</h1><div className="blog-article-meta"><span>@{tr(post.author)}</span><time dateTime={post.publishedAt}>{locale==="en"?new Intl.DateTimeFormat("en-US",{dateStyle:"long",timeZone:"UTC"}).format(new Date(post.publishedAt)):blogDate(post.publishedAt)}</time>{post.voiceCount>0&&<span>{post.voiceCount} {tr("位受访者")}</span>}</div></header>
+    <header className="blog-article-heading" id="article-top"><p className="blog-eyebrow">{tr(post.category)} / {tr(post.series)}</p><h1>{tr(post.title)}</h1><div className="blog-article-meta"><span>@{tr(post.author)}</span><time dateTime={post.publishedAt}>{locale==="en"?new Intl.DateTimeFormat("en-US",{dateStyle:"long",timeZone:"UTC"}).format(new Date(post.publishedAt)):blogDate(post.publishedAt)}</time><BlogArticleViews slug={post.slug} initial={null}/>{post.voiceCount>0&&<span>{post.voiceCount} {tr("位受访者")}</span>}</div></header>
     <figure className="blog-article-cover"><img src={sitePath(post.cover)} alt={tr(post.coverAlt)} width={post.coverWidth} height={post.coverHeight} loading="eager"/></figure>
     <div className="blog-reading-layout"><aside className="blog-desktop-outline"><h2>{tr("阅读目录")}</h2><nav aria-label={tr("文章目录")}><Contents post={post}/></nav></aside>
       <article className="blog-prose" aria-label={tr("文章全文")} data-reading-root data-reading-label={tr("文章正文")}><details className="blog-mobile-outline"><summary>{tr("阅读目录")}{post.voiceCount>0?' · '+post.voiceCount+' '+tr('位受访者'):''}</summary><nav aria-label={tr("文章目录")}><Contents post={post}/></nav></details>

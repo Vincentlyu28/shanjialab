@@ -16,3 +16,7 @@
 - [MedDistract 2026](https://arxiv.org/abs/2610.08585) 按原包标注的 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 仅供非商业研读，译文及改编沿用该许可。商业化前须移除或另获授权。
 - HealthBench Professional 论文、Utah OAIP 文件、流感风险沟通论文未确认原文再分发权限，省略 PDF、全文译本和页图，保留研究页和发布方链接。PatientAgentBench、DDI 和 OpenEvidence 使用研究保留原有解读与外部入口。
 - 首页富士山图片署名 Kumiko Shimizu，保留原作者链接。模型标志用于产品识别。依赖许可按上游包与 vendor 内的声明执行。
+
+### Blog view counts
+
+GitHub Pages remains a static export. The public blog counter uses the PangolinLab Sites Worker at `https://pangolinlab.vincentlyu.chatgpt.site/api/blog/views`; its D1 table is shared by the Site and www.shanjialab.com. The static client omits credentials, and the Worker grants CORS to the canonical www origin. If that endpoint is unavailable, articles and navigation continue to work, counts are hidden, and the featured section falls back to the latest three posts. If the API hostname or canonical domain changes, update the client endpoint and Worker origin allowlist together.

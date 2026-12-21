@@ -3,7 +3,9 @@ import {useSiteLanguage} from '@/components/site-language';
 import {sitePath} from '@/lib/site-path';
 
 
-import {blogDate,blogHref,featuredBlogPosts} from '@/lib/blog';
+import {blogDate,blogHref,blogPosts,topReadBlogPosts} from '@/lib/blog';
+import {BlogViewBadge} from './blog-view-badge';
+import {useBlogViews} from './blog-views';
 import {useEffect,useRef,useState} from 'react';
 import {papers,paperHref,type Paper} from '@/lib/papers';
 import './home-page.css';
@@ -157,6 +159,8 @@ function PaperShelf(){
 
 export function ResearchHome(){
   const {locale,tr}=useSiteLanguage();
+  const counts=useBlogViews();
+  const featuredBlogPosts=topReadBlogPosts(blogPosts,counts);
   useEffect(()=>{document.title=locale==='en'?'PangolinLab':'山甲实验室';},[locale]);
 
   return <div className="research-home pl-editorial-home">
@@ -192,10 +196,10 @@ export function ResearchHome(){
     {featuredBlogPosts.length>0&&<section className="pl-home-section pl-home-posts" aria-labelledby="home-blog-title">
       <div className="pl-home-heading"><h2 id="home-blog-title">{tr("博客精选")}</h2><a className="pl-home-link" href={sitePath("/blog/")}>{tr("全部博客")}</a></div>
       <div className="pl-post-grid">
-        {featuredBlogPosts.slice(0,2).map(post=><article className="pl-home-post" key={post.slug}>
+        {featuredBlogPosts.map(post=><article className="pl-home-post" key={post.slug}>
           <a href={sitePath(blogHref(post.slug))}>
             <div className="pl-post-cover"><img src={sitePath(post.cover)} alt="" width={post.coverWidth} height={post.coverHeight} loading="lazy" decoding="async"/></div>
-            <div className="pl-post-copy"><div className="pl-post-meta"><span>{tr(post.series)}</span><time dateTime={post.publishedAt}>{locale==='en'?new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'UTC'}).format(new Date(post.publishedAt)):blogDate(post.publishedAt)}</time></div><h3>{tr(post.title)}</h3><p>{tr(post.excerpt)}</p></div>
+            <div className="pl-post-copy"><div className="pl-post-meta"><span>{tr(post.series)}</span><time dateTime={post.publishedAt}>{locale==='en'?new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'UTC'}).format(new Date(post.publishedAt)):blogDate(post.publishedAt)}</time><BlogViewBadge total={counts?counts[post.slug]||0:null} locale={locale}/></div><h3>{tr(post.title)}</h3><p>{tr(post.excerpt)}</p></div>
           </a>
         </article>)}
       </div>

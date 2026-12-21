@@ -23,7 +23,7 @@ body .pl-editorial-home :is(a,button):focus-visible{outline-color:var(--brand-fo
 .pl-chart-track i{display:block;height:100%;background:#5e83b6;border-radius:inherit}
 .pl-chart-rows li:first-child i{background:var(--brand-accent)}
 .pl-home-chart>p{color:var(--brand-muted);font-size:.8125rem;line-height:1.55;margin:14px 0 0}
-.pl-post-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.1vw,26px)}
+.pl-post-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.1vw,26px)}
 .pl-home-post{border-radius:16px;background:#fff;min-width:0}
 .pl-home-post>a{display:block;height:100%;border-radius:inherit;text-decoration:none}
 .pl-home-post>a:hover{background:#f6faff}
@@ -163,3 +163,5 @@ body .pl-editorial-home :is(a,button):focus-visible{outline-color:var(--brand-fo
 /* The hospital section shares the V4 artwork with its destination. */
 .pl-home-hospital-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.56rem .95rem;border-radius:.62rem;background:var(--brand-accent);color:#fff;font-size:.875rem;font-weight:650;text-decoration:none}
 .pl-home-hospital-action:hover,.pl-home-hospital-action:focus-visible{background:var(--brand-accent-hover);color:#fff}
+
+.pl-post-meta .blog-view-count{display:inline-flex;align-items:center;gap:.3rem;font-variant-numeric:tabular-nums;white-space:nowrap}
