@@ -161,7 +161,7 @@ export function ResearchHome(){
   const {locale,tr}=useSiteLanguage();
   const counts=useBlogViews();
   const featuredBlogPosts=topReadBlogPosts(blogPosts,counts);
-  useEffect(()=>{document.title=locale==='en'?'PangolinLab':'山甲实验室';},[locale]);
+  useEffect(()=>{document.title=locale==='en'?'PangolinLab | Independent Healthcare AI Evaluation & Research':'山甲实验室｜独立医疗 AI 测评与研究';},[locale]);
 
   return <div className="research-home pl-editorial-home">
     <div className="white-home-stage">
@@ -198,7 +198,7 @@ export function ResearchHome(){
       <div className="pl-post-grid">
         {featuredBlogPosts.map(post=><article className="pl-home-post" key={post.slug}>
           <a href={sitePath(blogHref(post.slug))}>
-            <div className="pl-post-cover"><img src={sitePath(post.cover)} alt="" width={post.coverWidth} height={post.coverHeight} loading="lazy" decoding="async"/></div>
+            <div className="pl-post-cover"><img src={sitePath(post.cover)} alt={locale==='en'?`Cover illustration for ${tr(post.title)}`:`${tr(post.title)}的封面插图`} width={post.coverWidth} height={post.coverHeight} loading="lazy" decoding="async"/></div>
             <div className="pl-post-copy"><div className="pl-post-meta"><span>{tr(post.series)}</span><time dateTime={post.publishedAt}>{locale==='en'?new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'UTC'}).format(new Date(post.publishedAt)):blogDate(post.publishedAt)}</time><BlogViewBadge total={counts?counts[post.slug]||0:null} locale={locale}/></div><h3>{tr(post.title)}</h3><p>{tr(post.excerpt)}</p></div>
           </a>
         </article>)}

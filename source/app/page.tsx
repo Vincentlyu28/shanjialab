@@ -5,6 +5,7 @@ import {ResearchHome} from '@/components/home-page';
 import './garden.css';
 
 export const metadata: Metadata = {
+  title: {absolute: '山甲实验室｜独立医疗 AI 测评与研究'},
   alternates: {canonical: SITE_ORIGIN+'/'},
   openGraph: {
     type: 'website', siteName: SITE_NAME, locale: 'zh_CN',
