@@ -1,5 +1,21 @@
 [
   {
+    "slug": "alibaba-health-ai-company-profile",
+    "title": "阿里健康：三年不考虑AI医疗商业化",
+    "series": "企业志",
+    "author": "山甲实验室",
+    "category": "企业志",
+    "publishedAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "featured": true,
+    "excerpt": "从氢离子的内容授权、临床实测到集团增资，复盘阿里医疗 AI 的医生端战略，以及医生信任与长期商业化之间的关系。",
+    "cover": "/blog/assets/alibaba-health-ai-company-profile/cover.webp",
+    "coverAlt": "阿里健康企业志原封面：街景与远处富士山",
+    "coverWidth": 880,
+    "coverHeight": 435,
+    "voiceCount": 0
+  },
+  {
     "slug": "baichuan-ai-company-profile",
     "title": "百川智能：造AI医生的大模型公司",
     "series": "企业志",

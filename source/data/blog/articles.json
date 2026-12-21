@@ -1,5 +1,402 @@
 [
   {
+    "slug": "alibaba-health-ai-company-profile",
+    "title": "阿里健康：三年不考虑AI医疗商业化",
+    "series": "企业志",
+    "author": "山甲实验室",
+    "category": "企业志",
+    "publishedAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "featured": true,
+    "excerpt": "从氢离子的内容授权、临床实测到集团增资，复盘阿里医疗 AI 的医生端战略，以及医生信任与长期商业化之间的关系。",
+    "cover": "/blog/assets/alibaba-health-ai-company-profile/cover.webp",
+    "coverAlt": "阿里健康企业志原封面：街景与远处富士山",
+    "coverWidth": 880,
+    "coverHeight": 435,
+    "voiceCount": 0,
+    "fullTitle": "企业志｜阿里健康：三年不考虑AI医疗商业化",
+    "intro": [],
+    "voices": [],
+    "reflection": [],
+    "sections": [
+      {
+        "id": "opening",
+        "title": "引言",
+        "blocks": [
+          {
+            "type": "image",
+            "src": "/blog/assets/alibaba-health-ai-company-profile/original-cover.webp",
+            "alt": "阿里健康企业志原封面：街景与远处富士山",
+            "width": 1080,
+            "height": 720
+          },
+          {
+            "type": "paragraph",
+            "text": "“现阶段，不考虑任何的商业化，就是要把医生服务好。”"
+          },
+          {
+            "type": "paragraph",
+            "text": "阿里健康首席技术官王祥志谈及要用三年时间，让中国医生养成使用氢离子解决医学问题的习惯。"
+          },
+          {
+            "type": "paragraph",
+            "text": "彼时，全球AI医疗行业正在加速探索商业化，资本市场也在寻找能够支撑医疗AI企业估值的经营模式。"
+          },
+          {
+            "type": "paragraph",
+            "text": "对于一家以医药电商为基本盘的上市公司而言，阿里健康给予氢离子充足的战略耐心。"
+          },
+          {
+            "type": "paragraph",
+            "text": "此后一年，氢离子陆续获得BMJ、NEJM、JAMA三大国际医学出版机构的内容授权，并在年末获得阿里巴巴集团7亿元的增资承诺。"
+          },
+          {
+            "type": "paragraph",
+            "text": "从内部孵化到集团化运营，氢离子正在成为阿里探索专业医学AI的重要载体。"
+          },
+          {
+            "type": "paragraph",
+            "text": "三年之约的第一年，氢离子交出了一份怎样的答卷？"
+          }
+        ]
+      },
+      {
+        "id": "strategy",
+        "title": "01｜战略布局：阿里为何愿意等待三年",
+        "blocks": [
+          {
+            "type": "image",
+            "src": "/blog/assets/alibaba-health-ai-company-profile/timeline.webp",
+            "alt": "氢离子 2026 年从文献检索走向专科合作的关键节点",
+            "width": 1081,
+            "height": 1922
+          },
+          {
+            "type": "paragraph",
+            "text": "氢离子的故事始于2024年末。"
+          },
+          {
+            "type": "paragraph",
+            "text": "彼时，阿里健康已经拥有多年的医学知识图谱建设及医学大模型研发经验。"
+          },
+          {
+            "type": "paragraph",
+            "text": "生成式AI的出现，让这些长期积累有机会转化为医生日常使用的产品。"
+          },
+          {
+            "type": "paragraph",
+            "text": "氢离子团队用了四五个月完成早期产品原型，并邀请临床医生试用。"
+          },
+          {
+            "type": "paragraph",
+            "text": "2025年年中，团队携产品及医生反馈向公司决策层汇报，获得了战略级支持。"
+          },
+          {
+            "type": "paragraph",
+            "text": "在患者端与医生端之间，阿里健康选择了后者。"
+          },
+          {
+            "type": "paragraph",
+            "text": "这一决策源于其对医疗产业价值的理解。"
+          },
+          {
+            "type": "paragraph",
+            "text": "医生虽然只是一个相对有限的用户群体，却承担着诊断、检查、治疗及处方等大量专业决策。"
+          },
+          {
+            "type": "paragraph",
+            "text": "医学AI能够创造的价值，需要结合其对医疗行为的实际帮助来衡量。"
+          },
+          {
+            "type": "paragraph",
+            "text": "氢离子由此确立了以循证医学为核心、直接服务医生临床与科研需求的产品定位，并在早期独立于医药电商业务发展。"
+          },
+          {
+            "type": "paragraph",
+            "text": "2026年，医学内容生态成为氢离子最重要的战略投入方向之一。"
+          },
+          {
+            "type": "paragraph",
+            "text": "1月至2月，氢离子先后与中华医学会、人民卫生出版社开展内容合作；4月，与BMJ集团签署期刊内容独家合作协议。"
+          },
+          {
+            "type": "paragraph",
+            "text": "5月13日，产品正式发布；7月，又相继获得NEJM集团、JAMA及JAMA Network的内容授权。"
+          },
+          {
+            "type": "paragraph",
+            "text": "这些合作使医生能够通过氢离子获取更多权威医学文献，开展循证问答、全文阅读及中英文对照研读。"
+          },
+          {
+            "type": "paragraph",
+            "text": "与此同时，氢离子依托千问基础模型，将医学证据理解、循证检索、专业模型训练与临床专家评价融入产品建设，并通过医学AI专家委员会持续探索专业评价体系。"
+          },
+          {
+            "type": "paragraph",
+            "text": "基础模型决定了医学AI的通用智能基础，医学知识与临床专家体系则为专业化发展提供了重要支撑。"
+          },
+          {
+            "type": "paragraph",
+            "text": "进入下半年，氢离子迎来了新的发展阶段。"
+          },
+          {
+            "type": "paragraph",
+            "text": "9月，沈涤凡卸任阿里健康CEO，进一步参与阿里巴巴集团医疗健康领域的AI业务，并继续领导氢离子相关业务。"
+          },
+          {
+            "type": "paragraph",
+            "text": "11月24日，阿里健康发布关联交易公告，阿里巴巴集团旗下两家公司合计承诺出资7亿元，认购氢离子运营主体70%的股权，阿里健康保留30%权益。"
+          },
+          {
+            "type": "paragraph",
+            "text": "这意味着氢离子后续发展将由集团承担更多资本投入，也为其长期研发及商业模式探索提供了新的空间。"
+          },
+          {
+            "type": "paragraph",
+            "text": "与此同时，阿里健康进一步聚焦家庭健康管理，并于12月宣布与千问开展战略合作，将医药供应链及履约能力接入AI应用。"
+          },
+          {
+            "type": "paragraph",
+            "text": "至此，阿里系医疗AI逐渐形成两条发展路径："
+          },
+          {
+            "type": "paragraph",
+            "text": "氢离子深耕医生端专业医学智能，阿里健康探索家庭健康管理与医疗服务执行。"
+          }
+        ]
+      },
+      {
+        "id": "clinical-evaluation",
+        "title": "02｜产品力：三年之约的第一份临床答卷",
+        "blocks": [
+          {
+            "type": "image",
+            "src": "/blog/assets/alibaba-health-ai-company-profile/benchmark.webp",
+            "alt": "氢离子在山甲实验室 4 至 11 月医生端测评中的位置",
+            "width": 1081,
+            "height": 1921
+          },
+          {
+            "type": "paragraph",
+            "text": "2026年5月至11月，山甲实验室对氢离子开展了7期独立医生端测评，覆盖心内科首诊、儿童口腔诊疗、离院沟通等临床场景。"
+          },
+          {
+            "type": "paragraph",
+            "text": "响应效率是氢离子全年最为稳定的产品优势。"
+          },
+          {
+            "type": "paragraph",
+            "text": "在7月、8月、10月及11月四期具有独立耗时记录的测评中，氢离子的生成速度均位列同场第一，平均耗时介于20.33至36.83秒之间。"
+          },
+          {
+            "type": "paragraph",
+            "text": "对于临床工作时间高度碎片化的医生而言，响应效率是影响产品使用体验的重要因素。"
+          },
+          {
+            "type": "paragraph",
+            "text": "氢离子在医学信息组织与语言转译方面同样展现出了较好的能力。"
+          },
+          {
+            "type": "paragraph",
+            "text": "6月心内科首诊测评中，其结构化与语言转译得分率达到96.2%，超过同场通用产品的85.2%及其他医疗垂直产品的58.9%。"
+          },
+          {
+            "type": "paragraph",
+            "text": "10月儿童口腔离院沟通测评中，氢离子以66.67分位列17款产品中的第4名、医疗垂直产品第2名。"
+          },
+          {
+            "type": "paragraph",
+            "text": "三轮回答全部通过，综合成绩超过同期参测的OpenEvidence。"
+          },
+          {
+            "type": "paragraph",
+            "text": "在这一任务中，氢离子能够指导年轻医生向患儿奶奶解释病情，通过家属复述确认其对医嘱的理解，并建议进一步联系患儿父母，完善家庭照护沟通。"
+          },
+          {
+            "type": "paragraph",
+            "text": "这一表现体现了医学AI在辅助年轻医生、改善医患沟通及提高医学信息传递效率方面的价值。"
+          },
+          {
+            "type": "paragraph",
+            "text": "不过，在复杂临床诊疗任务中，氢离子的表现仍然存在较大波动。"
+          },
+          {
+            "type": "paragraph",
+            "text": "7月心内科首诊测评中，氢离子能够较好地排列诊断优先级，却出现了补写患者未曾提供的症状的问题。"
+          },
+          {
+            "type": "paragraph",
+            "text": "8月双科测评中，其部分回答混淆了药品规格与患者实际服用剂量，并出现儿童口腔牙位定位错误。"
+          },
+          {
+            "type": "paragraph",
+            "text": "11月儿童口腔诊中与诊后测评中，牙位识别及处方信息保真问题再次出现，最终综合得分为零。"
+          },
+          {
+            "type": "paragraph",
+            "text": "值得说明的是，当期评价规则较为严格，23个参测配置中共有11个取得零分。"
+          },
+          {
+            "type": "paragraph",
+            "text": "从横向竞争来看，氢离子在部分场景中超过了OpenEvidence及千问，但尚未在本年度覆盖的临床任务中建立稳定的综合优势。"
+          },
+          {
+            "type": "paragraph",
+            "text": "这些结果揭示了循证医学AI发展过程中的一个重要问题。"
+          },
+          {
+            "type": "paragraph",
+            "text": "医学证据的可靠获取、患者事实的准确理解与临床知识的个体化应用，共同决定了医学AI的临床能力。"
+          },
+          {
+            "type": "paragraph",
+            "text": "即使引用的医学文献真实可靠，如果模型错误理解了患者的病史、症状或用药信息，最终诊疗建议仍可能出现偏差。"
+          },
+          {
+            "type": "paragraph",
+            "text": "当然，山甲今年的测评主要聚焦临床诊疗任务，尚未充分覆盖国际医学期刊全文检索及循证忠实性等专项能力，因此仍需进一步研究氢离子的医学版权优势向实际产品力的转化程度。"
+          },
+          {
+            "type": "paragraph",
+            "text": "如何在保持响应效率的同时，提高复杂临床任务的可靠性，将是氢离子下一阶段值得重点突破的方向。"
+          }
+        ]
+      },
+      {
+        "id": "business-model",
+        "title": "03｜商业化：医生信任背后的产业价值",
+        "blocks": [
+          {
+            "type": "image",
+            "src": "/blog/assets/alibaba-health-ai-company-profile/business-model.webp",
+            "alt": "氢离子的医生会员、医学内容授权与服务交付示意图",
+            "width": 1081,
+            "height": 1921
+          },
+          {
+            "type": "paragraph",
+            "text": "尽管年初提出暂不考虑商业化，氢离子团队从立项之初便对未来的商业模式进行了思考。"
+          },
+          {
+            "type": "paragraph",
+            "text": "在王祥志看来，医生订阅收费具有一定的探索空间，而药企的专业医学信息传播需求，可能成为氢离子更重要的长期商业机会。"
+          },
+          {
+            "type": "paragraph",
+            "text": "这一思路与OpenEvidence具有一定相似性。"
+          },
+          {
+            "type": "paragraph",
+            "text": "传统医药学术推广主要依赖医药代表、学术会议及专业医学平台。"
+          },
+          {
+            "type": "paragraph",
+            "text": "随着医生逐渐养成使用AI解决医学问题的习惯，医学AI有机会成为新的学术信息传播渠道。"
+          },
+          {
+            "type": "paragraph",
+            "text": "当医生主动查询某种疾病的最新治疗进展时，相关临床研究、药物证据及学术信息便具备了更加明确的应用场景。"
+          },
+          {
+            "type": "paragraph",
+            "text": "11月11日，王祥志在接受路透社采访时透露，氢离子正在考虑将药企希望推广的相关医学研究与临床证据呈现在AI回答旁边。"
+          },
+          {
+            "type": "paragraph",
+            "text": "氢离子产业生态及商业战略负责人殷杰也在《经济观察报》的采访中表示："
+          },
+          {
+            "type": "paragraph",
+            "text": "团队正在探索答案之外的医学延伸阅读服务，并强调药企商业合作不应介入医学答案的生成。"
+          },
+          {
+            "type": "paragraph",
+            "text": "截至相关采访披露时，药企合作模式仍处于探索阶段。"
+          },
+          {
+            "type": "paragraph",
+            "text": "与此同时，氢离子已经推出会员收费项目，并在评估面向医生的免费基础版本。"
+          },
+          {
+            "type": "paragraph",
+            "text": "从年初优先服务医生，到年末逐渐探索付费权益及药企服务，氢离子的商业化路径正在变得更加具体。"
+          },
+          {
+            "type": "paragraph",
+            "text": "背靠阿里健康长期积累的医药产业资源、药企合作经验，以及阿里巴巴集团的技术与资本支持，氢离子具备探索这一商业模式的良好基础。"
+          },
+          {
+            "type": "paragraph",
+            "text": "但医学AI商业化具有特殊性。"
+          },
+          {
+            "type": "paragraph",
+            "text": "药企需要更加高效地传播临床研究成果，医生需要客观、全面、可靠的医学证据，而患者最终需要获得适合自身情况的诊疗方案。"
+          },
+          {
+            "type": "paragraph",
+            "text": "如何在这三方之间建立可持续的价值关系，是医学AI商业化必须面对的问题。"
+          },
+          {
+            "type": "paragraph",
+            "text": "对于氢离子而言，医学答案的独立性、商业内容的透明度以及临床建议的公允性，都将直接影响医生的长期使用意愿。"
+          },
+          {
+            "type": "paragraph",
+            "text": "医生的信任，既是医学AI创造临床价值的前提，也是其实现长期商业价值的重要资产。"
+          },
+          {
+            "type": "paragraph",
+            "text": "阿里愿意给予氢离子三年的发展时间，而这三年真正需要积累的，或许正是医生对产品的信任。"
+          }
+        ]
+      },
+      {
+        "id": "conclusion",
+        "title": "写在最后",
+        "blocks": [
+          {
+            "type": "image",
+            "src": "/blog/assets/alibaba-health-ai-company-profile/launch.webp",
+            "alt": "阿里健康医学 AI 助手氢离子正式发布现场",
+            "width": 831,
+            "height": 521
+          },
+          {
+            "type": "paragraph",
+            "text": "回顾2026年，氢离子完成了权威医学内容、专业技术体系及长期资本支持的重要布局，并在响应效率与部分医生服务场景中展现出产品价值。"
+          },
+          {
+            "type": "paragraph",
+            "text": "从医学知识获取到复杂临床决策，从服务医生到创造产业价值，氢离子仍有很长的路要走。"
+          },
+          {
+            "type": "paragraph",
+            "text": "三年时间，体现了阿里对专业医学AI的战略耐心。"
+          },
+          {
+            "type": "paragraph",
+            "text": "而医生是否愿意给予氢离子三年的信任，取决于每一次真实的临床体验。"
+          },
+          {
+            "type": "paragraph",
+            "text": "山甲实验室将持续关注。"
+          },
+          {
+            "type": "image",
+            "src": "/blog/assets/alibaba-health-ai-company-profile/closing-card.webp",
+            "alt": "山甲实验室 2026 年 AI 医疗年度观察",
+            "width": 1052,
+            "height": 1148
+          }
+        ]
+      }
+    ],
+    "sourceUrl": "https://mp.weixin.qq.com/s/RFZOOnXg3PfTwXh1mi5KNg",
+    "sourceHash": "7be639bc10b1cea49b8558978460ab85198b2430cb03f8e683ad2d38aed8c164",
+    "coverHash": "39a404d7a7374aa06414514e30e0882da9761222f6f91ae1d492ff16d9f2a061"
+  },
+  {
     "slug": "baichuan-ai-company-profile",
     "title": "百川智能：造AI医生的大模型公司",
     "series": "企业志",
