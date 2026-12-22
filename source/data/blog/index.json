@@ -1,5 +1,21 @@
 [
   {
+    "slug": "bytedance-healthcare-ai-company-profile",
+    "title": "字节跳动：豆包小荷背后的万亿医疗大战略",
+    "series": "企业志",
+    "author": "山甲实验室",
+    "category": "企业志",
+    "publishedAt": "2026-12-22",
+    "updatedAt": "2026-12-22",
+    "featured": true,
+    "excerpt": "从六年医疗布局到豆包与小荷的医患端实测，复盘字节跳动的医疗智能战略、专业能力和商业化探索。",
+    "cover": "/blog/assets/bytedance-healthcare-ai-company-profile/cover.webp",
+    "coverAlt": "字节跳动企业志封面：两位医生的插画",
+    "coverWidth": 839,
+    "coverHeight": 430,
+    "voiceCount": 0
+  },
+  {
     "slug": "alibaba-health-ai-company-profile",
     "title": "阿里健康：三年不考虑AI医疗商业化",
     "series": "企业志",
