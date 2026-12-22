@@ -20,3 +20,5 @@
 ### Blog view counts
 
 GitHub Pages remains a static export. The public blog counter uses the PangolinLab Sites Worker at `https://pangolinlab.vincentlyu.chatgpt.site/api/blog/views`; its D1 table is shared by the Site and www.shanjialab.com. The static client omits credentials, and the Worker grants CORS to the canonical www origin. If that endpoint is unavailable, articles and navigation continue to work, counts are hidden, and the featured section falls back to the latest three posts. If the API hostname or canonical domain changes, update the client endpoint and Worker origin allowlist together.
+
+Qualified reads count once per independently opened article after five continuous visible seconds. A new page visit may count again without a 30-minute browser cooldown. Network retries reuse one random per-visit receipt; the Sites Worker deduplicates it atomically and expires receipts after 24 hours. No existing aggregate count is reset. Deploy the matching Sites backend (including its additive receipt-table migration and current article index) before deploying this client.
