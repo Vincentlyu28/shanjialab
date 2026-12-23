@@ -1,3 +1,4 @@
+import {organizationFounders} from '@/lib/founders';
 import {languageAlternates} from '@/lib/seo-content';
 import type {Metadata} from 'next';
 import {SITE_ORIGIN,SITE_NAME,SITE_DESCRIPTION,siteUrl} from '@/lib/seo';
@@ -21,7 +22,7 @@ const organization = {
   name: '山甲实验室',
   alternateName: ['PangolinLab','Shanjia Lab'],
   url: SITE_ORIGIN+'/',
-  logo: siteUrl('/assets/shanjia-logo-search.png'),
+  logo: siteUrl('/assets/shanjia-logo-search.png'), founder:organizationFounders,
   description: SITE_DESCRIPTION,
 };
 const website = {

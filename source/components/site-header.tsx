@@ -87,7 +87,7 @@ export function SiteFooter(_props: {home?:boolean} = {}) {
                 <a href="https://weixin.qq.com/sph/A00Tx28MYf" target="_blank" rel="noopener noreferrer">{tr("视频号")}</a>
                 <a href="https://xhslink.com/o/8ktLWDa8sCw" target="_blank" rel="noopener noreferrer">{tr("小红书")}</a>
                 <a href="https://www.zhihu.com/people/7e2396a56887c8889d89085b291f2ea8" target="_blank" rel="noopener noreferrer">{tr("知乎")}</a>
-                <a href="https://x.com/LyuVincent/status/2128011475201691672?a=gMXDpQkb-bl9bcX2sv0&amp;s=20" target="_blank" rel="noopener noreferrer">X</a>
+                <a href="https://x.com/LyuVincent" target="_blank" rel="noopener noreferrer">X</a>
               </nav>
             </div>
           </div>

@@ -1,4 +1,5 @@
 'use client';
+import './founder-profile.css';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { SiteHeader, SiteFooter } from '@/components/site-header';
 import { useSiteLanguage } from '@/components/site-language';
@@ -27,7 +28,7 @@ export default function AboutContent() {
       <div className="sj-about-founders">{c.people.map(p=><article key={p.img} className="sj-about-founder">
         <figure className={'sj-about-portrait '+p.img}><div className="sj-about-portrait-frame"><img src={'/assets/about/'+p.img+'.webp'} alt={p.name} decoding="async"/></div></figure>
         <div className="sj-about-bio"><p className="sj-about-kicker">{p.label}</p><h3>{p.name} <span>{p.roman}</span></h3><p className="sj-about-role">{p.role}</p><p>{p.summary}</p>
-          <details><summary>{c.read}</summary><div>{p.bio.map(t=><p key={t}>{t}</p>)}<blockquote>{p.quote}</blockquote></div></details>
+          <a className="sj-founder-profile-link" href={(locale==='en'?'/en':'')+'/about/'+p.img+'/'}>{locale==='en'?'View profile':'查看个人主页'}</a><details><summary>{c.read}</summary><div>{p.bio.map(t=><p key={t}>{t}</p>)}<blockquote>{p.quote}</blockquote></div></details>
         </div>
       </article>)}</div>
     </section>

@@ -57,6 +57,7 @@ sitemap = ET.parse(root/'sitemap.xml')
 urls = [node.text for node in sitemap.findall('s:url/s:loc', ns)]
 expected = {origin+'/' + (section+'/' if section else '') for section in ['', 'evaluations', 'hospital', 'blog', 'papers', 'about']}
 expected.update(origin+'/blog/'+p.parent.name+'/' for p in (root/'blog').glob('*/index.html'))
+expected.update(origin+'/'+p.parent.relative_to(root).as_posix()+'/' for p in (root/'about').glob('*/index.html'))
 expected.update(origin+'/'+p.parent.relative_to(root).as_posix()+'/' for p in (root/'hospital/tools').glob('*/index.html'))
 expected.update(origin+'/'+p.parent.relative_to(root).as_posix()+'/' for p in (root/'papers').glob('*/index.html'))
 expected.update(origin+'/'+p.parent.relative_to(root).as_posix()+'/' for p in (root/'en').rglob('index.html'))
@@ -99,6 +100,10 @@ for url in urls:
     assert {"/favicon.ico", "/favicon-96.png"} <= seo.icons, (file, seo.icons)
     if '/blog/' in url and url.rstrip('/').split('/')[-1]!='blog':
         assert any(json.loads(data).get('@type')=='Article' for data in seo.ld),file
+    if '/about/' in url and url.rstrip('/').split('/')[-1] in ('vincent-lyu','junjie-pang'):
+        profile=next(d for d in map(json.loads,seo.ld) if d.get('@type')=='ProfilePage')
+        assert profile['url']==url and profile['mainEntity']['@type']=='Person',file
+        assert profile['mainEntity']['@id']==origin+'/about/'+url.rstrip('/').split('/')[-1]+'/#person',file
     if url == origin+'/':
         types = {json.loads(data).get('@type') for data in seo.ld}
         assert {'Organization','WebSite'} <= types, types
