@@ -1,5 +1,22 @@
 [
   {
+    "slug": "jd-health-ai-company-profile",
+    "title": "京东健康：最不急于变现的AI医疗玩家",
+    "series": "企业志",
+    "author": "山甲实验室",
+    "category": "企业志",
+    "publishedAt": "2026-12-23",
+    "updatedAt": "2026-12-23",
+    "featured": true,
+    "excerpt": "从医药供应链、医患双端实测到生态协同，复盘京东健康的专业能力与AI医疗商业化探索。",
+    "cover": "/blog/assets/jd-health-ai-company-profile/cover.webp",
+    "coverAlt": "京东健康企业志封面：京东健康品牌展台",
+    "coverWidth": 876,
+    "coverHeight": 450,
+    "source": "jd-health-ai-company-profile.json",
+    "format": "structured"
+  },
+  {
     "slug": "bytedance-healthcare-ai-company-profile",
     "title": "字节跳动：豆包小荷背后的万亿医疗大战略",
     "series": "企业志",
