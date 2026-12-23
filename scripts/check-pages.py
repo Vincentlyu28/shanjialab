@@ -74,11 +74,14 @@ class SEO(HTMLParser):
     def __init__(self):
         super().__init__()
         self.canonicals = []
+        self.lang = None
         self.icons = set()
         self.ld = []
         self.in_ld = False
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == 'html':
+            self.lang=attrs.get('lang')
         if tag == 'link' and 'icon' in attrs.get('rel','').split():
             self.icons.add(attrs.get('href'))
         if tag == 'link' and 'canonical' in attrs.get('rel','').split():
@@ -96,6 +99,7 @@ for url in urls:
     file = root / unquote(urlsplit(url).path).lstrip('/') / 'index.html'
     seo = SEO()
     seo.feed(file.read_text())
+    assert seo.lang == ('en' if urlsplit(url).path.startswith('/en/') else 'zh-CN'), (file,seo.lang)
     assert seo.canonicals == [url], (file, seo.canonicals, url)
     assert {"/favicon.ico", "/favicon-96.png"} <= seo.icons, (file, seo.icons)
     if '/blog/' in url and url.rstrip('/').split('/')[-1]!='blog':

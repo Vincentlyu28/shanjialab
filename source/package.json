@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "next dev --webpack",
-    "build": "next build --webpack"
+    "build": "next build --webpack && node scripts/fix-export-languages.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

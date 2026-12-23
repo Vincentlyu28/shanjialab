@@ -27,5 +27,5 @@ export const metadata: Metadata = {
   },
 };
 export default function RootLayout({children}: Readonly<{children:React.ReactNode}>) {
-  return <html lang="zh-CN"><body><SiteLanguageProvider>{children}<ReadingTools/></SiteLanguageProvider></body></html>;
+  return <html lang="zh-CN" suppressHydrationWarning><body><SiteLanguageProvider>{children}<ReadingTools/></SiteLanguageProvider></body></html>;
 }
