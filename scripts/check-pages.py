@@ -57,6 +57,9 @@ sitemap = ET.parse(root/'sitemap.xml')
 urls = [node.text for node in sitemap.findall('s:url/s:loc', ns)]
 expected = {origin+'/' + (section+'/' if section else '') for section in ['', 'evaluations', 'hospital', 'blog', 'papers', 'about']}
 expected.update(origin+'/blog/'+p.parent.name+'/' for p in (root/'blog').glob('*/index.html'))
+expected.update(origin+'/'+p.parent.relative_to(root).as_posix()+'/' for p in (root/'hospital/tools').glob('*/index.html'))
+expected.update(origin+'/'+p.parent.relative_to(root).as_posix()+'/' for p in (root/'papers').glob('*/index.html'))
+expected.update(origin+'/'+p.parent.relative_to(root).as_posix()+'/' for p in (root/'en').rglob('index.html'))
 assert set(urls) == expected and len(urls) == len(expected), ('Sitemap URL mismatch', urls, sorted(expected))
 # Protect both the conventional favicon path and the square logo used in metadata.
 ico = (root/'favicon.ico').read_bytes()
@@ -94,6 +97,8 @@ for url in urls:
     seo.feed(file.read_text())
     assert seo.canonicals == [url], (file, seo.canonicals, url)
     assert {"/favicon.ico", "/favicon-96.png"} <= seo.icons, (file, seo.icons)
+    if '/blog/' in url and url.rstrip('/').split('/')[-1]!='blog':
+        assert any(json.loads(data).get('@type')=='Article' for data in seo.ld),file
     if url == origin+'/':
         types = {json.loads(data).get('@type') for data in seo.ld}
         assert {'Organization','WebSite'} <= types, types

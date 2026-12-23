@@ -1,14 +1,13 @@
-import type { MetadataRoute } from 'next';
-import { blogArticles } from '@/lib/blog-content';
-import { blogHref } from '@/lib/blog';
-import { siteUrl } from '@/lib/seo';
-
-// GitHub Pages uses the static export; no request-time server is available.
-export const dynamic = 'force-static';
-export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ['/', '/evaluations/', '/hospital/', '/blog/', '/papers/', '/about/'];
-  return [
-    ...pages.map(path => ({url: siteUrl(path)})),
-    ...blogArticles.map(post => ({url: siteUrl(blogHref(post.slug))})),
-  ];
+import type {MetadataRoute} from 'next';
+import {blogArticles} from '@/lib/blog-content';
+import {blogHref} from '@/lib/blog';
+import {papers} from '@/lib/papers';
+import {tools} from '@/app/hospital/v4/curated-tools';
+import {siteUrl} from '@/lib/seo';
+export const dynamic='force-static';
+export default function sitemap():MetadataRoute.Sitemap{
+ const pages=['/','/evaluations/','/hospital/','/blog/','/papers/','/about/'];
+ const zh=[...pages,...blogArticles.map(p=>blogHref(p.slug)),...papers.map(p=>'/papers/'+p.id+'/'),...tools.map(t=>'/hospital/tools/'+t.id+'/')];
+ const en=['/en/','/en/about/','/en/blog/','/en/evaluations/','/en/hospital/',...tools.map(t=>'/en/hospital/tools/'+t.id+'/'),...blogArticles.map(p=>'/en'+blogHref(p.slug))];
+ return [...zh,...en].map(path=>({url:siteUrl(path)}));
 }

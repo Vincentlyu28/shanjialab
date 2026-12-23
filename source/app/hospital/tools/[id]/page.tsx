@@ -1,3 +1,4 @@
+import {languageAlternates} from '@/lib/seo-content';
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
 import {siteUrl} from '@/lib/seo';
@@ -10,7 +11,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
  const {id}=await params;
  const t=tools.find(x=>x.id===id);
  if(!t)return {};
- return {title:{absolute:t.name+' · 山甲医院 · 山甲实验室'},description:t.desc[0],alternates:{canonical:siteUrl('/hospital/tools/'+id+'/')}};
+ return {title:{absolute:t.name+' · 山甲医院 · 山甲实验室'},description:t.desc[0],alternates:languageAlternates('/hospital/tools/'+id+'/')};
 }
 export default async function HospitalToolPage({params}:Props){
  const {id}=await params;

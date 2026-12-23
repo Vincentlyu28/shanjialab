@@ -1,3 +1,4 @@
+import {languageAlternates} from '@/lib/seo-content';
 import type {Metadata} from 'next';
 import {SITE_ORIGIN,SITE_NAME,SITE_DESCRIPTION,siteUrl} from '@/lib/seo';
 import {SiteHeader,SiteFooter} from '@/components/site-header';
@@ -6,7 +7,7 @@ import './garden.css';
 
 export const metadata: Metadata = {
   title: {absolute: '山甲实验室｜独立医疗 AI 测评与研究'},
-  alternates: {canonical: SITE_ORIGIN+'/'},
+  alternates:languageAlternates('/'),
   openGraph: {
     type: 'website', siteName: SITE_NAME, locale: 'zh_CN',
     title: SITE_NAME+' | AI医疗第三方测评与研究',

@@ -1,4 +1,5 @@
 'use client';
+import {localizedHref} from '@/lib/language-routes';
 
 import {useEffect,useState} from 'react';
 import {Activity, BookOpen, Calculator, Globe2, Microscope, Pause, Play, Search, Stethoscope, X} from 'lucide-react';
@@ -77,7 +78,7 @@ export default function CuratedTools({q,setQ}){
             <ToolPreview tool={tool} en={en}/>
             <span className={styles.deckTitle}><span><strong>{val(tool.title)}</strong><small>{tool.author}</small></span><span>{val(tool.specialty)}</span></span>
             {depth===0
-              ? <a className={styles.deckTarget} href={detailHref(tool)} aria-label={L('查看详情：','View details: ')+tool.name} onFocus={()=>setCardFocused(true)} onBlur={()=>setCardFocused(false)}/>
+              ? <a className={styles.deckTarget} href={localizedHref(detailHref(tool),locale)} aria-label={L('查看详情：','View details: ')+tool.name} onFocus={()=>setCardFocused(true)} onBlur={()=>setCardFocused(false)}/>
               : depth<3 && <button className={styles.deckTarget} type="button" aria-label={L('移到最前：','Bring to front: ')+tool.name} onClick={()=>setSlide(index)}/>}
           </div>;
         })}

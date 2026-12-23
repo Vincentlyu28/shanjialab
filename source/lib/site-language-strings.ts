@@ -1,4 +1,6 @@
 const english:Readonly<Record<string,string>> = {
+  "看实测回答，核对原文，也看清结论的边界。":"Examine real model responses, check original sources, and understand the limits of each conclusion.",
+  "查看山甲测评":"Explore our evaluations",
   "字节跳动：豆包小荷背后的万亿医疗大战略": "ByteDance: The Trillion-Yuan Healthcare Strategy Behind Doubao and Xiaohe",
   "企业志｜字节跳动：豆包小荷背后的万亿医疗大战略": "Company Profile | ByteDance: The Trillion-Yuan Healthcare Strategy Behind Doubao and Xiaohe",
   "从六年医疗布局到豆包与小荷的医患端实测，复盘字节跳动的医疗智能战略、专业能力和商业化探索。": "From six years of healthcare investment to clinical evaluations of Doubao and Xiaohe, we examine ByteDance’s healthcare intelligence strategy, professional capabilities and commercialization.",

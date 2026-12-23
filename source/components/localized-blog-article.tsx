@@ -1,4 +1,5 @@
 'use client';
+import {localizedHref} from '@/lib/language-routes';
 
 import {useSiteLanguage} from '@/components/site-language';
 import {sitePath} from '@/lib/site-path';
@@ -19,7 +20,7 @@ export default function LocalizedBlogArticle({post}:{post:BlogArticle}){
   const {locale,tr}=useSiteLanguage();
 
   return <><SiteHeader active="blog"/><main id="main" className="blog-article" tabIndex={-1}>
-    <a className="blog-back" href={sitePath("/blog/")}><ArrowLeft size={16} aria-hidden="true"/>{tr("全部博客")}</a>
+    <a className="blog-back" href={localizedHref("/blog/",locale)}><ArrowLeft size={16} aria-hidden="true"/>{tr("全部博客")}</a>
     <header className="blog-article-heading" id="article-top"><p className="blog-eyebrow">{tr(post.category)} / {tr(post.series)}</p><h1>{tr(post.title)}</h1><div className="blog-article-meta"><span>@{tr(post.author)}</span><time dateTime={post.publishedAt}>{locale==="en"?new Intl.DateTimeFormat("en-US",{dateStyle:"long",timeZone:"UTC"}).format(new Date(post.publishedAt)):blogDate(post.publishedAt)}</time><BlogArticleViews slug={post.slug} initial={null}/>{post.voiceCount>0&&<span>{post.voiceCount} {tr("位受访者")}</span>}</div></header>
     <figure className="blog-article-cover"><img src={sitePath(post.cover)} alt={tr(post.coverAlt)} width={post.coverWidth} height={post.coverHeight} loading="eager"/></figure>
     <div className="blog-reading-layout"><aside className="blog-desktop-outline"><h2>{tr("阅读目录")}</h2><nav aria-label={tr("文章目录")}><Contents post={post}/></nav></aside>
@@ -33,7 +34,7 @@ export default function LocalizedBlogArticle({post}:{post:BlogArticle}){
         {!post.sections&&<section id="opening" data-reading-section data-reading-label={tr("引言")} aria-label={tr("引言")} className="blog-opening">{post.intro.map((paragraph,i)=><p key={i} className={paragraph.startsWith('如果未来 AI')?'blog-main-question':undefined}>{tr(paragraph)}</p>)}</section>}
         {post.voices.length>0&&<section id="voices" aria-labelledby="voices-title"><div className="blog-body-heading"><h2 id="voices-title">{tr("他们的原话")}</h2><span>{post.voices.length} {tr("位受访者 · 按原文顺序")}</span></div>{post.voices.map((voice,i)=><section className="blog-voice" data-reading-section data-reading-label={tr(voice.name)} id={voice.id} key={voice.id}><header><span className="blog-voice-number" aria-hidden="true">{String(i+1).padStart(2,'0')}</span><div><h3>{tr(voice.name)}</h3><p className="blog-voice-identity">{tr(voice.identity)}</p></div></header><blockquote>{voice.paragraphs.map((paragraph,j)=><p key={j}>{tr(paragraph)}</p>)}</blockquote></section>)}</section>}
         {post.reflection.length>0&&<section id="reflection" data-reading-section data-reading-label={tr("什么应该留下？")} className="blog-reflection" aria-labelledby="reflection-title"><h2 id="reflection-title">{tr("什么应该留下？")}</h2>{post.reflection.map((paragraph,i)=><p key={i}>{tr(paragraph)}</p>)}</section>}
-        <footer className="blog-reading-footer" data-reading-end><a href={sitePath("/blog/")}><ArrowLeft size={16} aria-hidden="true"/>{tr("返回博客")}</a><a href="#article-top">{tr("回到文章开头")}<ArrowUp size={16} aria-hidden="true"/></a></footer>
+        <footer className="blog-reading-footer" data-reading-end><a href={localizedHref("/blog/",locale)}><ArrowLeft size={16} aria-hidden="true"/>{tr("返回博客")}</a><a href="#article-top">{tr("回到文章开头")}<ArrowUp size={16} aria-hidden="true"/></a></footer>
       </article>
     </div>
   </main><SiteFooter/></>;

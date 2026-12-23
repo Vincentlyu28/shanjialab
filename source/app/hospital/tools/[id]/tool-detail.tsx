@@ -1,4 +1,5 @@
 'use client';
+import {localizedHref} from '@/lib/language-routes';
 import {ExternalLink, FolderCode} from 'lucide-react';
 import {useSiteLanguage} from '@/components/site-language';
 import {SiteFooter, SiteHeader} from '@/components/site-header';
@@ -76,8 +77,8 @@ export default function ToolDetail({id}:{id:string}){
   <SiteHeader active="hospital"/>
   <main className={styles.market} id="main">
     <nav aria-label={L('当前位置','Breadcrumb')} className={styles.crumb}>
-      <a href="/hospital/">{L('山甲医院','Shanjia Hospital')}</a><span aria-hidden="true">/</span>
-      <a href="/hospital/#hospital-directory">{L('浏览工具','Browse tools')}</a><span aria-hidden="true">/</span>
+      <a href={localizedHref("/hospital/",locale)}>{L('山甲医院','Shanjia Hospital')}</a><span aria-hidden="true">/</span>
+      <a href={localizedHref("/hospital/#hospital-directory",locale)}>{L('浏览工具','Browse tools')}</a><span aria-hidden="true">/</span>
       <span aria-current="page">{tool.name}</span>
     </nav>
     <header className={styles.profileHero}>
@@ -114,7 +115,7 @@ export default function ToolDetail({id}:{id:string}){
     </div>
     <section className={styles.profileRelated} aria-labelledby="related-tools">
       <h2 id="related-tools">{L('继续逛工具','Keep browsing')}</h2>
-      <div className={styles.profileRelatedLinks}>{related.map(t=><a key={t.id} href={'/hospital/tools/'+t.id+'/'}>{t.name}</a>)}<a href="/hospital/#hospital-directory">{L('返回全部工具','Back to all tools')}</a></div>
+      <div className={styles.profileRelatedLinks}>{related.map(t=><a key={t.id} href={localizedHref('/hospital/tools/'+t.id+'/',locale)}>{t.name}</a>)}<a href={localizedHref("/hospital/#hospital-directory",locale)}>{L('返回全部工具','Back to all tools')}</a></div>
     </section>
   </main>
   <SiteFooter/>

@@ -1,4 +1,5 @@
 'use client';
+import {localizedHref} from '@/lib/language-routes';
 import {useSiteLanguage} from '@/components/site-language';
 import {SiteLanguageSwitch} from './site-language';
 import {sitePath} from '@/lib/site-path';
@@ -30,16 +31,16 @@ export function SiteHeader({ active = 'home' }: SiteHeaderProps) {
     <a className="skip-link" href="#main">{tr("跳到主要内容")}</a>
     <header ref={headerRef} className="site-header" data-brand="research">
       <div className="site-header-inner">
-        <a className="site-brand" href={sitePath("/")} aria-label={tr("山甲实验室，返回首页")}>
+        <a className="site-brand" href={localizedHref("/",locale)} aria-label={tr("山甲实验室，返回首页")}>
           <img src={sitePath("/assets/shanjia-logo.png")} width="90" height="58" alt={tr("山甲实验室标志")}/>
           <span className="brand-wordmark">{tr("山甲实验室")}</span>
         </a>
         <nav className="site-nav" aria-label={tr("主导航")}>
-          <a href={sitePath("/evaluations/")} aria-current={section === 'evaluations' ? 'page' : undefined}>{tr("山甲测评")}</a>
-          <a href={sitePath("/hospital/")} aria-current={section === 'hospital' ? 'page' : undefined}>{tr("山甲医院")}</a>
-          <a href={sitePath("/blog/")} aria-current={section === 'blog' ? 'page' : undefined}>{tr("山甲博客")}</a>
+          <a href={localizedHref("/evaluations/",locale)} aria-current={section === 'evaluations' ? 'page' : undefined}>{tr("山甲测评")}</a>
+          <a href={localizedHref("/hospital/",locale)} aria-current={section === 'hospital' ? 'page' : undefined}>{tr("山甲医院")}</a>
+          <a href={localizedHref("/blog/",locale)} aria-current={section === 'blog' ? 'page' : undefined}>{tr("山甲博客")}</a>
           <a href={sitePath("/papers/")} aria-current={section === 'papers' ? 'page' : undefined}>{tr("论文精读")}</a>
-          <a href={sitePath("/about/")} aria-current={section === 'about' ? 'page' : undefined}>{tr("关于我们")}</a>
+          <a href={localizedHref("/about/",locale)} aria-current={section === 'about' ? 'page' : undefined}>{tr("关于我们")}</a>
         </nav>
         <div className="header-account"><SiteLanguageSwitch/></div>
       </div>
@@ -70,11 +71,11 @@ export function SiteFooter(_props: {home?:boolean} = {}) {
         <section className="lab-footer-brand" aria-labelledby="footer-brand-title">
           <p className="lab-footer-kicker">PangolinLab</p>
           <h2 id="footer-brand-title">{tr("穿三甲：打破壁垒，探寻AI与医疗的通路。")}</h2>
-          <a className="lab-footer-cta" href={sitePath("/evaluations/")}><LibraryBig size={17} strokeWidth={1.7} aria-hidden="true"/>查看山甲测评</a>
+          <a className="lab-footer-cta" href={localizedHref("/evaluations/",locale)}><LibraryBig size={17} strokeWidth={1.7} aria-hidden="true"/>{tr("查看山甲测评")}</a>
         </section>
         <nav className="lab-footer-resources" aria-labelledby="footer-resources-title">
           <h2 id="footer-resources-title">{tr("研究入口")}</h2>
-          <ul>{footerResources.map(({href, label}) => <li key={href}><a href={sitePath(href)}>{label==="关于我们"?tr(label):label}</a></li>)}</ul>
+          <ul>{footerResources.map(({href, label}) => <li key={href}><a href={localizedHref(sitePath(href),locale)}>{tr(label)}</a></li>)}</ul>
         </nav>
         <section className="lab-footer-contact" id="contact" aria-labelledby="footer-contact-title">
           <h2 id="footer-contact-title">{tr("联系山甲")}</h2>

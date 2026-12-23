@@ -41,7 +41,7 @@ function PaperCard({ paper, index }: { paper: LibraryPaper; index: number }) {
     <div className="pl-paper-body">
       <div className="pl-document-meta"><span>{paper.source}</span><span className="pl-reading-label">{paper.readingLabel}</span><time dateTime={paper.publishedAt}>{dateLabel(paper.publishedAt)}</time></div>
       {paper.award && <PaperAward award={paper.award} />}
-      <h3 id={'pl-title-' + paper.id}><a href={sitePath(paper.readHref)} target={paper.readExternal ? '_blank' : undefined} rel={paper.readExternal ? 'noreferrer' : undefined}>{paper.title}</a></h3>
+      <h3 id={'pl-title-' + paper.id}><a href={'/papers/'+encodeURIComponent(paper.id)+'/'}>{paper.title}</a></h3>
       <p className="pl-english" lang="en">{paper.englishTitle}</p>
       <p className="pl-summary">{paper.summary}</p>
       <div className="pl-card-bottom">
