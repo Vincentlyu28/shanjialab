@@ -1,5 +1,22 @@
 [
   {
+    "slug": "ant-health-ai-company-profile",
+    "title": "蚂蚁健康：以阿福为支点，撬动医、药、险与硬件协同",
+    "series": "企业志",
+    "author": "山甲实验室",
+    "category": "企业志",
+    "publishedAt": "2026-12-24",
+    "updatedAt": "2026-12-24",
+    "featured": true,
+    "excerpt": "从十二年医疗健康布局、医患双端独立测评到医、药、险与硬件协同，复盘蚂蚁健康的战略转型与商业探索。",
+    "cover": "/blog/assets/ant-health-ai-company-profile/cover.webp",
+    "coverAlt": "蚂蚁健康企业志封面：蚂蚁阿福发布现场",
+    "coverWidth": 1079,
+    "coverHeight": 548,
+    "source": "ant-health-ai-company-profile.json",
+    "format": "structured"
+  },
+  {
     "slug": "jd-health-ai-company-profile",
     "title": "京东健康：最不急于变现的AI医疗玩家",
     "series": "企业志",
