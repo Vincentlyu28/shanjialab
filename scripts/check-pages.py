@@ -76,6 +76,7 @@ class SEO(HTMLParser):
         self.canonicals = []
         self.lang = None
         self.icons = set()
+        self.alternates = {}
         self.ld = []
         self.in_ld = False
     def handle_starttag(self, tag, attrs):
@@ -86,6 +87,8 @@ class SEO(HTMLParser):
             self.icons.add(attrs.get('href'))
         if tag == 'link' and 'canonical' in attrs.get('rel','').split():
             self.canonicals.append(attrs.get('href'))
+        if tag == 'link' and attrs.get('hreflang'):
+            self.alternates[attrs['hreflang']] = attrs.get('href')
         if tag == 'script' and attrs.get('type') == 'application/ld+json':
             self.in_ld = True
             self.ld.append('')
@@ -102,6 +105,21 @@ for url in urls:
     assert seo.lang == ('en' if urlsplit(url).path.startswith('/en/') else 'zh-CN'), (file,seo.lang)
     assert seo.canonicals == [url], (file, seo.canonicals, url)
     assert {"/favicon.ico", "/favicon-96.png"} <= seo.icons, (file, seo.icons)
+    zh = origin + urlsplit(url).path.removeprefix('/en') if url.startswith(origin+'/en/') else url
+    en = origin+'/en'+urlsplit(zh).path
+    if zh in urls and en in urls:
+        assert seo.alternates == {'zh-CN': zh, 'en': en, 'x-default': zh}, (file, seo.alternates)
+    else:
+        assert not seo.alternates, (file, 'No translated version', seo.alternates)
+    if url == origin+'/en/':
+        typed = {json.loads(data).get('@type'):json.loads(data) for data in seo.ld}
+        assert {'Organization','WebSite','WebPage'} <= typed.keys()
+        assert typed['Organization']['@id'] == origin+'/#organization'
+        assert typed['Organization']['name'] == 'PangolinLab' and typed['Organization']['logo'] == origin+'/assets/shanjia-logo-search.png'
+        assert typed['WebSite']['@id'] == origin+'/#website'
+        assert typed['WebPage']['url'] == url and typed['WebPage']['inLanguage'] == 'en'
+        assert typed['WebPage']['isPartOf']['@id'] == origin+'/#website'
+        assert typed['WebPage']['about']['@id'] == origin+'/#organization'
     if '/blog/' in url and url.rstrip('/').split('/')[-1]!='blog':
         assert any(json.loads(data).get('@type')=='Article' for data in seo.ld),file
     if '/about/' in url and url.rstrip('/').split('/')[-1] in ('vincent-lyu','junjie-pang'):
