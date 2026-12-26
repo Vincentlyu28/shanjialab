@@ -85,3 +85,7 @@ body .blog-featured-heading>span{font-size:.875rem}
 body .blog-archive-byline{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .85rem}
 body .blog-archive-list .blog-view-count{margin-top:.35rem}
 body .blog-archive-byline .blog-view-count{margin-top:0}
+
+body .blog-citation{margin-top:36px;padding:4px 0 4px 18px;border-inline-start:2px solid var(--brand-rule);font:15px/1.8 var(--brand-font-reading);color:var(--brand-text);overflow-wrap:anywhere}
+body .blog-citation strong{display:block;font:600 14px/1.8 var(--brand-font-display);color:var(--brand-ink);margin-bottom:4px}
+body .blog-citation a{color:inherit;text-decoration:underline;text-underline-offset:3px}

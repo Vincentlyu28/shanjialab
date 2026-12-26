@@ -67,6 +67,14 @@ from datetime import date
 from email.utils import parsedate_to_datetime
 blog_index = json.loads((root.parent/'data/blog/index.json').read_text())
 article_dates = {origin + prefix + '/blog/' + post['slug'] + '/': post.get('updatedAt') or post['publishedAt'] for post in blog_index for prefix in ('', '/en')}
+posts = {post['slug']: post for post in blog_index}
+records = json.loads((root.parent/'data/blog/articles.json').read_text())
+assert len(posts) == len(records) == len(blog_index) and posts, 'Duplicate or missing articles'
+assert {r['slug'] for r in records} == set(posts), 'Blog archive and article records differ'
+for record in records:
+    for field in ('title', 'author', 'excerpt', 'publishedAt', 'updatedAt', 'category'):
+        assert record[field] == posts[record['slug']][field], (record['slug'], field)
+assert set(article_dates) <= set(urls), 'Missing article URLs in sitemap'
 for node in sitemap.findall('s:url', ns):
     url = node.findtext('s:loc', namespaces=ns)
     if url in article_dates:
@@ -78,6 +86,11 @@ items = feed.findall('channel/item')
 assert len(items) == len(blog_index)
 assert {item.findtext('link') for item in items} == {origin + '/blog/' + post['slug'] + '/' for post in blog_index}
 assert all(item.findtext('guid') == item.findtext('link') and item.findtext('title') and parsedate_to_datetime(item.findtext('pubDate')) for item in items)
+for item in items:
+    post = posts[item.findtext('link').rstrip('/').split('/')[-1]]
+    assert item.findtext('title') == post['title'], post['slug']
+    assert item.findtext('{http://purl.org/dc/elements/1.1/}creator') == post['author'], post['slug']
+    assert parsedate_to_datetime(item.findtext('pubDate')).date().isoformat() == post['publishedAt'], post['slug']
 # Protect both the conventional favicon path and the square logo used in metadata.
 ico = (root/'favicon.ico').read_bytes()
 reserved, image_type, count = struct.unpack_from("<HHH", ico)
@@ -137,7 +150,13 @@ for url in urls:
         assert typed['WebPage']['isPartOf']['@id'] == origin+'/#website'
         assert typed['WebPage']['about']['@id'] == origin+'/#organization'
     if '/blog/' in url and url.rstrip('/').split('/')[-1]!='blog':
-        assert any(json.loads(data).get('@type')=='Article' for data in seo.ld),file
+        article = next(d for d in map(json.loads, seo.ld) if d.get('@type') == 'Article')
+        post = posts[file.parent.name]
+        assert article['url'] == article['mainEntityOfPage']['@id'] == url, file
+        assert article['datePublished'] == post['publishedAt'] and article['dateModified'] == post['updatedAt'], file
+        assert article['inLanguage'] == seo.lang, file
+        if seo.lang == 'zh-CN':
+            assert article['author']['name'] == post['author'] and article['headline'] == post['title'], file
     if '/about/' in url and url.rstrip('/').split('/')[-1] in ('vincent-lyu','junjie-pang'):
         profile=next(d for d in map(json.loads,seo.ld) if d.get('@type')=='ProfilePage')
         assert profile['url']==url and profile['mainEntity']['@type']=='Person',file

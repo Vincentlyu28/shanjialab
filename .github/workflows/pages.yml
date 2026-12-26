@@ -28,6 +28,10 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: '1'
       - run: python3 scripts/check-pages.py
+      - name: Check static blog text, archive links and crawl rules
+        run: |
+          python3 scripts/test_verify_public.py
+          python3 scripts/verify_public.py manifest public-checks.json
       - name: Generate IndexNow manifest and run unit checks
         run: |
           python3 scripts/indexnow.py self-test
@@ -35,7 +39,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: indexnow-manifest
-          path: indexnow-manifest.json
+          path: |
+            indexnow-manifest.json
+            public-checks.json
           if-no-files-found: error
           retention-days: 3
       - uses: actions/upload-pages-artifact@v4
@@ -53,9 +59,24 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: publish
+  verify:
+    name: Verify live blog and discovery files
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: indexnow-manifest
+          path: .public-check
+      - name: Compare HTTPS responses with exported files
+        run: python3 scripts/verify_public.py verify .public-check/public-checks.json
   indexnow:
     name: Notify IndexNow after deployment
-    needs: [build, deploy]
+    needs: [build, deploy, verify]
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:

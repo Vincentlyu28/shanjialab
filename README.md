@@ -30,6 +30,22 @@ python3 -m http.server --bind 127.0.0.1 -d source/out 8080
 
 公开博客提供 `/feed.xml`（RSS 2.0），自动使用文章索引中的真实发布日期；Sitemap 对中英文博客页面提供文章记录中的更新时间，不对无明确更新时间的栏目虚构日期。构建校验检查 Feed 链接、文章数量及 Sitemap 日期。
 
+### 博客发布验收
+
+同一篇文章在 `source/data/blog/index.json` 和 `source/data/blog/articles.json` 中应使用一致的 slug、标题、署名、日期、分类和摘要。保留历史署名，引用本文区提供对应语言的永久链接，中文 RSS 使用 dc:creator 标注作者。
+
+发布前会核对目录链接、文章元数据和静态正文（每个语言版本的正文段落合计至少 100 个非首尾空白字符）。部署后从 GitHub Actions 访问正式域名，逐项比对首页、双语博客目录、全部双语文章、robots.txt、Sitemap 和 RSS 与构建文件的 SHA-256。结果见当次运行的 Summary。该检查不执行阅读量脚本，也无法证明搜索引擎已收录。
+
+若报告只出现少数内容不一致，先排查 CDN 缓存。失败项会在 10、30、60 秒后分别重试。若仍失败，已部署的网站会保留，暂停当次 IndexNow 通知。确认当前 main 仍是该版本后，可在 Actions 重跑失败任务。已有更新版本时，以最新部署为准。排查 TLS、HTTP 错误时优先看失败路径和具体响应。
+
+在构建并完成 check-pages.py 检查后，可手动验收与当前发布完全相同的构建产物。
+
+```sh
+python3 scripts/test_verify_public.py
+python3 scripts/verify_public.py manifest /tmp/public-checks.json
+python3 scripts/verify_public.py verify /tmp/public-checks.json
+```
+
 ### IndexNow 自动通知
 
-官网部署成功后，独立的 IndexNow 任务会向 https://api.indexnow.org/indexnow 通知新增、实质更新及删除的公开 Sitemap URL。首次接入提交现有公开页面，后续使用已接受的内容指纹去重（GitHub Actions 缓存被清理时会重新建立基线）。交互式测评与论文页面还会跟踪对应的公开数据文件。不会提交私有题库、下载文件或其他非 Sitemap 页面。根目录的 IndexNow 文本密钥按协议公开，用于所有权验证，不是微软账户凭据。收到 HTTP 200/202 仅代表通知被接受，不保证索引；失败不影响已经完成的 Pages 部署，后续运行可重试。可在 GitHub Actions 和 Bing Webmaster Tools 的 IndexNow 页面查看结果。
+官网部署并通过公网验收后，独立的 IndexNow 任务会向 https://api.indexnow.org/indexnow 通知新增、实质更新及删除的公开 Sitemap URL。首次接入提交现有公开页面，后续使用已接受的内容指纹去重（GitHub Actions 缓存被清理时会重新建立基线）。交互式测评与论文页面还会跟踪对应的公开数据文件。不会提交私有题库、下载文件或其他非 Sitemap 页面。根目录的 IndexNow 文本密钥按协议公开，用于所有权验证，不是微软账户凭据。收到 HTTP 200/202 仅代表通知被接受，不保证索引；失败不影响已经完成的 Pages 部署，后续运行可重试。可在 GitHub Actions 和 Bing Webmaster Tools 的 IndexNow 页面查看结果。
