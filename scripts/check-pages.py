@@ -62,6 +62,22 @@ expected.update(origin+'/'+p.parent.relative_to(root).as_posix()+'/' for p in (r
 expected.update(origin+'/'+p.parent.relative_to(root).as_posix()+'/' for p in (root/'papers').glob('*/index.html'))
 expected.update(origin+'/'+p.parent.relative_to(root).as_posix()+'/' for p in (root/'en').rglob('index.html'))
 assert set(urls) == expected and len(urls) == len(expected), ('Sitemap URL mismatch', urls, sorted(expected))
+# Verify the RSS feed and article update dates against the published index.
+from datetime import date
+from email.utils import parsedate_to_datetime
+blog_index = json.loads((root.parent/'data/blog/index.json').read_text())
+article_dates = {origin + prefix + '/blog/' + post['slug'] + '/': post.get('updatedAt') or post['publishedAt'] for post in blog_index for prefix in ('', '/en')}
+for node in sitemap.findall('s:url', ns):
+    url = node.findtext('s:loc', namespaces=ns)
+    if url in article_dates:
+        lastmod = node.findtext('s:lastmod', namespaces=ns)
+        assert lastmod and date.fromisoformat(lastmod[:10]).isoformat() == article_dates[url], (url, lastmod)
+feed = ET.parse(root/'feed.xml').getroot()
+assert feed.tag == 'rss' and feed.attrib.get('version') == '2.0'
+items = feed.findall('channel/item')
+assert len(items) == len(blog_index)
+assert {item.findtext('link') for item in items} == {origin + '/blog/' + post['slug'] + '/' for post in blog_index}
+assert all(item.findtext('guid') == item.findtext('link') and item.findtext('title') and parsedate_to_datetime(item.findtext('pubDate')) for item in items)
 # Protect both the conventional favicon path and the square logo used in metadata.
 ico = (root/'favicon.ico').read_bytes()
 reserved, image_type, count = struct.unpack_from("<HHH", ico)
