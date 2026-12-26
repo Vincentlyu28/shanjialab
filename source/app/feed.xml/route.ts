@@ -1,7 +1,8 @@
 import {blogPosts,blogHref} from '@/lib/blog';
 import {SITE_NAME,SITE_DESCRIPTION,siteUrl} from '@/lib/seo';
 export const dynamic='force-static';
-const xml=(value:string)=>value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]??c));
+const entities:Record<string,string>={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'};
+const xml=(value:string)=>value.replace(/[&<>"']/g,c=>(entities[c]??c));
 export function GET(){
  const posts=[...blogPosts].sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)||a.slug.localeCompare(b.slug));
  const items=posts.map(post=>{
