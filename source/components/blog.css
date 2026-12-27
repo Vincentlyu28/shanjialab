@@ -89,3 +89,9 @@ body .blog-archive-byline .blog-view-count{margin-top:0}
 body .blog-citation{margin-top:36px;padding:4px 0 4px 18px;border-inline-start:2px solid var(--brand-rule);font:15px/1.8 var(--brand-font-reading);color:var(--brand-text);overflow-wrap:anywhere}
 body .blog-citation strong{display:block;font:600 14px/1.8 var(--brand-font-display);color:var(--brand-ink);margin-bottom:4px}
 body .blog-citation a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+body .blog-adjacent{margin-top:32px;display:grid;gap:6px}
+body .blog-adjacent a{display:block;padding:10px 0;color:var(--brand-ink);font:500 16px/1.65 var(--brand-font-display);overflow-wrap:anywhere}
+body .blog-adjacent a:hover,body .blog-adjacent a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+body .blog-adjacent span{margin-inline-end:12px;color:var(--brand-muted);font-size:14px}
+@media print{body .blog-adjacent{display:none}}

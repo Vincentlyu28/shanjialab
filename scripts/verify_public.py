@@ -114,6 +114,34 @@ def fetch(path, digest):
     return ""
 
 
+def check_aliases():
+    """Report entry point redirects without making them a gate on canonical URLs."""
+    from urllib.error import HTTPError
+    from urllib.parse import urljoin
+    for start, target in (("https://shanjialab.com/", ORIGIN + "/"),
+                          (ORIGIN + "/blog", ORIGIN + "/blog/")):
+        url = start
+        try:
+            for step in range(3):
+                req = Request(url, headers={"User-Agent": "PangolinLab-PublishCheck/1.0"})
+                try:
+                    with build_opener(Direct).open(req, timeout=8) as response:
+                        print("Entry", start, response.status, url, "canonical" if url == target else "check redirect")
+                        break
+                except HTTPError as error:
+                    with error:
+                        if error.code not in (301, 302, 303, 307, 308):
+                            raise
+                        dest = urljoin(url, error.headers.get("Location", ""))
+                        print("Redirect", url, error.code, dest)
+                        if dest != target:
+                            print("Unexpected destination, stopping", start)
+                            break
+                        url = dest
+        except (OSError, HTTPException) as error:
+            print("Entry check", start, str(error)[:140])
+
+
 def verify(checks, delays=(0, 10, 30, 60)):
     if set(checks) != set(paths()):
         raise ValueError("Expected URL set changed")
@@ -154,3 +182,4 @@ if __name__ == "__main__":
         print(f"Checked {len(data)} public paths for post-deployment verification")
     else:
         verify(json.loads(args.file.read_text()))
+        check_aliases()

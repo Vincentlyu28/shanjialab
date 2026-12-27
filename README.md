@@ -52,13 +52,13 @@ python3 -m http.server --bind 127.0.0.1 -d source/out 8080
 
 静态构建生成 `/sitemap.xml`，包含核心栏目与全部公开博客正文；`/robots.txt` 允许搜索爬虫访问。每个公开页面使用正式域名的独立 canonical；首页提供 Organization / WebSite JSON-LD。构建校验检查这些文件及链接一致性。新增独立路由时，请同步更新 sitemap 和对应页面 metadata。题库、私有数据与未授权资源仍按迁移规则排除。
 
-公开博客提供 `/feed.xml`（RSS 2.0），自动使用文章索引中的真实发布日期；Sitemap 对中英文博客页面提供文章记录中的更新时间，不对无明确更新时间的栏目虚构日期。构建校验检查 Feed 链接、文章数量及 Sitemap 日期。
+首页和中文博客提供 `/feed.xml`（RSS 2.0），自动使用文章索引中的真实发布日期；Sitemap 对中英文博客页面提供文章记录中的更新时间，不对无明确更新时间的栏目虚构日期。构建校验检查 Feed 链接、文章数量及 Sitemap 日期。
 
 ### 博客发布验收
 
-同一篇文章在 `source/data/blog/index.json` 和 `source/data/blog/articles.json` 中应使用一致的 slug、标题、署名、日期、分类和摘要。保留历史署名，引用本文区提供对应语言的永久链接，中文 RSS 使用 dc:creator 标注作者。
+同一篇文章在 `source/data/blog/index.json` 和 `source/data/blog/articles.json` 中应使用一致的 slug、标题、署名、日期、分类和摘要。保留历史署名，引用本文区提供对应语言的永久链接，中文 RSS 使用 dc:creator 标注作者，description 保留摘要，content:encoded 包含公开的正文段落、访谈及原文链接，不含图片与附件。引用时请使用各条目的 link。中英文博客目录的 CollectionPage 和 ItemList 按“所有文章”的顺序列出原文，文章末尾提供相邻文章直达链接。构建检查覆盖目录顺序、文章互链及 RSS 正文。
 
-发布前会核对目录链接、文章元数据和静态正文（每个语言版本的正文段落合计至少 100 个非首尾空白字符）。部署后从 GitHub Actions 访问正式域名，逐项比对首页、双语博客目录、全部双语文章、robots.txt、Sitemap 和 RSS 与构建文件的 SHA-256。结果见当次运行的 Summary。该检查不执行阅读量脚本，也无法证明搜索引擎已收录。
+发布前会核对目录链接、文章元数据和静态正文（每个语言版本的正文段落合计至少 100 个非首尾空白字符）。部署后从 GitHub Actions 访问正式域名，逐项比对首页、双语博客目录、全部双语文章、robots.txt、Sitemap 和 RSS 与构建文件的 SHA-256。结果见当次运行的 Summary。该检查不执行阅读量脚本，也无法证明搜索引擎已收录。日志另行报告裸域名和 /blog 的跳转结果，供区分入口问题与规范地址的可用性。
 
 若报告只出现少数内容不一致，先排查 CDN 缓存。失败项会在 10、30、60 秒后分别重试。若仍失败，已部署的网站会保留，暂停当次 IndexNow 通知。确认当前 main 仍是该版本后，可在 Actions 重跑失败任务。已有更新版本时，以最新部署为准。排查 TLS、HTTP 错误时优先看失败路径和具体响应。
 

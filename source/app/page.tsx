@@ -8,7 +8,7 @@ import './garden.css';
 
 export const metadata: Metadata = {
   title: {absolute: '山甲实验室｜独立医疗 AI 测评与研究'},
-  alternates:languageAlternates('/'),
+  alternates:{...languageAlternates('/'),types:{'application/rss+xml':[{url:siteUrl('/feed.xml'),title:'山甲实验室 RSS'}]}},
   openGraph: {
     type: 'website', siteName: SITE_NAME, locale: 'zh_CN',
     title: SITE_NAME+' | AI医疗第三方测评与研究',

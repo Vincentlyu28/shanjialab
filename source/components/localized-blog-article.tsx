@@ -8,7 +8,7 @@ import {sitePath} from '@/lib/site-path';
 import {BlogArticleViews} from '@/components/blog-views';
 import {ArrowLeft,ArrowUp} from 'lucide-react';
 import {SiteHeader,SiteFooter} from '@/components/site-header';
-import {blogDate,blogHref} from '@/lib/blog';
+import {blogDate,blogHref,blogPosts} from '@/lib/blog';
 import {type BlogArticle} from '@/lib/blog-content';
 import '@/components/blog.css';
 
@@ -21,6 +21,8 @@ function Contents({post}:{post:BlogArticle}){
 export default function LocalizedBlogArticle({post}:{post:BlogArticle}){
   const {locale,tr}=useSiteLanguage();
 
+  const index=blogPosts.findIndex(item=>item.slug===post.slug);
+  const adjacent=index<0?[]:blogPosts.slice(Math.max(index-1,0),index+2).filter(item=>item.slug!==post.slug);
   const permalink=siteUrl(localizedHref(blogHref(post.slug),locale));
   return <><SiteHeader active="blog"/><main id="main" className="blog-article" tabIndex={-1}>
     <a className="blog-back" href={localizedHref("/blog/",locale)}><ArrowLeft size={16} aria-hidden="true"/>{tr("全部博客")}</a>
@@ -44,6 +46,11 @@ export default function LocalizedBlogArticle({post}:{post:BlogArticle}){
             : `${post.author}：《${post.title}》，${post.author==='山甲实验室'?'':'山甲实验室，'}${blogDate(post.publishedAt)}。`}</div>
           <a href={permalink}>{permalink}</a>
         </div>
+        {adjacent.length>0&&<nav className="blog-adjacent" aria-label={locale==='en'?'More articles':'更多文章'}>
+          {adjacent.map(item=><a key={item.slug} href={localizedHref(blogHref(item.slug),locale)}>
+            <span>{tr(item.series)}</span>{tr(item.title)}
+          </a>)}
+        </nav>}
         <footer className="blog-reading-footer" data-reading-end><a href={localizedHref("/blog/",locale)}><ArrowLeft size={16} aria-hidden="true"/>{tr("返回博客")}</a><a href="#article-top">{tr("回到文章开头")}<ArrowUp size={16} aria-hidden="true"/></a></footer>
       </article>
     </div>

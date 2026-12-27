@@ -2,6 +2,7 @@
 from pathlib import Path
 from urllib.parse import urlsplit, unquote, urljoin
 from html.parser import HTMLParser
+from html import unescape
 from xml.etree import ElementTree as ET
 import json
 import struct
@@ -90,6 +91,13 @@ for item in items:
     post = posts[item.findtext('link').rstrip('/').split('/')[-1]]
     assert item.findtext('title') == post['title'], post['slug']
     assert item.findtext('{http://purl.org/dc/elements/1.1/}creator') == post['author'], post['slug']
+    content = item.findtext('{http://purl.org/rss/1.0/modules/content/}encoded')
+    assert content and len(content) > 100 and item.findtext('link') in content, post['slug']
+    record = next(r for r in records if r['slug'] == post['slug'])
+    body = [block['text'] for s in record.get('sections') or [] for block in s['blocks'] if block['type'] == 'paragraph']
+    body += record['intro'] + [p for voice in record['voices'] for p in voice['paragraphs']] + record['reflection']
+    plain = unescape(content)
+    assert body and all(paragraph in plain for paragraph in body), post['slug']
     assert parsedate_to_datetime(item.findtext('pubDate')).date().isoformat() == post['publishedAt'], post['slug']
 # Protect both the conventional favicon path and the square logo used in metadata.
 ico = (root/'favicon.ico').read_bytes()
@@ -102,6 +110,7 @@ for icon_path, size in [('favicon-96.png', 96), ('assets/shanjia-logo-search.png
 class SEO(HTMLParser):
     def __init__(self):
         super().__init__()
+        self.links = set()
         self.canonicals = []
         self.lang = None
         self.icons = set()
@@ -110,6 +119,8 @@ class SEO(HTMLParser):
         self.in_ld = False
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == 'a':
+            self.links.add(attrs.get('href'))
         if tag == 'html':
             self.lang=attrs.get('lang')
         if tag == 'link' and 'icon' in attrs.get('rel','').split():
@@ -149,9 +160,21 @@ for url in urls:
         assert typed['WebPage']['url'] == url and typed['WebPage']['inLanguage'] == 'en'
         assert typed['WebPage']['isPartOf']['@id'] == origin+'/#website'
         assert typed['WebPage']['about']['@id'] == origin+'/#organization'
+    if url in (origin+'/blog/', origin+'/en/blog/'):
+        archive = next(d for d in map(json.loads,seo.ld) if d.get('@type') == 'CollectionPage')
+        assert archive['url'] == url and archive['inLanguage'] == seo.lang, file
+        entries = archive['mainEntity']['itemListElement']
+        assert [e['item']['url'] for e in entries] == [url + p['slug'] + '/' for p in blog_index], file
+        assert [e['position'] for e in entries] == list(range(1,len(blog_index)+1))
     if '/blog/' in url and url.rstrip('/').split('/')[-1]!='blog':
         article = next(d for d in map(json.loads, seo.ld) if d.get('@type') == 'Article')
         post = posts[file.parent.name]
+        directory = url.rsplit('/',2)[0] + '/'
+        assert article['@id'] == url+'#article' and article['isPartOf']['@id'] == directory+'#archive'
+        i = list(posts).index(file.parent.name)
+        for other in blog_index[max(0,i-1):i+2]:
+            if other['slug'] != file.parent.name:
+                assert urlsplit(directory).path + other['slug'] + '/' in seo.links, file
         assert article['url'] == article['mainEntityOfPage']['@id'] == url, file
         assert article['datePublished'] == post['publishedAt'] and article['dateModified'] == post['updatedAt'], file
         assert article['inLanguage'] == seo.lang, file
