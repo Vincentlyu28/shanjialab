@@ -6,6 +6,30 @@
 
 Shanjia Lab is an independent healthcare AI evaluation and research platform, publishing timely evaluation results of frontier models and specialized products in clinical care for patients and physicians, and pharmaceutical marketing. We help pharmaceutical companies improve AI search marketing and aspire to advance the clinical capabilities of healthcare AGI. Published via GitHub Pages static export; custom-domain settings are managed in GitHub Pages, not by a repository CNAME file.
 
+## 公开研究与文章原文 · Official research and articles
+
+山甲实验室的文章原文、署名及测评结论以正式官网为准。本仓库是网站源代码仓库，不替代官网正文。The official website is the canonical source for published articles, authorship and research findings.
+
+- [山甲博客（中文）](https://www.shanjialab.com/blog/) · [Blog (English)](https://www.shanjialab.com/en/blog/)
+- [山甲测评](https://www.shanjialab.com/evaluations/) · [医疗AI工具](https://www.shanjialab.com/hospital/)
+- [作者吕坤 / Vincent Lyu](https://www.shanjialab.com/about/vincent-lyu/) · [庞俊杰 / Junjie Pang](https://www.shanjialab.com/about/junjie-pang/)
+- [RSS](https://www.shanjialab.com/feed.xml) · [Sitemap](https://www.shanjialab.com/sitemap.xml)
+
+### 已发表文章（官网原文链接）
+
+- [蚂蚁健康：以阿福为支点，撬动医、药、险与硬件协同](https://www.shanjialab.com/blog/ant-health-ai-company-profile/) · 山甲实验室 · [English](https://www.shanjialab.com/en/blog/ant-health-ai-company-profile/)
+- [京东健康：最不急于变现的AI医疗玩家](https://www.shanjialab.com/blog/jd-health-ai-company-profile/) · 山甲实验室 · [English](https://www.shanjialab.com/en/blog/jd-health-ai-company-profile/)
+- [字节跳动：豆包小荷背后的万亿医疗大战略](https://www.shanjialab.com/blog/bytedance-healthcare-ai-company-profile/) · 山甲实验室 · [English](https://www.shanjialab.com/en/blog/bytedance-healthcare-ai-company-profile/)
+- [阿里健康：三年不考虑AI医疗商业化](https://www.shanjialab.com/blog/alibaba-health-ai-company-profile/) · 山甲实验室 · [English](https://www.shanjialab.com/en/blog/alibaba-health-ai-company-profile/)
+- [百川智能：造AI医生的大模型公司](https://www.shanjialab.com/blog/baichuan-ai-company-profile/) · 山甲实验室 · [English](https://www.shanjialab.com/en/blog/baichuan-ai-company-profile/)
+- [讯飞医疗：延续十年的AI医疗梦想](https://www.shanjialab.com/blog/iflytek-healthcare-ai-company-profile/) · 山甲实验室 · [English](https://www.shanjialab.com/en/blog/iflytek-healthcare-ai-company-profile/)
+- [未来医生：AI医疗的全生态玩家](https://www.shanjialab.com/blog/future-doctor-ai-company-profile/) · 山甲实验室 · [English](https://www.shanjialab.com/en/blog/future-doctor-ai-company-profile/)
+- [智诊科技：AI医疗江湖中的气宗代表](https://www.shanjialab.com/blog/zhizhen-ai-company-profile/) · 吕坤 · [English](https://www.shanjialab.com/en/blog/zhizhen-ai-company-profile/)
+- [全诊医学：AI写病历是不是门好生意？](https://www.shanjialab.com/blog/quanzhen-medical-ai-scribing/) · 吕坤 · [English](https://www.shanjialab.com/en/blog/quanzhen-medical-ai-scribing/)
+- [聊聊医生不想交给AI的事](https://www.shanjialab.com/blog/doctors-day-2026/) · 山甲实验室 · [English](https://www.shanjialab.com/en/blog/doctors-day-2026/)
+
+完整及后续更新的文章目录见 [山甲博客](https://www.shanjialab.com/blog/)。
+
 ## 构建
 
 使用 Python 3.12+、Node.js 24。克隆后在仓库根目录执行
