@@ -141,7 +141,7 @@ function PaperShelf(){
         }}>
         {shelf.map((item,i)=>{
           const paper=readyPapers.find(p=>p.id===item.id);if(!paper)return null;
-          return <li key={paper.id} data-paper-index={i}><a className="pl-home-book pl-figure-cover" data-cover={item.theme} href={sitePath(paperHref(paper.id))} aria-label={item.title+' 阅读：'+paper.title}>
+          return <li key={paper.id} data-paper-index={i}><a className="pl-home-book pl-figure-cover" data-cover={item.theme} href={sitePath('/papers/'+encodeURIComponent(paper.id)+'/')} aria-label={item.title+' 阅读：'+paper.title}>
             <div className="pl-figure-art"><CoverVisual item={item}/></div>
             <div className="pl-figure-title"><span className="pl-book-series">{item.series}</span><h3>{item.title}</h3><span className="pl-book-journal" title={item.source}>{item.credit}</span></div>
           </a></li>;
@@ -150,7 +150,7 @@ function PaperShelf(){
     </div>
     <div className="pl-arc-caption">
       <h2 id="research-title">论文精读</h2>
-      <p>从一张图读懂一个研究问题。点开封面，进入中英研读。</p>
+      <p>点开封面，查看研究问题、主要发现与中英研读入口。</p>
       <div className="pl-arc-links"><a className="pl-home-link" href={sitePath("/papers/")}>全部 {shelf.length} 篇论文</a>
         {arc&&<button type="button" className="pl-arc-motion" aria-controls="home-paper-track" onClick={()=>setPlaying(value=>!value)}>{playing?'暂停滚动':'继续滚动'}</button>}
       </div>

@@ -138,12 +138,24 @@ class SEO(HTMLParser):
     def handle_endtag(self, tag):
         if tag == 'script':
             self.in_ld = False
+paper_paths = {urlsplit(u).path for u in urls if u.startswith(origin + '/papers/') and u != origin + '/papers/'}
+assert paper_paths, 'No paper detail URLs in sitemap'
 for url in urls:
     file = root / unquote(urlsplit(url).path).lstrip('/') / 'index.html'
     seo = SEO()
     seo.feed(file.read_text())
     assert seo.lang == ('en' if urlsplit(url).path.startswith('/en/') else 'zh-CN'), (file,seo.lang)
     assert seo.canonicals == [url], (file, seo.canonicals, url)
+    if url in (origin+'/', origin+'/en/', origin+'/papers/'):
+        linked = {href for href in seo.links if href and href.startswith('/papers/') and href != '/papers/'}
+        if url == origin+'/papers/':
+            assert paper_paths <= linked, ('Missing paper detail links', sorted(paper_paths - linked))
+        else:
+            assert linked and linked <= paper_paths, ('Noncanonical homepage paper links', file, sorted(linked - paper_paths))
+            print(file.relative_to(root), len(linked), 'canonical paper links')
+    if urlsplit(url).path in paper_paths:
+        paper_id = urlsplit(url).path.split('/')[-2]
+        assert '/papers/?paper='+paper_id+'&tab=read' in seo.links, ('Missing full reader', file)
     assert {"/favicon.ico", "/favicon-96.png"} <= seo.icons, (file, seo.icons)
     zh = origin + urlsplit(url).path.removeprefix('/en') if url.startswith(origin+'/en/') else url
     en = origin+'/en'+urlsplit(zh).path
