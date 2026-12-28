@@ -9,6 +9,10 @@ for name in ("answers", "previews", "previews-66"):
     directory = dest / evaluation / name
     if directory.exists():
         shutil.rmtree(directory)
+# The formal site no longer publishes the Paper Reviews section.
+# Preserve its reviewed source/archive in Git, not in the generated public directory.
+if (dest / "papers").exists():
+    shutil.rmtree(dest / "papers")
 archived_sample_ids = set()
 with tempfile.TemporaryFile() as stream:
     for line in (root / "assets/SHA256SUMS").read_text().splitlines():
@@ -27,6 +31,8 @@ with tempfile.TemporaryFile() as stream:
             path = Path(member.name)
             if path.parts[0] not in {"data","papers","blog"} or ".." in path.parts or not (member.isfile() or member.isdir()):
                 raise ValueError(member.name)
+            if path.parts[0] == "papers":
+                continue
             if path.parts[0]=='data' and path.parts[:2]!=('data','lab-results'):
                 raise ValueError('Only public Shanjia results may be published')
             if path.parts[:4] == (*evaluation.parts, "answers"):

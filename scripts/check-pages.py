@@ -35,7 +35,7 @@ for file in previews:
     assert set(record) == {"sample_id", "track", "product_id", "specialty", "run", "prompt_preview", "answer_preview"}
     assert all(isinstance(record[k], str) and 1 <= len(record[k]) <= 96 for k in ("prompt_preview", "answer_preview"))
 print("Protected evaluation assets: 210 previews, no full-text files")
-for section in ['','papers','blog','hospital','evaluations','about']:
+for section in ['','blog','hospital','evaluations','about']:
     assert (root/section/'index.html').is_file(),section
 assert len(list((root/'blog').glob('*/index.html')))>=3
 about = (root/'about/index.html').read_text()
@@ -56,11 +56,10 @@ assert 'User-agent: OAI-SearchBot' in robots and 'Sitemap: '+origin+'/sitemap.xm
 ns = {'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
 sitemap = ET.parse(root/'sitemap.xml')
 urls = [node.text for node in sitemap.findall('s:url/s:loc', ns)]
-expected = {origin+'/' + (section+'/' if section else '') for section in ['', 'evaluations', 'hospital', 'blog', 'papers', 'about']}
+expected = {origin+'/' + (section+'/' if section else '') for section in ['', 'evaluations', 'hospital', 'blog', 'about']}
 expected.update(origin+'/blog/'+p.parent.name+'/' for p in (root/'blog').glob('*/index.html'))
 expected.update(origin+'/'+p.parent.relative_to(root).as_posix()+'/' for p in (root/'about').glob('*/index.html'))
 expected.update(origin+'/'+p.parent.relative_to(root).as_posix()+'/' for p in (root/'hospital/tools').glob('*/index.html'))
-expected.update(origin+'/'+p.parent.relative_to(root).as_posix()+'/' for p in (root/'papers').glob('*/index.html'))
 expected.update(origin+'/'+p.parent.relative_to(root).as_posix()+'/' for p in (root/'en').rglob('index.html'))
 assert set(urls) == expected and len(urls) == len(expected), ('Sitemap URL mismatch', urls, sorted(expected))
 # Verify the RSS feed and article update dates against the published index.
@@ -138,24 +137,16 @@ class SEO(HTMLParser):
     def handle_endtag(self, tag):
         if tag == 'script':
             self.in_ld = False
-paper_paths = {urlsplit(u).path for u in urls if u.startswith(origin + '/papers/') and u != origin + '/papers/'}
-assert paper_paths, 'No paper detail URLs in sitemap'
+assert not (root/'papers').exists(), 'Paper Reviews must not be publicly exported'
+assert not (root/'assets/paper-covers').exists(), 'Paper covers must not be publicly exported'
+assert not any(urlsplit(u).path.startswith('/papers/') for u in urls), 'Paper Reviews in sitemap'
 for url in urls:
     file = root / unquote(urlsplit(url).path).lstrip('/') / 'index.html'
     seo = SEO()
     seo.feed(file.read_text())
     assert seo.lang == ('en' if urlsplit(url).path.startswith('/en/') else 'zh-CN'), (file,seo.lang)
     assert seo.canonicals == [url], (file, seo.canonicals, url)
-    if url in (origin+'/', origin+'/en/', origin+'/papers/'):
-        linked = {href for href in seo.links if href and href.startswith('/papers/') and href != '/papers/'}
-        if url == origin+'/papers/':
-            assert paper_paths <= linked, ('Missing paper detail links', sorted(paper_paths - linked))
-        else:
-            assert linked and linked <= paper_paths, ('Noncanonical homepage paper links', file, sorted(linked - paper_paths))
-            print(file.relative_to(root), len(linked), 'canonical paper links')
-    if urlsplit(url).path in paper_paths:
-        paper_id = urlsplit(url).path.split('/')[-2]
-        assert '/papers/?paper='+paper_id+'&tab=read' in seo.links, ('Missing full reader', file)
+    assert not any(href and urlsplit(href).path.startswith('/papers/') and urlsplit(href).netloc in ('', 'www.shanjialab.com', 'shanjialab.com') for href in seo.links), ('Retired paper link', file)
     assert {"/favicon.ico", "/favicon-96.png"} <= seo.icons, (file, seo.icons)
     zh = origin + urlsplit(url).path.removeprefix('/en') if url.startswith(origin+'/en/') else url
     en = origin+'/en'+urlsplit(zh).path

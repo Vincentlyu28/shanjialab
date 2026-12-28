@@ -39,7 +39,6 @@ export function SiteHeader({ active = 'home' }: SiteHeaderProps) {
           <a href={localizedHref("/evaluations/",locale)} aria-current={section === 'evaluations' ? 'page' : undefined}>{tr("山甲测评")}</a>
           <a href={localizedHref("/hospital/",locale)} aria-current={section === 'hospital' ? 'page' : undefined}>{tr("山甲医院")}</a>
           <a href={localizedHref("/blog/",locale)} aria-current={section === 'blog' ? 'page' : undefined}>{tr("山甲博客")}</a>
-          <a href={sitePath("/papers/")} aria-current={section === 'papers' ? 'page' : undefined}>{tr("论文精读")}</a>
           <a href={localizedHref("/about/",locale)} aria-current={section === 'about' ? 'page' : undefined}>{tr("关于我们")}</a>
         </nav>
         <div className="header-account"><SiteLanguageSwitch/></div>
@@ -49,7 +48,6 @@ export function SiteHeader({ active = 'home' }: SiteHeaderProps) {
 }
 const footerResources = [
   { href: '/evaluations/', label: '山甲测评' },
-  { href: '/papers/', label: '论文研读' },
   { href: '/blog/', label: '博客' },
   { href: '/hospital/', label: '山甲医院' },
   { href: '/about/', label: '关于我们' },
