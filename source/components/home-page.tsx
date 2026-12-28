@@ -167,9 +167,7 @@ export function ResearchHome(){
   return <div className="research-home pl-editorial-home">
     <div className="white-home-stage">
       <section className="white-home-intro" aria-labelledby="home-title">
-        <p className="white-home-kicker">{locale==='en'?'PangolinLab · Independent healthcare AI evaluations':'山甲实验室｜独立医疗 AI 测评与研究'}</p>
-        <h1 id="home-title">{tr("看清医疗 AI，")}<wbr/>{tr("从测题与证据开始。")}</h1>
-        <p className="white-home-description">{tr("看实测回答，核对原文，也看清结论的边界。")}</p>
+        <h1 id="home-title" className="white-home-motto"><span className="white-home-motto-mark">{locale==='en'?'PangolinLab:':'穿三甲：'}</span><span className="white-home-motto-line">{locale==='en'?'Break down barriers, discover pathways between AI and healthcare.':'打破壁垒，探寻 AI 和医疗的通路。'}</span></h1>
         <a className="white-home-action" href={localizedHref("/evaluations/",locale)}>{tr("查看山甲测评")}</a>
       </section>
       <figure className="white-home-photo pl-hero-photo">
