@@ -56,7 +56,7 @@ assert 'User-agent: OAI-SearchBot' in robots and 'Sitemap: '+origin+'/sitemap.xm
 ns = {'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
 sitemap = ET.parse(root/'sitemap.xml')
 urls = [node.text for node in sitemap.findall('s:url/s:loc', ns)]
-expected = {origin+'/' + (section+'/' if section else '') for section in ['', 'evaluations', 'hospital', 'blog', 'about']}
+expected = {origin+'/' + (section+'/' if section else '') for section in ['', 'evaluations', 'doctors', 'hospital', 'blog', 'about']}
 expected.update(origin+'/blog/'+p.parent.name+'/' for p in (root/'blog').glob('*/index.html'))
 expected.update(origin+'/'+p.parent.relative_to(root).as_posix()+'/' for p in (root/'about').glob('*/index.html'))
 expected.update(origin+'/'+p.parent.relative_to(root).as_posix()+'/' for p in (root/'hospital/tools').glob('*/index.html'))
@@ -155,6 +155,10 @@ for url in urls:
         assert seo.alternates == {'zh-CN': zh, 'en': en, 'x-default': zh}, (file, seo.alternates)
     else:
         assert not seo.alternates, (file, 'No translated version', seo.alternates)
+    if zh == origin+'/doctors/':
+        prefix = '/en' if url == en else ''
+        assert {prefix+'/hospital/#hospital-directory', prefix+'/about/#join'} <= seo.links, file
+        assert '<form' not in file.read_text(), ('Community registration is closed', file)
     if url == origin+'/en/':
         typed = {json.loads(data).get('@type'):json.loads(data) for data in seo.ld}
         assert {'Organization','WebSite','WebPage'} <= typed.keys()

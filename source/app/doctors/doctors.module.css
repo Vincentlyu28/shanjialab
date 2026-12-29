@@ -1,0 +1,253 @@
+.page {
+  max-width: 1150px;
+  margin: auto;
+  padding: 38px 32px 76px;
+  color: #102f50;
+  line-height: 1.65;
+}
+.page p {
+  font-size: 15px;
+  color: #4b6178;
+  line-height: 1.85;
+  margin: 0;
+}
+.page h2 {
+  font-size: clamp(23px, 3vw, 29px);
+  color: #102f50;
+  margin: 36px 0 6px;
+  letter-spacing: -0.025em;
+}
+.hero {
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 65% 27%, #fff4c5 0 32px, transparent 33px),
+    linear-gradient(128deg, #ecfaff 10%, #cdefff 58%, #b5e6fa);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 290px;
+  display: flex;
+  align-items: center;
+}
+.hill,
+.hill:before,
+.hill:after {
+  position: absolute;
+  inset: auto -10% -74% 24%;
+  height: 108%;
+  background: #a3dfd3;
+  border-radius: 70% 50% 0 0;
+  transform: rotate(-6deg);
+  z-index: -1;
+}
+.hill:before,
+.hill:after {
+  content: '';
+  inset: 0 44% 0 -60%;
+  background: #d4f4e4;
+  transform: rotate(14deg);
+}
+.hill:after {
+  inset: 18% -20% 0 25%;
+  background: #75cdc5;
+  transform: rotate(-6deg);
+}
+.mascot {
+  position: absolute;
+  right: 6%;
+  bottom: 0;
+  width: min(34%, 338px);
+  z-index: -1;
+}
+.intro {
+  width: 64%;
+  padding: clamp(30px, 4vw, 54px);
+}
+.intro small {
+  letter-spacing: 0.14em;
+  color: #196288;
+  font-weight: 750;
+  font-size: 12px;
+}
+.intro h1 {
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.12;
+  color: #102f50;
+  letter-spacing: -0.035em;
+  margin: 18px 0 12px;
+  font-weight: 800;
+}
+.intro p {
+  text-wrap: balance;
+  color: #254b69;
+  font-size: clamp(16px, 2vw, 19px);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.actions a {
+  padding: 11px 20px;
+  border-radius: 24px;
+  color: #174984;
+  background: white;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.actions a:first-child {
+  background: #164fa2;
+  color: #fff;
+}
+.actions a:hover {
+  box-shadow: 0 3px 12px #19509320;
+  text-decoration: underline;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+  margin-top: 24px;
+}
+.cards article {
+  padding: 25px;
+  border-radius: 19px;
+  border: 1px solid #dbe6ee;
+  background: #fff;
+  box-shadow: 0 6px 20px #22385606;
+}
+.cards h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 730;
+  color: #152e49;
+  margin: 0 0 14px;
+}
+.cards h3 span {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: #e4f6f2;
+  color: #117e6d;
+  border-radius: 12px;
+}
+.cards article:nth-child(2) span {
+  background: #f1edff;
+  color: #7653c4;
+}
+.cards article:last-child span {
+  background: #eaf2ff;
+  color: #1b63bd;
+}
+.cards summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  list-style: none;
+  color: #164fa2;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 650;
+  padding: 18px 0 0;
+}
+.cards summary::-webkit-details-marker {
+  display: none;
+}
+.cards details[open] svg {
+  transform: rotate(180deg);
+}
+.cards details p {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.notice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 24px;
+  color: #17615c;
+  background: #ecf7f4;
+  padding: 16px 20px;
+  border-radius: 14px;
+}
+.notice svg {
+  margin-top: 3px;
+  flex: none;
+}
+.notice p {
+  font-size: 14px;
+  color: inherit;
+}
+@media (max-width: 800px) {
+  .page {
+    padding: 22px 16px 56px;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .cards article {
+    padding: 21px;
+  }
+  .hero {
+    min-height: 240px;
+  }
+  .mascot {
+    right: 1%;
+    width: 38%;
+  }
+  .intro {
+    padding: 26px;
+    width: 68%;
+  }
+  .actions a {
+    font-size: 14px;
+    padding: 10px 15px;
+  }
+}
+@media (max-width: 560px) {
+  .intro {
+    width: 100%;
+    padding: 25px 19px;
+  }
+  .intro h1 {
+    max-width: 55%;
+    font-size: clamp(24px, 8vw, 31px);
+  }
+  .intro small {
+    font-size: 10px;
+  }
+  .intro p {
+    max-width: 55%;
+    font-size: 15px;
+  }
+  .hero {
+    background: linear-gradient(115deg, #ecfaff, #b5e6fa);
+  }
+  .mascot {
+    width: min(46%, 218px);
+    bottom: 23%;
+    right: 0;
+  }
+  .actions {
+    margin-top: 26px;
+    gap: 8px;
+  }
+  .actions a {
+    padding: 10px 13px;
+    font-size: 13px;
+  }
+  .notice {
+    padding: 14px;
+  }
+}

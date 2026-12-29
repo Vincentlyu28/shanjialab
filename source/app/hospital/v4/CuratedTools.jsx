@@ -63,7 +63,9 @@ export default function CuratedTools({q,setQ}){
     <div className={styles.editorialCopy}>
       <h1 id="hospital-masthead">{L('发现临床同行','Discover tools')}<br/><span>{L('做的好工具。','built by clinicians.')}</span></h1>
       <p>{L('看得见工具怎么用，也找得到是谁做的。从三维模拟、专科练习，到牙位记录与生长计算。','See what a tool does and who built it. Explore simulators, specialty training, dental charting and growth calculators.')}</p>
-      <div className={styles.editorialActions}><a href="#hospital-directory">{L('浏览 '+tools.length+' 款精选','Browse '+tools.length+' tools')}</a></div>
+      <div className={styles.editorialActions}><a href="#hospital-directory">{L('浏览 '+tools.length+' 款精选','Browse '+tools.length+' tools')}</a>
+        <a href={localizedHref('/doctors/',locale)} style={{background:'white',color:'var(--brand-accent)'}}>{L('山甲医生共创指南','Clinician community')}　↗</a>
+      </div>
       <form className={styles.editorialSearch} role="search" onSubmit={goDirectory}>
         <Search size={19} aria-hidden="true"/>
         <input type="search" aria-label={L('搜索工具','Search tools')} placeholder={L('搜工具、专科或作者…','Search tools, specialties or makers…')} value={q} onChange={e=>setQ(e.target.value)}/>
