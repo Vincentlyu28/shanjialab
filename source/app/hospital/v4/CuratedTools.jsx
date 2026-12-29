@@ -1,4 +1,5 @@
 'use client';
+import CommunityFeed from '@/components/community-feed';
 import {localizedHref} from '@/lib/language-routes';
 
 import {useEffect,useState} from 'react';
@@ -64,7 +65,8 @@ export default function CuratedTools({q,setQ}){
       <h1 id="hospital-masthead">{L('发现临床同行','Discover tools')}<br/><span>{L('做的好工具。','built by clinicians.')}</span></h1>
       <p>{L('看得见工具怎么用，也找得到是谁做的。从三维模拟、专科练习，到牙位记录与生长计算。','See what a tool does and who built it. Explore simulators, specialty training, dental charting and growth calculators.')}</p>
       <div className={styles.editorialActions}><a href="#hospital-directory">{L('浏览 '+tools.length+' 款精选','Browse '+tools.length+' tools')}</a>
-        <a href={localizedHref('/doctors/',locale)} style={{background:'white',color:'var(--brand-accent)'}}>{L('山甲医生共创指南','Clinician community')}　↗</a>
+        <a href={localizedHref('/doctors/',locale)} style={{background:'white',color:'var(--brand-accent)'}}>{L('山甲医生 · 注册与登录','Join or sign in')}　↗</a>
+        <a href="https://shanjia-community.onrender.com/hospital/submit/">{L('＋ 提交工具','＋ Submit tool')}</a>
       </div>
       <form className={styles.editorialSearch} role="search" onSubmit={goDirectory}>
         <Search size={19} aria-hidden="true"/>
@@ -99,6 +101,7 @@ export default function CuratedTools({q,setQ}){
       <h2 id="hospital-directory" tabIndex={-1}>{L('浏览工具','Browse tools')}</h2>
       <p className={styles.curatedIntro}>{L('点开卡片，在站内查看工具用途、适合场景和原站信息。','Open a card to read about the tool and its use cases before visiting the original site.')}</p>
     </div></header>
+    <CommunityFeed section="tools" en={en} search={q} />
     <div className={styles.curatedFilters}>
       <nav className={styles.specialtyNav} aria-label={L('按专科浏览','Browse by specialty')}>
         <strong>{L('按专科','Specialties')}</strong>

@@ -158,7 +158,11 @@ for url in urls:
     if zh == origin+'/doctors/':
         prefix = '/en' if url == en else ''
         assert {prefix+'/hospital/#hospital-directory', prefix+'/about/#join'} <= seo.links, file
-        assert '<form' not in file.read_text(), ('Community registration is closed', file)
+        assert '<form' not in file.read_text(), ('Account forms must stay on the hosted service', file)
+        community = 'https://shanjia-community.onrender.com/hospital/'
+        assert {community + path for path in ('join/', 'join/#register', 'submit/', 'compose/?type=post', 'compose/?type=video')} <= seo.links, file
+    if zh == origin+'/hospital/':
+        assert 'https://shanjia-community.onrender.com/hospital/submit/' in seo.links, file
     if url == origin+'/en/':
         typed = {json.loads(data).get('@type'):json.loads(data) for data in seo.ld}
         assert {'Organization','WebSite','WebPage'} <= typed.keys()
