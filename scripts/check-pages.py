@@ -35,7 +35,7 @@ for file in previews:
     assert set(record) == {"sample_id", "track", "product_id", "specialty", "run", "prompt_preview", "answer_preview"}
     assert all(isinstance(record[k], str) and 1 <= len(record[k]) <= 96 for k in ("prompt_preview", "answer_preview"))
 print("Protected evaluation assets: 210 previews, no full-text files")
-for section in ['','blog','hospital','evaluations','about']:
+for section in ['','blog','hospital','evaluations','about','pharma','pharma/drugs','pharma/mounjaro','pharma/wegovy','pharma/muyouda','pharma/compare','pharma/studies','pharma/evaluations']:
     assert (root/section/'index.html').is_file(),section
 assert len(list((root/'blog').glob('*/index.html')))>=3
 about = (root/'about/index.html').read_text()
@@ -60,7 +60,8 @@ expected = {origin+'/' + (section+'/' if section else '') for section in ['', 'e
 expected.update(origin+'/blog/'+p.parent.name+'/' for p in (root/'blog').glob('*/index.html'))
 expected.update(origin+'/'+p.parent.relative_to(root).as_posix()+'/' for p in (root/'about').glob('*/index.html'))
 expected.update(origin+'/'+p.parent.relative_to(root).as_posix()+'/' for p in (root/'hospital/tools').glob('*/index.html'))
-expected.update(origin+'/'+p.parent.relative_to(root).as_posix()+'/' for p in (root/'en').rglob('index.html'))
+expected.update(origin+'/'+p.parent.relative_to(root).as_posix()+'/' for p in (root/'pharma').rglob('index.html') if p.parent.name!='search')
+expected.update(origin+'/'+p.parent.relative_to(root).as_posix()+'/' for p in (root/'en').rglob('index.html') if p.parent.relative_to(root).as_posix()!='en/pharma/search')
 assert set(urls) == expected and len(urls) == len(expected), ('Sitemap URL mismatch', urls, sorted(expected))
 # Verify the RSS feed and article update dates against the published index.
 from datetime import date

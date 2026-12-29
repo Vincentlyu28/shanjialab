@@ -1144,6 +1144,7 @@ const english:Readonly<Record<string,string>> = {
   "主导航": "Main navigation",
   "山甲测评": "Evaluations",
   "山甲医院": "Clinical Tools",
+  "山甲医药": "Pharma",
   "山甲博客": "Blog",
   "论文精读": "Paper Reviews",
   "论文研读": "Paper Reviews",
