@@ -1,5 +1,6 @@
 import {readdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 const root=new URL('../out/en/',import.meta.url);
 let count=0;
 function visit(dir){
@@ -15,6 +16,6 @@ function visit(dir){
   }
  }
 }
-visit(root.pathname);
+visit(fileURLToPath(root));
 if(count<1)throw new Error('No English HTML exported');
 console.log('English HTML language verified:',count,'pages');

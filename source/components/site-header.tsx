@@ -8,7 +8,7 @@ import {sitePath} from '@/lib/site-path';
 import { useEffect, useRef, useState } from 'react';
 import { LibraryBig, FileText, QrCode, X } from 'lucide-react';
 
-export type SiteHeaderProps = { active?: 'home'|'blog'|'research'|'learning'|'papers'|'evaluations'|'hospital'|'pharma'|'about'|'none' };
+export type SiteHeaderProps = { active?: 'home'|'blog'|'research'|'learning'|'papers'|'evaluations'|'doctors'|'hospital'|'pharma'|'about'|'none' };
 export function ScaleMark({className = ''}: {className?: string}) {
   return <span className={'scale-mark ' + className} aria-hidden="true"><i/><i/><i/></span>;
 }
@@ -26,7 +26,7 @@ export function SiteHeader({ active = 'home' }: SiteHeaderProps) {
     window.addEventListener('scroll',onScroll,{passive:true});
     return()=>{observer.disconnect();window.removeEventListener('scroll',onScroll);if(frame)cancelAnimationFrame(frame);};
   },[]);
-  const section = active === 'evaluations' ? 'evaluations' : active === 'blog' ? 'blog' : active === 'home' ? 'home' : active === 'papers' ? 'papers' : active === 'hospital' ? 'hospital' : active === 'pharma' ? 'pharma' : active === 'about' ? 'about' : active === 'none' ? 'none' : active === 'research' || active === 'learning' ? 'learning' : 'none';
+  const section = active === 'evaluations' ? 'evaluations' : active === 'blog' ? 'blog' : active === 'home' ? 'home' : active === 'papers' ? 'papers' : active === 'doctors' ? 'doctors' : active === 'hospital' ? 'hospital' : active === 'pharma' ? 'pharma' : active === 'about' ? 'about' : active === 'none' ? 'none' : active === 'research' || active === 'learning' ? 'learning' : 'none';
   return <>
     <a className="skip-link" href="#main">{tr("跳到主要内容")}</a>
     <header ref={headerRef} className="site-header" data-brand="research">
@@ -37,6 +37,7 @@ export function SiteHeader({ active = 'home' }: SiteHeaderProps) {
         </a>
         <nav className="site-nav" aria-label={tr("主导航")}>
           <a href={localizedHref("/evaluations/",locale)} aria-current={section === 'evaluations' ? 'page' : undefined}>{tr("山甲测评")}</a>
+          <a href={localizedHref("/doctors/",locale)} aria-current={section === 'doctors' ? 'page' : undefined}>{locale==='en'?'Doctors':'山甲医生'}</a>
           <a href={localizedHref("/hospital/",locale)} aria-current={section === 'hospital' ? 'page' : undefined}>{tr("山甲医院")}</a>
           <a href={localizedHref("/pharma/",locale)} aria-current={section === 'pharma' ? 'page' : undefined}>{tr("山甲医药")}</a>
           <a href={localizedHref("/blog/",locale)} aria-current={section === 'blog' ? 'page' : undefined}>{tr("山甲博客")}</a>
