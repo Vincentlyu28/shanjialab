@@ -1,15 +1,19 @@
 import { ArrowUpRight, ChevronDown, PenLine, Video, Wrench, ShieldCheck } from 'lucide-react';
 import { SiteHeader, SiteFooter } from '@/components/site-header';
 import { localizedHref } from '@/lib/language-routes';
+import CommunityFeed from '@/components/community-feed';
 import { Pangolin } from '../hospital/community/pangolin';
 import s from './doctors.module.css';
 
 export function Doctors({ locale }: { locale: 'zh' | 'en' }) {
   const en = locale === 'en';
   const t = (zh: string, english: string) => (en ? english : zh);
+  const community = 'https://shanjia-community.onrender.com';
   const formats = [
     [
       PenLine,
+      community + '/hospital/compose/?type=post',
+      t('写说说', 'Write a post'),
       t('说说', 'Posts'),
       t(
         '聊聊带教或值班时常遇到的小问题。',
@@ -22,6 +26,8 @@ export function Doctors({ locale }: { locale: 'zh' | 'en' }) {
     ],
     [
       Video,
+      community + '/hospital/compose/?type=video',
+      t('发布视频', 'Submit a video'),
       t('视频', 'Videos'),
       t('录一段操作演示，把关键步骤讲给同行。', 'Record a short walkthrough and explain the key steps.'),
       t(
@@ -31,6 +37,8 @@ export function Doctors({ locale }: { locale: 'zh' | 'en' }) {
     ],
     [
       Wrench,
+      community + '/hospital/submit/',
+      t('提交工具', 'Submit a tool'),
       t('工具', 'Tools'),
       t('把重复的工作做成一个可以分享的小工具。', 'Turn a repetitive task into a tool others can use.'),
       t(
@@ -53,23 +61,28 @@ export function Doctors({ locale }: { locale: 'zh' | 'en' }) {
             <h1>{t('山甲医生', 'Clinician Community')}</h1>
             <p>{t('把临床里的好办法，分享给更多同行。', 'Share practical ideas from your clinical work.')}</p>
             <div className={s.actions}>
-              <a href={localizedHref('/hospital/', locale) + '#hospital-directory'}>
-                {t('浏览医生工具', 'Explore tools')} <ArrowUpRight size={17} />
+              <a href={community + '/hospital/join/#register'}>
+                {t('邀请码注册', 'Register with invite')} <ArrowUpRight size={17} />
               </a>
-              <a href={localizedHref('/about/', locale) + '#join'}>{t('联系山甲', 'Contact us')}</a>
+              <a href={community + '/hospital/join/'}>{t('登录工作台', 'Sign in')}</a>
             </div>
           </div>
         </section>
+        <CommunityFeed section="doctors" en={en} />
         <section aria-labelledby="guide">
           <h2 id="guide">{t('共创指南', 'How to contribute')}</h2>
           <p>
             {t(
-              '账号注册、登录与投稿暂未开放。你可以先了解作品要求，或联系团队交流想法。',
-              'Registration, sign-in and submissions are not open yet. Explore the guidelines or get in touch with the team.',
+              '向管理员获取固定邀请码，用邮箱和密码免费注册。登录后选择一种方式投稿。',
+              'Ask an administrator for an invite code. Register for free with your email and password, then sign in to submit in Chinese.',
             )}
           </p>
+          <div className={s.more}>
+            <a href={localizedHref('/about/', locale) + '#join'}>{t('联系山甲', 'Contact us')} ↗</a>
+            <a href={localizedHref('/hospital/', locale) + '#hospital-directory'}>{t('浏览医生工具', 'Explore tools')} ↗</a>
+          </div>
           <div className={s.cards}>
-            {formats.map(([Icon, title, description, guide]) => (
+            {formats.map(([Icon, href, label, title, description, guide]) => (
               <article key={title}>
                 <h3>
                   <span>
@@ -85,6 +98,7 @@ export function Doctors({ locale }: { locale: 'zh' | 'en' }) {
                   </summary>
                   <p>{guide}</p>
                 </details>
+                <a className={s.submit} href={href}>{label} <ArrowUpRight size={16} aria-hidden /></a>
               </article>
             ))}
           </div>
