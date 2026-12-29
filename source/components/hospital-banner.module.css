@@ -1,16 +1,64 @@
-.banner{position:relative;isolation:isolate;display:flex;align-items:center;min-height:214px;overflow:hidden;border-radius:22px;background:linear-gradient(110deg,#e9f4ff 0%,#deedff 45%,#c1ddff 84%,#d6e8ff)}
-.art{position:absolute;right:5%;bottom:0;z-index:-1;height:100%;max-width:49%;width:auto;object-fit:contain;object-position:right bottom;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);pointer-events:none}
-.copy{position:relative;width:56%;padding:clamp(1.45rem,3.6vw,2.55rem) 0 clamp(1.45rem,3.6vw,2.55rem) 4.2%}
-.headline{color:#112956;font-size:clamp(1.65rem,3.1vw,2.5rem);font-weight:800;line-height:1.35;letter-spacing:.015em;margin:0}
-.headline span{position:relative;display:inline-block;color:var(--brand-accent)}
-.headline svg{position:absolute;width:103%;height:auto;left:0;bottom:-.15em}
-.subline{font-size:1rem;line-height:1.55;color:#435c7d;margin:.6rem 0 1.1rem}
-@media(max-width:880px){.art{right:1%;max-width:46%}.copy{width:59%}}
-@media(max-width:620px){
-  .banner{min-height:194px;border-radius:16px}
-  .copy{width:100%;padding:1.05rem .9rem}
-  .headline{font-size:clamp(1.15rem,5.1vw,1.6rem);letter-spacing:0}
-  .subline{max-width:53%;font-size:.875rem;margin:.65rem 0 1.05rem}
-  .art{right:-3%;bottom:3.55rem;width:51%;height:auto;max-width:230px}
-  .banner[data-variant=home] .art{bottom:1.2rem}
+.banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #f2ede4;
+  border: 1px solid #e8e3d9;
+}
+.art {
+  grid-column: 2;
+  grid-row: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  align-self: stretch;
+  object-fit: contain;
+  object-position: center;
+  min-width: 0;
+}
+.copy {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(1.55rem, 3.4vw, 2.75rem);
+}
+.headline {
+  color: #20364a;
+  font-family: "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", STSong, SimSun, Georgia, serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: .025em;
+  margin: 0;
+}
+.headline span {
+  color: #285c70;
+  white-space: nowrap;
+}
+:global(html[lang="en"]) .headline span { white-space: normal; }
+.subline {
+  font-size: .98rem;
+  line-height: 1.75;
+  color: #465766;
+  margin: .65rem 0 1.15rem;
+}
+@media (max-width: 840px) {
+  .copy { padding: 1.45rem; }
+  .headline { font-size: 1.65rem; }
+  .subline { font-size: .9rem; }
+}
+@media (max-width: 680px) {
+  .banner { grid-template-columns: 1fr; border-radius: 16px; }
+  .art { grid-column: 1; grid-row: 1; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; }
+  .copy { grid-column: 1; grid-row: 2; padding: 1.3rem 1.2rem 1.45rem; }
+  .headline { font-size: clamp(1.42rem, 5.7vw, 1.8rem); letter-spacing: .015em; }
+  .subline { margin: .55rem 0 .9rem; }
 }

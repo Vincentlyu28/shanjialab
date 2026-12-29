@@ -11,12 +11,10 @@ export function HospitalBanner({ children, variant }: BannerProps) {
 
   const Title = variant === 'market' ? 'h1' : 'h3';
   return <div className={styles.banner} data-variant={variant}>
-    <img className={styles.art} src={sitePath("/assets/pangolin-hospital-hero.svg")} alt={tr("戴眼镜、用电脑的山甲医生")} width="560" height="260" decoding="async" loading={variant === 'home' ? 'lazy' : 'eager'}/>
+    <img className={styles.art} src={sitePath("/assets/hospital-doctors-editorial.webp")} alt={locale === "en" ? "Five clinicians walking together through a sunlit hospital corridor" : "五位身着刷手服的医生并肩走在阳光明亮的医院走廊"} width="1774" height="887" decoding="async" loading={variant === 'home' ? 'lazy' : 'eager'}/>
     <div className={styles.copy}>
       <Title className={styles.headline}>
-        {tr("发现医生创造的")}<span>{tr("好工具")}
-          <svg viewBox="0 0 126 12" aria-hidden="true" focusable="false"><path d="M3 9Q55 -1 122 6" stroke="#ffbf37" strokeWidth="5" strokeLinecap="round" fill="none"/></svg>
-        </span>
+        {tr("发现医生创造的")}<span>{tr("好工具")}</span>
       </Title>
       <p className={styles.subline}>{tr("从值班排班到随访管理，用示例数据体验医生自研工具。")}</p>
       {children}
