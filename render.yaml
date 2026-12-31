@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: shanjia-community
+    runtime: node
+    branch: main
+    region: singapore
+    plan: free
+    rootDir: source
+    buildCommand: npm ci --include=dev --ignore-scripts --no-audit --no-fund && npm run build:hosted
+    startCommand: npm run start:hosted
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: HOSPITAL_HOSTED
+        value: "true"
+      - key: HOSPITAL_OPEN
+        sync: false
+      - key: HOSPITAL_DATABASE_URL
+        sync: false
+      - key: HOSPITAL_KEY
+        sync: false
