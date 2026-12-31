@@ -1,0 +1,247 @@
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr);
+  max-width: 980px;
+  margin: 36px auto 0;
+  background: white;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid #dce5f2;
+  box-shadow: 0 25px 80px #0d356711;
+}
+.entry .form {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  align-content: center;
+  gap: 17px;
+  padding: clamp(24px, 3.25vw, 52px);
+}
+.entry .form h2 {
+  font-size: 26px;
+  letter-spacing: -0.04em;
+}
+.entry .form p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.entry .form [role='alert'] {
+  color: #b72830;
+}
+.entry .intro {
+  padding: clamp(30px, 4vw, 58px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 100% 5%, #fbfdff, transparent 60%), linear-gradient(155deg, #eaf3ff, #dceafa);
+  color: #133d73;
+  padding-bottom: clamp(94px, 9vw, 126px);
+}
+.landscape {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 142px;
+  z-index: -1;
+}
+.entry .intro > span {
+  color: #1a57a3;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.025em;
+}
+.intro > span,
+.intro small,
+.form label span,
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.entry .intro h1 {
+  color: #102d50;
+  font-size: clamp(29px, 3vw, 40px);
+  line-height: 1.3;
+  letter-spacing: -0.04em;
+  margin: 34px 0 16px;
+}
+.entry .intro p,
+.entry .intro small {
+  color: #3d5573;
+}
+.entry .intro p {
+  line-height: 1.85;
+  font-size: 15px;
+}
+.intro ol {
+  display: grid;
+  gap: 16px;
+  margin: 34px 0;
+  padding: 0;
+  list-style: none;
+}
+.intro li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #3d5573;
+  font-size: 15px;
+}
+.intro li b {
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  border-radius: 50%;
+  border: 1px solid #98b6d9;
+  width: 32px;
+  height: 32px;
+}
+.intro [data-now='true'] {
+  color: #114c98;
+  font-weight: 700;
+}
+.intro [data-now='true'] b {
+  color: white;
+  background: #1b5ab1;
+  border-color: #1b5ab1;
+}
+.entry .intro small {
+  font-size: 12px;
+}
+.form label + div {
+  margin-top: 7px;
+}
+.password {
+  position: relative;
+}
+.password input {
+  padding-right: 42px;
+}
+.form .password button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 42px;
+  justify-content: center;
+  color: #597490;
+}
+.backup {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f1f6ff;
+}
+.form .otp {
+  letter-spacing: 0.38em;
+  font-size: 22px;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.form summary {
+  font-size: 14px;
+  cursor: pointer;
+  color: #1655a5;
+}
+.form details code,
+.backup {
+  display: block;
+  user-select: all;
+  word-break: break-all;
+  padding: 12px;
+  font-weight: 600;
+  line-height: 1.8;
+}
+.qr {
+  margin: auto;
+  max-width: 100%;
+  border: 1px solid #d5e3f4;
+  border-radius: 16px;
+  padding: 5px;
+}
+.qr svg {
+  max-width: 100%;
+  height: auto;
+}
+.filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.records {
+  grid-template-columns: minmax(0, 1fr);
+}
+.records > *,
+.records .filter {
+  min-width: 0;
+  max-width: 100%;
+}
+.records code {
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+.filter {
+  gap: 10px;
+  min-width: 0;
+  margin: 6px 0;
+}
+.filter input,
+.filter select {
+  font-size: 14px;
+  color: #15364e;
+  background: white;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid #cbd9e8;
+  border-radius: 10px;
+}
+.filter input {
+  width: 340px;
+  max-width: 100%;
+  flex: 1 1 245px;
+}
+.filter button {
+  padding: 8px;
+}
+@media (max-width: 780px) {
+  .entry {
+    grid-template-columns: 1fr;
+    margin-top: 22px;
+  }
+  .entry .intro {
+    padding: 24px;
+  }
+  .entry .intro h1 {
+    font-size: 25px;
+    margin: 10px 0 0;
+  }
+  .landscape,
+  .entry .intro p,
+  .entry .intro small,
+  .entry .intro ol {
+    display: none;
+  }
+  .entry .form {
+    padding: 22px 18px;
+  }
+  .filter input {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .entry .form h2 {
+    font-size: 22px;
+  }
+  .entry .form {
+    min-width: 0;
+  }
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
