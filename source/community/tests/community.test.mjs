@@ -8,6 +8,7 @@ import test from 'node:test';
 
 import { URI } from 'otpauth';
 import { zipSync, strToU8 } from 'fflate';
+import sharp from 'sharp';
 
 test('固定邀请码注册、审核、互动和版本更新使用独立数据库', async (t) => {
   if (process.env.RENDER || process.env.HOSPITAL_HOSTED || process.env.HOSPITAL_DATABASE_URL)
@@ -147,6 +148,26 @@ test('固定邀请码注册、审核、互动和版本更新使用独立数据�
   if (process.env.HOSPITAL_PG_TEST === '1') process.env.HOSPITAL_OPEN = 'true';
   const writer = await enroll(author, 'author@example.org');
   const fan = await enroll(reader, 'reader@example.org');
+
+  // Optimized high-DPI profile media can be saved and shown anonymously.
+  const profilePicture = async (width, height) => 'data:image/webp;base64,' +
+    (await sharp({ create: { width, height, channels: 3, background: '#16529a' } }).webp().toBuffer()).toString('base64');
+  await author('editProfile', {
+    profileId: writer.profileId, confirmed: true, alias: writer.alias, bio: '高清头像与背景',
+    avatar: await profilePicture(480, 480), background: await profilePicture(3200, 840),
+    identity: 'doctor', name: writer.name, hospital: writer.hospital, specialty: writer.specialty,
+    age: String(writer.age), gender: writer.gender,
+  });
+  const publicProfile = await guest('profile', { profileId: writer.profileId });
+  assert.equal(publicProfile.bio, '高清头像与背景');
+  for (const [role, width, height] of [['avatar', 480, 480], ['background', 3200, 840]]) {
+    const metadata = await sharp(Buffer.from(publicProfile[role].split(',')[1], 'base64')).metadata();
+    assert.equal(metadata.width, width);
+    assert.equal(metadata.height, height);
+    assert.equal(metadata.format, 'webp');
+  }
+  assert.equal((await guest('directory')).find(p => p.profileId === writer.profileId).avatar, publicProfile.avatar);
+
   await reviewer('inviteConfigure', { disable: true, confirmed: true });
   await guest('register', { email: 'paused@example.org', invite, terms, password: randomUUID() }, 400);
   await reviewer('inviteConfigure', { invite: randomUUID(), confirmed: true });

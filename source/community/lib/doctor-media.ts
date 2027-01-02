@@ -13,15 +13,15 @@ export async function picture(value: unknown, role: 'avatar' | 'background' | 'c
     const image = sharp(bytes, { limitInputPixels: 16000000 });
     const { format } = await image.metadata();
     check(['png', 'jpeg', 'webp'].includes(format), '图片格式错误');
-    const size = role === 'avatar' ? [240, 240] : role === 'background' ? [1600, 420] : [1280, 720];
+    const size = role === 'avatar' ? [480, 480] : role === 'background' ? [3200, 840] : [1280, 720];
     const out = await image
       .rotate()
       .resize(size[0], size[1], { fit: 'cover' })
-      .webp({ quality: 82 })
+      .webp({ quality: role === 'cover' ? 82 : 88 })
       .toBuffer();
     return 'data:image/webp;base64,' + out.toString('base64');
   } catch {
-    throw new Invalid('无法读取图片，请更换图片或压缩到 1600 万像素以内。');
+    throw new Invalid(role === 'cover' ? '无法读取图片，请更换图片或压缩到 1600 万像素以内。' : '无法读取优化后的图片，请刷新页面后重新保存个人资料。');
   }
 }
 

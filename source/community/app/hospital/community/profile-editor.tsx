@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
-import { DraftBar, useDraft, readUpload } from './drafts';
+import { DraftBar, useDraft } from './drafts';
+import { readProfileUpload, prepareProfileDraft } from './profile-images';
 import type { Doctor } from './model';
 import s from './community.module.css';
 import c from './creator.module.css';
@@ -53,8 +54,20 @@ export function ProfileEditor({
       onSubmit={async (e) => {
         e.preventDefault();
         if (!confirm('确定保存个人资料？过去的评论也会更新署名。')) return;
-        if (await save({ ...form, identity: doctor.id === 'staff:primary' ? 'staff' : 'doctor' }))
-          await draft.clear();
+        wait(true);
+        fail('');
+        try {
+          const payload = { ...form };
+          // Older drafts stored the original photo. Resize before submitting, too.
+          for (const role of ['avatar', 'background'] as const)
+            if (payload[role] !== undefined) payload[role] = await prepareProfileDraft(payload[role], role);
+          if (await save({ ...payload, identity: doctor.id === 'staff:primary' ? 'staff' : 'doctor' }))
+            await draft.clear();
+        } catch (err) {
+          fail((err as Error).message);
+        } finally {
+          wait(false);
+        }
       }}
     >
       <DraftBar status={draft.status} save={() => draft.write(form, true)} />
@@ -68,7 +81,7 @@ export function ProfileEditor({
             return (
               <div key={k}>
                 <label>
-                  {avatar ? '头像 · 建议正方形' : '主页背景 · 建议 1600 × 420'}
+                  {avatar ? '头像 · 建议正方形' : '主页背景 · 建议 3200 × 840'}
                   <input
                     className={c.input}
                     type="file"
@@ -80,7 +93,7 @@ export function ProfileEditor({
                       wait(true);
                       fail('');
                       try {
-                        patch(k, await readUpload(file));
+                        patch(k, await readProfileUpload(file, k));
                       } catch (err) {
                         fail((err as Error).message);
                       } finally {
@@ -110,7 +123,7 @@ export function ProfileEditor({
             );
           })}
         </div>
-        <p>头像、背景、昵称和简介公开可见。可选 PNG、JPG 或 WebP，每张最多 2.5 MB。请勿上传患者资料。</p>
+        <p>头像、背景、昵称和简介公开可见。可选 PNG、JPG 或 WebP，原图每张最多 20 MB；自动优化高清图片，无需手动压缩。请勿上传患者资料。</p>
         {doctor.id !== 'staff:primary' && (
           <details className={c.entry}>
             <summary>完善身份卡（选填，仅本人可见）</summary>
